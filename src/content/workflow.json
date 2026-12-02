@@ -1,0 +1,170 @@
+{
+  "_fonte": "Relatório Final — Secção 2.1, 2.3 (Figura 1), Tabela 2 e Tabela 7; Poster Ag3.",
+  "intro": "O fluxo do CFI liga as necessidades de um utilizador não especializado a uma peça verificada, passando por IA, engenharia digital, fabrico híbrido e inspeção. A IA adapta modelos paramétricos concebidos por engenheiros — não gera geometria livre — e nenhuma peça é fabricada sem aprovação de engenharia.",
+  "etapas": [
+    {
+      "n": 1,
+      "id": "necessidade",
+      "titulo": "Necessidade do Utilizador",
+      "curto": "Fotografias · Dimensões · Requisitos",
+      "icone": "user-round",
+      "descricao": "O utilizador apresenta a sua necessidade através da plataforma digital: fotografias da peça, dimensões e requisitos funcionais.",
+      "entradas": ["Fotografias", "Dimensões", "Requisitos funcionais"],
+      "tecnologias": ["Plataforma digital e interface de utilizador (T3.5)", "Casos de uso e catálogo de peças-alvo (T2.1)"],
+      "saidas": ["Necessidade registada na plataforma"],
+      "papelIA": "—",
+      "papelEngenheiro": "Define os casos de uso, o catálogo de peças-alvo e os limites de personalização (T2.1, T2.3).",
+      "tarefas": ["T2.1", "T3.5"],
+      "controloHumano": false
+    },
+    {
+      "n": 2,
+      "id": "ia",
+      "titulo": "IA Gera / Adapta o Projeto",
+      "curto": "Geração · Adaptação · Personalização",
+      "icone": "brain-circuit",
+      "descricao": "A IA adapta modelos CAD paramétricos desenvolvidos a partir de projetos-base concebidos por engenheiros. O âmbito está restringido à adaptação paramétrica — sem geração livre de geometria.",
+      "entradas": ["Fotografias, dimensões e requisitos (etapa 1)", "Biblioteca de projetos-base paramétricos (≥ 15 no M2)"],
+      "tecnologias": ["Módulo de IA para adaptação CAD (T3.2)", "Biblioteca de projetos-base (T3.1)", "Servidor de computação GPU (treino do módulo de IA)"],
+      "saidas": ["Modelo CAD paramétrico adaptado"],
+      "papelIA": "Adapta parâmetros de um projeto-base às fotografias, dimensões e requisitos do utilizador.",
+      "papelEngenheiro": "Concebe os projetos-base paramétricos e define as regras e limites de adaptação.",
+      "tarefas": ["T3.1", "T3.2"],
+      "controloHumano": false
+    },
+    {
+      "n": 3,
+      "id": "cad-cae",
+      "titulo": "CAD + CAE · Validação de Engenharia",
+      "curto": "Modelação 3D · Simulação · Validação",
+      "icone": "shield-check",
+      "descricao": "Modelação 3D, simulação e validação estrutural com regras de projeto. A aprovação por engenheiro é obrigatória antes de qualquer fabrico; componentes críticos estão excluídos do serviço.",
+      "entradas": ["Modelo CAD adaptado (etapa 2)", "Critérios de segurança e validação (T2.3)"],
+      "tecnologias": ["Validação CAE automática e regras de projeto (T3.3)", "Licenças CAD/CAE/CAM", "Ensaios especializados externos (fadiga, tomografia CT) para validar peças do piloto"],
+      "saidas": ["Modelo validado e aprovado por engenheiro"],
+      "papelIA": "Apoia a verificação automática através de regras de projeto e simulação CAE.",
+      "papelEngenheiro": "Aprova ou rejeita o modelo. A responsabilidade pela validação e aprovação não pode ser atribuída à IA.",
+      "tarefas": ["T2.3", "T3.3"],
+      "controloHumano": true
+    },
+    {
+      "n": 4,
+      "id": "cam",
+      "titulo": "CAM · Planeamento",
+      "curto": "Estratégia de fabrico · Percursos · Parâmetros",
+      "icone": "settings-2",
+      "descricao": "Planeamento CAM com seleção automática do processo de fabrico, definição da estratégia, dos percursos e dos parâmetros.",
+      "entradas": ["Modelo validado (etapa 3)", "Equipamentos comissionados (T4.1)"],
+      "tecnologias": ["Planeamento CAM e seleção automática de processo (T3.4)"],
+      "saidas": ["Processo selecionado, percursos e parâmetros de fabrico"],
+      "papelIA": "Seleção automática do processo mais adequado.",
+      "papelEngenheiro": "Define as janelas de processo validadas (DED, WAAM, maquinagem) usadas pelo planeamento.",
+      "tarefas": ["T3.4"],
+      "controloHumano": false
+    },
+    {
+      "n": 5,
+      "id": "fabrico",
+      "titulo": "Fabrico Híbrido",
+      "curto": "CNC · DED · WAAM · Polímeros",
+      "icone": "factory",
+      "descricao": "Produção ou reparação na célula física, combinando tecnologias aditivas e subtrativas: deposição por laser (DED) com fresagem 5 eixos, WAAM, maquinagem CNC e fabrico aditivo de polímero.",
+      "entradas": ["Programa CAM (etapa 4)", "Matérias-primas (pós metálicos, arame, polímeros, material em bruto)"],
+      "tecnologias": ["Centro híbrido DED-laser + fresagem 5 eixos", "Célula WAAM robotizada", "CNC 3 eixos", "Frota de AM de polímero (FDM, SLS, SLA)"],
+      "saidas": ["Peça fabricada ou reparada"],
+      "papelIA": "—",
+      "papelEngenheiro": "Integração aditivo/subtrativo/WAAM e parametrização dos processos; operação por técnico de fabrico.",
+      "tarefas": ["T4.1", "T4.2"],
+      "controloHumano": false
+    },
+    {
+      "n": 6,
+      "id": "inspecao",
+      "titulo": "Inspeção e Controlo de Qualidade",
+      "curto": "Medição 3D · Comparação · Conformidade",
+      "icone": "scan-search",
+      "descricao": "Inspeção dimensional 3D e monitorização in situ com machine learning, verificando a conformidade da peça dentro das tolerâncias definidas.",
+      "entradas": ["Peça fabricada (etapa 5)", "Modelo CAD de referência", "Dados de sensores durante o processo"],
+      "tecnologias": ["Scanner 3D metrológico e braço de medição portátil", "Monitorização in situ (térmica, ótica, DAQ)"],
+      "saidas": ["Relatório de conformidade dimensional"],
+      "papelIA": "Algoritmos de machine learning analisam imagens e dados de sensores para detetar defeitos.",
+      "papelEngenheiro": "Verifica as tolerâncias e decide a conformidade da peça.",
+      "tarefas": ["T4.3"],
+      "controloHumano": false
+    },
+    {
+      "n": 7,
+      "id": "peca",
+      "titulo": "Peça Final",
+      "curto": "Personalizada · Verificada · Pronta a utilizar",
+      "icone": "box",
+      "descricao": "Componente personalizado, de substituição ou reparado, verificado e pronto a utilizar. No piloto comunitário prevê-se produzir pelo menos 30 peças.",
+      "entradas": ["Peça conforme (etapa 6)"],
+      "tecnologias": ["Fluxo integrado plataforma–célula (T5.1)", "Piloto com utilizadores reais (T5.2)"],
+      "saidas": ["Peça entregue ao utilizador", "Dados para a avaliação técnica, económica e ambiental (T5.3)"],
+      "papelIA": "—",
+      "papelEngenheiro": "Avalia o desempenho do fluxo e a viabilidade do CFI.",
+      "tarefas": ["T5.1", "T5.2"],
+      "controloHumano": false
+    }
+  ],
+  "celula": {
+    "titulo": "Explorador da Célula de Fabrico Híbrido",
+    "intro": "Infraestrutura física e digital da célula piloto (Tabela 7). Valores de mercado estimados, a confirmar por três cotações.",
+    "total": 1834000,
+    "categorias": [
+      { "id": "metal", "nome": "Fabrico metálico" },
+      { "id": "polimero", "nome": "Polímero" },
+      { "id": "metrologia", "nome": "Inspeção e metrologia" },
+      { "id": "digital", "nome": "Infraestrutura digital" },
+      { "id": "seguranca", "nome": "Segurança" }
+    ],
+    "equipamentos": [
+      {
+        "id": "ded",
+        "nome": "Centro híbrido DED-laser + fresagem 5 eixos",
+        "classe": "Classe DMG MORI LASERTEC 65 DED hybrid",
+        "categoria": "metal",
+        "valor": 1100000,
+        "tarefas": ["T4.1", "T4.2"],
+        "papel": "Núcleo do CFI: repara e fabrica peças metálicas numa só máquina. Não tem alternativa mais barata com a mesma capacidade.",
+        "imagem": { "src": "media/tecnologia/lasertec_65_3d.webp", "alt": "Centro de fabrico híbrido DMG MORI LASERTEC 65 3D", "credito": "© DMG MORI", "dim": "1200×900 px" }
+      },
+      { "id": "waam", "nome": "Célula WAAM robotizada", "classe": "Robô, fonte CMT, posicionador", "categoria": "metal", "valor": 220000, "tarefas": ["T4.1", "T4.2"], "papel": "Peças metálicas de maiores dimensões (componentes com mais de 10 kg), com baixo custo de material e de equipamento." },
+      { "id": "cnc", "nome": "Centro de maquinagem CNC 3 eixos compacto", "classe": "Maquinagem subtrativa", "categoria": "metal", "valor": 85000, "tarefas": ["T4.1", "T4.2"], "papel": "Pedidos simples a baixo custo e operações de acabamento." },
+      { "id": "polimero", "nome": "Frota de fabrico aditivo de polímero", "classe": "4 FDM, 1 SLS, 1 SLA", "categoria": "polimero", "valor": 85000, "tarefas": ["T4.1", "T5.2"], "papel": "Peças poliméricas e pedidos simples a baixo custo." },
+      { "id": "scanner", "nome": "Scanner 3D metrológico e braço de medição portátil", "classe": "Metrologia dimensional", "categoria": "metrologia", "valor": 95000, "tarefas": ["T4.3"], "papel": "Inspeção dimensional 3D e comparação com o modelo." },
+      { "id": "insitu", "nome": "Sistema de monitorização in situ", "classe": "Térmica, ótica, DAQ", "categoria": "metrologia", "valor": 45000, "tarefas": ["T4.3"], "papel": "Aquisição de dados durante o fabrico para deteção de defeitos com ML." },
+      { "id": "gpu", "nome": "Servidor de computação GPU e armazenamento", "classe": "Computação", "categoria": "digital", "valor": 70000, "tarefas": ["T3.2"], "papel": "Treino do módulo de IA para adaptação CAD." },
+      { "id": "licencas", "nome": "Licenças de software CAD/CAE/CAM", "classe": "24 meses", "categoria": "digital", "valor": 80000, "tarefas": ["A3", "A4"], "papel": "Modelação, simulação, validação e planeamento de fabrico." },
+      { "id": "estacoes", "nome": "Estações de trabalho", "classe": "8 unidades", "categoria": "digital", "valor": 24000, "tarefas": ["A3"], "papel": "Desenvolvimento da plataforma digital." },
+      { "id": "seguranca", "nome": "Equipamento de segurança", "classe": "Extração de fumos, armário de pós, EPI", "categoria": "seguranca", "valor": 30000, "tarefas": ["T4.1"], "papel": "Operação segura do fabrico metálico com pós e soldadura." }
+    ],
+    "renders": { "src": "media/tecnologia/celula_piloto_render.webp", "alt": "Render da célula piloto do CFI", "nota": "[A CONFIRMAR: render da célula piloto]", "dim": "1600×900 px" }
+  },
+  "estadoArte": {
+    "titulo": "Estado da Arte & Benchmarking",
+    "intro": "A solução proposta junta tecnologias que hoje existem em separado: fabrico híbrido, IA aplicada ao projeto e à inspeção, e redes de fabrico local. O desafio está em integrá-las numa única célula acessível.",
+    "cartoes": [
+      { "eixo": "Fabrico híbrido", "titulo": "DMG MORI LASERTEC 65 3D", "metrica": "DED-laser + fresagem 5 eixos", "texto": "Máquinas como a LASERTEC 65 3D já combinam deposição laser de metal e fresagem em 5 eixos numa só máquina.", "refs": [2] },
+      { "eixo": "Fabrico híbrido", "titulo": "WAAM", "metrica": "> 10 kg", "texto": "Para peças maiores, o WAAM usa equipamento de soldadura e arame para produzir componentes com mais de 10 kg, com baixo custo de material e de equipamento.", "refs": [3] },
+      { "eixo": "IA no projeto", "titulo": "GM / Autodesk — Design generativo", "metrica": "−40 % massa · +20 % resistência · 8 → 1 peças", "texto": "Com design generativo, a GM criou um suporte de banco 40 % mais leve e 20 % mais resistente, que substitui 8 peças por uma só.", "refs": [4] },
+      { "eixo": "IA no projeto", "titulo": "CADCrafter (CVPR 2025)", "metrica": "Foto → CAD paramétrico", "texto": "Métodos recentes geram modelos CAD paramétricos e editáveis a partir de fotografias.", "refs": [5] },
+      { "eixo": "IA na qualidade", "titulo": "Deteção de defeitos in situ com ML", "metrica": "Imagens + sensores", "texto": "Algoritmos de machine learning analisam imagens e dados de sensores durante a impressão para detetar defeitos.", "refs": [6] },
+      { "eixo": "Fabrico local", "titulo": "Fab Labs & Deutsche Bahn", "metrica": "> 2 500 Fab Labs · 125 países · 100 000 peças", "texto": "Existem mais de 2 500 Fab Labs em 125 países, e a Deutsche Bahn já imprimiu 100 000 peças de substituição, reduzindo de 10 para 2 meses o prazo de entrega de uma caixa de engrenagens.", "refs": [7, 8] }
+    ],
+    "matriz": {
+      "nota": "Síntese do estado da arte do Poster: as capacidades existem, mas isoladas.",
+      "colunas": ["Fab Labs", "Centros híbridos industriais", "Ferramentas de IA para CAD", "CFI"],
+      "linhas": [
+        { "capacidade": "Acesso comunitário / fabrico local", "valores": [true, false, false, true] },
+        { "capacidade": "Fabrico híbrido metálico (aditivo + subtrativo)", "valores": [false, true, false, true] },
+        { "capacidade": "IA aplicada ao projeto (CAD a partir de fotografias)", "valores": [false, false, true, true] },
+        { "capacidade": "Validação de engenharia obrigatória antes do fabrico", "valores": [null, null, null, true] },
+        { "capacidade": "Integração num só local, replicável", "valores": [false, false, false, true] }
+      ],
+      "legenda": { "true": "Capacidade presente", "false": "Não integrada", "null": "Não aplicável / não reportado" }
+    },
+    "pendente": "[A CONFIRMAR: Secção 3.2 completa do relatório — expansão do estado da arte]"
+  }
+}

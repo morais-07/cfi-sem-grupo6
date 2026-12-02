@@ -1,0 +1,99 @@
+{
+  "_fonte": "Relatório Final — Secção 6, Tabelas 5, 6, 7 e 8. Valores em euros. O detalhe do equipamento (Tabela 7) está em workflow.json → celula.equipamentos.",
+  "total": 3109375,
+  "limitePrograma": "1–4 M€",
+  "diretas": 2487500,
+  "indiretos": { "taxa": 0.25, "valor": 621875 },
+  "anos": [
+    { "rotulo": "Ano 1", "periodo": "03/2027 – 02/2028", "valor": 2548375, "pct": 82 },
+    { "rotulo": "Ano 2", "periodo": "03/2028 – 02/2029", "valor": 561000, "pct": 18 },
+    { "rotulo": "Ano 3", "periodo": "—", "valor": 0, "pct": 0 }
+  ],
+  "callout": "O projeto é intensivo em infraestrutura: cerca de 74 % das despesas diretas correspondem a equipamento, porque o resultado central é uma célula piloto de fabrico híbrido que continua operacional após o projeto e serve de base física ao CFI. Por isso, 82 % da despesa concentra-se no Ano 1 (aquisição e instalação), e o Ano 2 é dominado por recursos humanos, materiais e demonstração.",
+  "rubricas": [
+    { "id": "rh", "nome": "Recursos Humanos", "descricao": "Pessoal técnico, bolseiros e investigadores a contratar", "ano1": 164600, "ano2": 217400, "total": 382000 },
+    { "id": "equip", "nome": "Equipamento", "descricao": "Instrumentos, equipamento científico e software específico", "ano1": 1749000, "ano2": 85000, "total": 1834000 },
+    { "id": "mat", "nome": "Matérias-Primas e Componentes", "descricao": "Consumíveis, materiais de prototipagem e ensaios", "ano1": 25800, "ano2": 54200, "total": 80000 },
+    { "id": "eventos", "nome": "Participações em Eventos", "descricao": "Conferências, feiras, divulgação, viagens e estadas", "ano1": 9000, "ano2": 24000, "total": 33000 },
+    { "id": "outras", "nome": "Outras Despesas", "descricao": "Serviços a terceiros, consultoria, propriedade intelectual, etc.", "ano1": 90300, "ano2": 68200, "total": 158500 },
+    { "id": "indiretos", "nome": "Custos Indiretos (25 %)", "descricao": "Taxa fixa sobre as despesas elegíveis diretas", "ano1": 509675, "ano2": 112200, "total": 621875, "indireto": true }
+  ],
+  "subtotalDiretas": { "ano1": 2038700, "ano2": 448800, "total": 2487500 },
+  "totalGeral": { "ano1": 2548375, "ano2": 561000, "total": 3109375 },
+  "recursosHumanos": {
+    "totalPM": 164,
+    "total": 382000,
+    "perfis": [
+      { "perfil": "Investigador doutorado — IA e geração de geometria CAD", "tarefas": "A3", "meses": "1–24", "pm": 24, "mensal": 3300, "total": 79200 },
+      { "perfil": "Investigador doutorado — fabrico híbrido e processos", "tarefas": "A4, A5", "meses": "1–24", "pm": 24, "mensal": 3300, "total": 79200 },
+      { "perfil": "Bolseiro (BI mestre) — validação estrutural CAE", "tarefas": "T3.3", "meses": "4–21", "pm": 18, "mensal": 1400, "total": 25200 },
+      { "perfil": "Bolseiro (BI mestre) — CAM e planeamento de processo", "tarefas": "T3.4, T4.2", "meses": "5–22", "pm": 18, "mensal": 1400, "total": 25200 },
+      { "perfil": "Bolseiro (BI mestre) — inspeção e qualidade com ML", "tarefas": "T4.3, T5.2", "meses": "7–24", "pm": 18, "mensal": 1400, "total": 25200 },
+      { "perfil": "Bolseiro (BI mestre) — avaliação económica e ambiental", "tarefas": "T5.3", "meses": "13–24", "pm": 12, "mensal": 1400, "total": 16800 },
+      { "perfil": "Engenheiro de software (plataforma e interface)", "tarefas": "T3.5, T5.1", "meses": "5–24", "pm": 20, "mensal": 2900, "total": 58000 },
+      { "perfil": "Técnico de fabrico (operação CNC/AM/WAAM)", "tarefas": "A4, A5", "meses": "7–24", "pm": 18, "mensal": 2200, "total": 39600 },
+      { "perfil": "Gestor de ciência e tecnologia (50 %)", "tarefas": "A1, A6", "meses": "1–24", "pm": 12, "mensal": 2800, "total": 33600 }
+    ]
+  },
+  "fundamentacao": [
+    {
+      "rubrica": "Recursos Humanos", "total": 382000,
+      "texto": "164 pessoas-mês distribuídas por 9 perfis. Custos mensais com encargos: investigador doutorado 3 300 €; bolseiro de investigação (mestre) 1 400 €, com base no subsídio de manutenção de referência da FCT e no seguro social voluntário; engenheiro de software 2 900 €; técnico de fabrico 2 200 €; gestor de ciência e tecnologia 2 800 € (a 50 %). Cada contratação coincide com a duração das tarefas que serve.",
+      "itens": []
+    },
+    {
+      "rubrica": "Equipamento", "total": 1834000,
+      "texto": "Equipamentos da célula piloto e da plataforma digital. O centro híbrido DED-laser + fresagem 5 eixos (classe DMG MORI LASERTEC 65 DED hybrid) é o núcleo do CFI e não tem alternativa mais barata com a mesma capacidade de reparar e fabricar peças metálicas numa só máquina. A célula WAAM cobre peças metálicas de maiores dimensões, e o CNC e a frota de polímero cobrem pedidos simples a baixo custo. O servidor GPU destina-se ao treino do módulo de IA (T3.2). Valores de mercado estimados, a confirmar por três cotações.",
+      "itens": []
+    },
+    {
+      "rubrica": "Matérias-Primas e Componentes", "total": 80000,
+      "texto": "Quantidades dimensionadas para a parametrização (T4.2), a produção de peças de referência (M2) e as ≥ 30 peças do piloto (T5.2).",
+      "itens": [
+        { "item": "Pós metálicos para DED (316L, 625, etc.)", "valor": 24000 },
+        { "item": "Arame para WAAM e gases de proteção", "valor": 18000 },
+        { "item": "Polímeros (filamentos, pó PA12, resinas)", "valor": 12000 },
+        { "item": "Material em bruto para maquinagem, ferramentas de corte e consumíveis", "valor": 16000 },
+        { "item": "Provetes e componentes dos casos demonstradores", "valor": 10000 }
+      ]
+    },
+    {
+      "rubrica": "Participações em Eventos", "total": 33000,
+      "texto": "Ligadas à divulgação (T6.1) e às publicações (T6.2); prevê-se a apresentação de resultados em feiras do setor do fabrico aditivo (ex.: Formnext).",
+      "itens": [
+        { "item": "3 conferências internacionais (2 pessoas, 2 500 €/pessoa)", "valor": 15000 },
+        { "item": "3 feiras do setor (2 pessoas, 2 000 €/pessoa)", "valor": 12000 },
+        { "item": "2 dias abertos / demonstrações públicas na comunidade", "valor": 6000 }
+      ]
+    },
+    {
+      "rubrica": "Outras Despesas", "total": 158500,
+      "texto": "A consultoria jurídica e a proteção de PI apoiam T1.2; os ensaios externos validam as peças do piloto (T5.2); a adaptação do espaço é necessária à instalação do centro híbrido (T4.1).",
+      "itens": [
+        { "item": "Ensaios especializados externos (fadiga, tomografia CT)", "valor": 35000 },
+        { "item": "Consultoria jurídica (RGPD, PI, responsabilidade)", "valor": 15000 },
+        { "item": "Proteção de PI (pedido de patente nacional + PCT)", "valor": 12000 },
+        { "item": "Publicações em acesso aberto (3)", "valor": 7500 },
+        { "item": "Adaptação do espaço piloto (eletricidade, gases, ventilação)", "valor": 45000 },
+        { "item": "Instalação, formação e manutenção de equipamentos", "valor": 30000 },
+        { "item": "Auditoria / ROC", "valor": 6000 },
+        { "item": "Design, website e materiais de comunicação", "valor": 8000 }
+      ]
+    },
+    {
+      "rubrica": "Custos Indiretos (25 %)", "total": 621875,
+      "texto": "Taxa fixa de 25 % sobre as despesas elegíveis diretas (2 487 500 €), para cobertura de custos de estrutura, infraestruturas e gestão administrativa.",
+      "itens": []
+    }
+  ],
+  "sustentabilidade": {
+    "titulo": "Sustentabilidade pós-projeto",
+    "intro": "Após o financiamento, prevê-se que o centro piloto se sustente com:",
+    "pilares": [
+      { "icone": "wrench", "titulo": "Serviços à comunidade e a PME", "texto": "Prestação de serviços de reparação e fabrico." },
+      { "icone": "graduation-cap", "titulo": "Formação", "texto": "Ações de formação." },
+      { "icone": "flask-conical", "titulo": "Novos projetos de I&D", "texto": "Financiados por programas nacionais e europeus." },
+      { "icone": "copy", "titulo": "Replicação a menor custo", "texto": "Reutiliza a plataforma digital, a biblioteca de projetos-base e os procedimentos de validação desenvolvidos." }
+    ]
+  }
+}

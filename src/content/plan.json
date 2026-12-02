@@ -1,0 +1,120 @@
+{
+  "_fonte": "Relatório Final — Secção 5.1, Tabelas 1–4 e Figura 2. Meses: 1 = 03/2027 … 24 = 02/2029.",
+  "inicio": "2027-03",
+  "meses": 24,
+  "anos": [
+    { "rotulo": "Ano 1", "periodo": "03/2027 – 02/2028", "de": 1, "ate": 12 },
+    { "rotulo": "Ano 2", "periodo": "03/2028 – 02/2029", "de": 13, "ate": 24 }
+  ],
+  "fases": [
+    { "n": "i", "titulo": "Requisitos e arquitetura", "meses": "1–6", "ref": "A2" },
+    { "n": "ii", "titulo": "Desenvolvimento paralelo da plataforma digital e da célula física", "meses": "4–18", "ref": "A3 · A4" },
+    { "n": "iii", "titulo": "Integração de ponta a ponta", "meses": "13–18", "ref": "T5.1" },
+    { "n": "iv", "titulo": "Demonstração em ambiente real e avaliação", "meses": "17–24", "ref": "T5.2 · T5.3" }
+  ],
+  "gestao": "A1 (gestão) e A6 (comunicação) são transversais aos 24 meses. M2 e M3 são pontos de decisão go/no-go.",
+  "caminhoCritico": ["T2.2", "T4.1", "T5.1", "T5.2"],
+  "dependenciasTexto": "A2 fornece os requisitos e o caderno de encargos a A3 e A4; a aquisição e o comissionamento dos equipamentos (T4.1) condicionam a integração de processos (T4.2), a inspeção (T4.3) e o CAM automático (T3.4); A3 e A4 convergem na integração (T5.1), que só arranca após o M2; e o piloto comunitário (T5.2) só arranca após o M3.",
+  "atividades": [
+    {
+      "id": "A1", "titulo": "Gestão e coordenação do projeto", "de": 1, "ate": 24,
+      "tarefas": [
+        { "id": "T1.1", "titulo": "Coordenação, reporte e gestão financeira", "curto": "Coordenação e reporte", "de": 1, "ate": 24, "dep": [] },
+        { "id": "T1.2", "titulo": "Ética, proteção de dados e propriedade intelectual", "curto": "Ética, dados e PI", "de": 1, "ate": 24, "dep": [] }
+      ]
+    },
+    {
+      "id": "A2", "titulo": "Requisitos e arquitetura do CFI", "de": 1, "ate": 6,
+      "tarefas": [
+        { "id": "T2.1", "titulo": "Necessidades dos utilizadores e casos de uso", "curto": "Casos de uso", "de": 1, "ate": 4, "dep": [] },
+        { "id": "T2.2", "titulo": "Arquitetura do CFI e caderno de encargos da célula", "curto": "Arquitetura e caderno de encargos", "de": 2, "ate": 5, "dep": ["T2.1"] },
+        { "id": "T2.3", "titulo": "Critérios de segurança, validação e limites de personalização", "curto": "Critérios de segurança", "de": 3, "ate": 6, "dep": ["T2.1"] }
+      ]
+    },
+    {
+      "id": "A3", "titulo": "Plataforma digital assistida por IA", "de": 4, "ate": 18,
+      "tarefas": [
+        { "id": "T3.1", "titulo": "Biblioteca de projetos-base paramétricos", "curto": "Biblioteca de projetos-base", "de": 4, "ate": 10, "dep": ["T2.2", "T2.3"] },
+        { "id": "T3.2", "titulo": "Módulo de IA para adaptação CAD (foto, dimensões, requisitos)", "curto": "Módulo de IA (CAD)", "de": 4, "ate": 16, "dep": ["T2.2"] },
+        { "id": "T3.3", "titulo": "Validação CAE automática e regras de projeto", "curto": "Validação CAE", "de": 7, "ate": 16, "dep": ["T2.3", "T3.1"] },
+        { "id": "T3.4", "titulo": "Planeamento CAM e seleção automática de processo", "curto": "CAM automático", "de": 7, "ate": 16, "dep": ["T3.1", "T4.1"] },
+        { "id": "T3.5", "titulo": "Interface de utilizador", "curto": "Interface de utilizador", "de": 9, "ate": 18, "dep": ["T2.1", "T3.2"] }
+      ]
+    },
+    {
+      "id": "A4", "titulo": "Célula de fabrico híbrido e inspeção", "de": 5, "ate": 18,
+      "tarefas": [
+        { "id": "T4.1", "titulo": "Aquisição, instalação e comissionamento dos equipamentos", "curto": "Aquisição e comissionamento", "de": 5, "ate": 12, "dep": ["T2.2"] },
+        { "id": "T4.2", "titulo": "Integração aditivo/subtrativo/WAAM e parametrização", "curto": "Integração de processos", "de": 10, "ate": 18, "dep": ["T4.1"] },
+        { "id": "T4.3", "titulo": "Inspeção dimensional 3D e monitorização in situ com ML", "curto": "Inspeção e monitorização", "de": 10, "ate": 18, "dep": ["T4.1"] }
+      ]
+    },
+    {
+      "id": "A5", "titulo": "Integração, demonstração e avaliação", "de": 13, "ate": 24,
+      "tarefas": [
+        { "id": "T5.1", "titulo": "Integração plataforma–célula (fluxo de ponta a ponta)", "curto": "Integração ponta a ponta", "de": 13, "ate": 18, "dep": ["M2"] },
+        { "id": "T5.2", "titulo": "Piloto comunitário com casos demonstradores", "curto": "Piloto comunitário", "de": 19, "ate": 23, "dep": ["M3"] },
+        { "id": "T5.3", "titulo": "Avaliação técnica, económica e ambiental (ACV)", "curto": "Avaliação técnica/econ./ACV", "de": 17, "ate": 24, "dep": ["T5.1"] }
+      ]
+    },
+    {
+      "id": "A6", "titulo": "Comunicação, divulgação e exploração", "de": 1, "ate": 24,
+      "tarefas": [
+        { "id": "T6.1", "titulo": "Website, demonstrações públicas e materiais", "curto": "Website e demonstrações", "de": 1, "ate": 24, "dep": [] },
+        { "id": "T6.2", "titulo": "Publicações científicas e conferências", "curto": "Publicações", "de": 10, "ate": 24, "dep": ["A3", "A4"] },
+        { "id": "T6.3", "titulo": "Plano de exploração e replicação do CFI", "curto": "Exploração e replicação", "de": 17, "ate": 24, "dep": ["T5.3"] }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M1", "mes": 6, "data": "31/08/2027", "goNoGo": false,
+      "titulo": "Requisitos e arquitetura do CFI aprovados",
+      "tarefas": ["T2.2", "T2.3"],
+      "descricao": "Casos de uso e catálogo de peças-alvo definidos com a comunidade (≥ 20 casos). Arquitetura da plataforma, caderno de encargos da célula híbrida e critérios de segurança aprovados. Encomenda dos equipamentos lançada.",
+      "indicador": "≥ 20 casos de uso"
+    },
+    {
+      "id": "M2", "mes": 12, "data": "29/02/2028", "goNoGo": true,
+      "titulo": "Célula híbrida operacional e plataforma de IA v1",
+      "tarefas": ["T3.2", "T4.1"],
+      "descricao": "Equipamentos instalados e comissionados, com peças de referência produzidas. Biblioteca com ≥ 15 projetos-base e módulo de IA v1 a adaptar modelos CAD a partir de fotografias e requisitos. Ponto de decisão go/no-go para a integração.",
+      "indicador": "≥ 15 projetos-base"
+    },
+    {
+      "id": "M3", "mes": 18, "data": "31/08/2028", "goNoGo": true,
+      "titulo": "Primeira peça produzida de ponta a ponta",
+      "tarefas": ["T5.1"],
+      "descricao": "Fluxo completo necessidade–IA–CAD/CAE–CAM–fabrico–inspeção demonstrado numa peça real, com validação CAE automática e inspeção 3D dentro das tolerâncias. Ponto de decisão go/no-go para o piloto comunitário.",
+      "indicador": "1.ª peça de ponta a ponta"
+    },
+    {
+      "id": "M4", "mes": 24, "data": "28/02/2029", "goNoGo": false,
+      "titulo": "Piloto concluído e viabilidade do CFI avaliada",
+      "tarefas": ["T5.2", "T5.3"],
+      "descricao": "Piloto com utilizadores reais concluído (≥ 30 peças de reparação, substituição ou personalização). Avaliação técnica, económica e ambiental (ACV) publicada e plano de replicação do CFI definido.",
+      "indicador": "≥ 30 peças · ACV"
+    }
+  ],
+  "entregaveis": [
+    { "id": "E1.1", "tarefa": ["T1.1"], "titulo": "Plano de gestão do projeto e de dados", "data": ["31/05/2027"], "tipo": "Documento" },
+    { "id": "E1.2", "tarefa": ["T1.1"], "titulo": "Relatórios de progresso (intercalar e final)", "data": ["29/02/2028", "28/02/2029"], "tipo": "Relatório" },
+    { "id": "E1.3", "tarefa": ["T1.2"], "titulo": "Plano de ética, proteção de dados e PI", "data": ["31/08/2027"], "tipo": "Documento" },
+    { "id": "E2.1", "tarefa": ["T2.1"], "titulo": "Relatório de necessidades e casos de uso", "data": ["30/06/2027"], "tipo": "Relatório" },
+    { "id": "E2.2", "tarefa": ["T2.2"], "titulo": "Arquitetura do CFI e caderno de encargos da célula", "data": ["31/07/2027"], "tipo": "Relatório" },
+    { "id": "E2.3", "tarefa": ["T2.3"], "titulo": "Guia de critérios de segurança e validação", "data": ["31/08/2027"], "tipo": "Documento" },
+    { "id": "E3.1", "tarefa": ["T3.1"], "titulo": "Biblioteca de projetos-base paramétricos", "data": ["31/12/2027"], "tipo": "Base de dados" },
+    { "id": "E3.2", "tarefa": ["T3.2"], "titulo": "Módulo de IA para adaptação CAD (v1 e v2)", "data": ["29/02/2028", "30/06/2028"], "tipo": "Protótipo" },
+    { "id": "E3.3", "tarefa": ["T3.3", "T3.4"], "titulo": "Módulos de validação CAE e de CAM automáticos", "data": ["30/06/2028"], "tipo": "Protótipo" },
+    { "id": "E3.4", "tarefa": ["T3.5"], "titulo": "Interface de utilizador da plataforma", "data": ["31/08/2028"], "tipo": "Protótipo" },
+    { "id": "E4.1", "tarefa": ["T4.1"], "titulo": "Célula de fabrico híbrido comissionada", "data": ["29/02/2028"], "tipo": "Demonstrador" },
+    { "id": "E4.2", "tarefa": ["T4.2"], "titulo": "Janelas de processo validadas (DED, WAAM, maquinagem)", "data": ["31/08/2028"], "tipo": "Relatório" },
+    { "id": "E4.3", "tarefa": ["T4.3"], "titulo": "Sistema de inspeção 3D e monitorização in situ", "data": ["31/08/2028"], "tipo": "Protótipo" },
+    { "id": "E5.1", "tarefa": ["T5.1"], "titulo": "Fluxo integrado plataforma–célula", "data": ["31/08/2028"], "tipo": "Demonstrador" },
+    { "id": "E5.2", "tarefa": ["T5.2"], "titulo": "Relatório do piloto comunitário", "data": ["31/01/2029"], "tipo": "Piloto" },
+    { "id": "E5.3", "tarefa": ["T5.3"], "titulo": "Avaliação técnica, económica e ambiental (ACV)", "data": ["28/02/2029"], "tipo": "Relatório" },
+    { "id": "E6.1", "tarefa": ["T6.1"], "titulo": "Website do projeto", "data": ["31/05/2027"], "tipo": "Website" },
+    { "id": "E6.2", "tarefa": ["T6.2"], "titulo": "Artigos científicos (≥ 2) em revista ou conferência", "data": ["28/02/2029"], "tipo": "Publicação" },
+    { "id": "E6.3", "tarefa": ["T6.3"], "titulo": "Plano de exploração e replicação", "data": ["28/02/2029"], "tipo": "Documento" }
+  ]
+}

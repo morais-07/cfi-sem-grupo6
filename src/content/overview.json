@@ -1,0 +1,110 @@
+{
+  "_fonte": "Relatório Final (Secções 1, 2, 3, 6) e Poster Ag3. Edite apenas os textos; mantenha as chaves.",
+  "projeto": {
+    "acronimo": "CFI",
+    "tituloPT": "Centro de Fabrico Inteligente",
+    "tituloEN": "Smart Manufacturing Center",
+    "programa": "Proposta IID-EM",
+    "uc": "SEM — Seminários em Engenharia Mecânica 2026/2027",
+    "instituicao": "Departamento de Engenharia Mecânica — Universidade de Aveiro",
+    "grupo": "Grupo 6",
+    "duracaoMeses": 24,
+    "periodo": "03/2027 – 02/2029",
+    "orcamentoTotal": 3109375,
+    "notaAcronimo": "[A CONFIRMAR: a capa do relatório indica \"CMCI\"; as restantes secções usam \"CFI\"]"
+  },
+  "hero": {
+    "eyebrow": "Proposta IID-EM · SEM 2026/2027 · DEM — Universidade de Aveiro",
+    "titulo": "Centro de Fabrico Inteligente",
+    "acronimo": "CFI",
+    "proposta": "Aproximar o fabrico híbrido avançado e a engenharia digital assistida por IA das comunidades locais — com validação de engenharia obrigatória antes de cada peça ser produzida.",
+    "ctaPrimario": { "label": "Explorar o Fluxo CFI", "href": "tecnologia/" },
+    "ctaSecundario": { "label": "Consultar Plano & Orçamento", "href": "plano-orcamento/" },
+    "ctaPoster": { "label": "Descarregar Poster (PDF)", "href": "downloads/poster_CFI.pdf" }
+  },
+  "kpis": [
+    { "valor": "3 109 375 €", "rotulo": "Orçamento total", "detalhe": "Dentro do limite de 1–4 M€ do programa" },
+    { "valor": "24 meses", "rotulo": "Duração", "detalhe": "03/2027 – 02/2029" },
+    { "valor": "7 etapas", "rotulo": "Fluxo integrado", "detalhe": "IA → CAD/CAE/CAM → Fabrico → Inspeção" },
+    { "valor": "≥ 30 peças", "rotulo": "Piloto comunitário real", "detalhe": "Reparação, substituição e personalização" },
+    { "valor": "164 PM", "rotulo": "Recursos humanos", "detalhe": "9 perfis técnicos e científicos a contratar" }
+  ],
+  "problemaLacunaSolucao": [
+    {
+      "id": "problema",
+      "titulo": "O Problema",
+      "icone": "triangle-alert",
+      "texto": "Escassez de componentes, longos prazos de substituição, desperdício material e barreiras técnicas no acesso ao fabrico avançado impulsionam a necessidade de produção local e sob demanda."
+    },
+    {
+      "id": "lacuna",
+      "titulo": "A Lacuna",
+      "icone": "unlink",
+      "texto": "Já existem células de fabrico híbrido, IA aplicada ao projeto e à inspeção, e redes de fabrico local (Fab Labs) — mas de forma isolada. Nenhuma junta IA, fabrico híbrido e acesso comunitário num só local."
+    },
+    {
+      "id": "solucao",
+      "titulo": "A Solução CFI",
+      "icone": "circle-check-big",
+      "texto": "Uma célula piloto de fabrico híbrido ligada a uma plataforma digital assistida por IA, com validação humana de engenharia obrigatória e um modelo concebido para ser replicado noutras comunidades."
+    }
+  ],
+  "resumo": {
+    "pt": {
+      "rotulo": "Resumo",
+      "titulo": "Centro de Fabrico Inteligente",
+      "texto": "O projeto propõe o desenvolvimento conceptual de um Centro de Fabrico Inteligente (CFI), destinado a aproximar as tecnologias avançadas de fabrico da comunidade, através da integração de uma plataforma digital assistida por Inteligência Artificial (IA) com uma célula de manufatura híbrida. A plataforma permitirá aos utilizadores apresentar as suas necessidades através de fotografias, dimensões e requisitos funcionais, recorrendo à IA para adaptar modelos CAD paramétricos desenvolvidos a partir de projetos-base concebidos por engenheiros. O processo integrará ferramentas de CAD, CAE e CAM, permitindo a modelação, simulação, validação estrutural e planeamento dos processos de fabrico. A componente física combinará tecnologias aditivas e subtrativas, incluindo deposição de material por laser, soldadura por arame e maquinação CNC, complementadas por sistemas de inspeção dimensional 3D e controlo de qualidade. A validação técnica por engenharia será fundamental antes da produção, assegurando a conformidade dos componentes com os requisitos definidos. Pretende-se facilitar a reparação, substituição e personalização de peças, promovendo a produção local e descentralizada. A viabilidade técnica, económica, ambiental e operacional será avaliada através de uma célula piloto e de testes com utilizadores reais, considerando o investimento, os custos de operação, o desempenho dos processos e o impacto ambiental, com vista à definição de um modelo sustentável e replicável noutras comunidades.",
+      "rotuloPalavras": "Palavras-chave",
+      "palavras": ["Manufatura híbrida", "Inteligência artificial", "Engenharia digital", "Produção descentralizada"],
+      "rotuloAreas": "Áreas científicas principais"
+    },
+    "en": {
+      "rotulo": "Abstract",
+      "titulo": "Smart Manufacturing Center",
+      "texto": "The project proposes the conceptual development of an Intelligent Manufacturing Centre (CFI), aimed at bringing advanced manufacturing technologies closer to the community through the integration of an Artificial Intelligence (AI)-assisted digital platform with a hybrid manufacturing cell. The platform will allow users to submit their needs through photographs, dimensions and functional requirements, using AI to adapt parametric CAD models developed from engineering-designed base projects. The process will integrate CAD, CAE and CAM tools, enabling modelling, simulation, structural validation and manufacturing process planning. The physical component will combine additive and subtractive technologies, including laser material deposition, wire arc welding and CNC machining, complemented by 3D dimensional inspection and quality control systems. Engineering validation will be essential before manufacturing, ensuring that components comply with the defined requirements. The project aims to facilitate the repair, replacement and customisation of parts, promoting local and decentralised manufacturing. The technical, economic, environmental and operational feasibility will be assessed through a pilot manufacturing cell and tests involving real users, taking into account investment, operating costs, process performance and environmental impact, with a view to establishing a sustainable and replicable model for other communities.",
+      "rotuloPalavras": "Keywords",
+      "palavras": ["Hybrid Manufacturing", "Artificial Intelligence", "Digital Engineering", "Decentralized Production"],
+      "rotuloAreas": "Main scientific areas"
+    },
+    "areas": [
+      "Engenharia Mecânica",
+      "Engenharia e Tecnologias de Produção",
+      "Inteligência Artificial e Ciência de Dados",
+      "Engenharia de Sistemas",
+      "Engenharia de Materiais",
+      "Engenharia Informática"
+    ]
+  },
+  "excelencia": {
+    "nota": "[A CONFIRMAR: Secção 3 em finalização no relatório]",
+    "blocos": [
+      { "num": "3.1", "titulo": "Visão a longo prazo", "limite": "máx. 3000 caracteres", "texto": "[A CONFIRMAR: texto da Secção 3.1 — Visão a longo prazo]" },
+      { "num": "3.2", "titulo": "Avanços científicos e tecnológicos", "limite": "máx. 5000 caracteres", "texto": "[A CONFIRMAR: texto da Secção 3.2 — estado da arte completo. Ver síntese do Poster na página Fluxo & Célula]" },
+      { "num": "3.3", "titulo": "Objetivos SMART", "limite": "máx. 1000 caracteres", "texto": "[A CONFIRMAR: objetivos SMART da Secção 3.3]" },
+      { "num": "3.4", "titulo": "Interdisciplinaridade", "limite": "máx. 1000 caracteres", "texto": "[A CONFIRMAR: texto da Secção 3.4 — Interdisciplinaridade]" }
+    ]
+  },
+  "navegacao": [
+    { "num": "02", "titulo": "Fluxo & Célula", "href": "tecnologia/", "icone": "workflow", "texto": "As 7 etapas do fluxo CFI, a célula de fabrico híbrido (1 834 000 € em equipamento) e o estado da arte." },
+    { "num": "03", "titulo": "Plano & Orçamento", "href": "plano-orcamento/", "icone": "chart-gantt", "texto": "6 atividades, 17 tarefas, cronograma de 24 meses, 4 milestones, 19 entregáveis e orçamento detalhado." },
+    { "num": "04", "titulo": "Impacto & Ética", "href": "impacto-etica/", "icone": "scale", "texto": "Impacto a longo prazo, inovação, divulgação, 6 questões éticas e matriz dos 7 riscos principais." },
+    { "num": "05", "titulo": "Equipa & Referências", "href": "equipa/", "icone": "users", "texto": "Grupo 6, estrutura de gestão em 3 níveis, metodologia CBL+, bibliografia e downloads." }
+  ],
+  "fichaRapida": {
+    "titulo": "Ficha Rápida para Avaliadores",
+    "itens": [
+      { "valor": "3,11 M€", "rotulo": "Orçamento total (3 109 375 €)" },
+      { "valor": "24 meses", "rotulo": "03/2027 – 02/2029" },
+      { "valor": "4", "rotulo": "Milestones (M2 e M3 são go/no-go)" },
+      { "valor": "164 PM", "rotulo": "Pessoas-mês em 9 perfis" },
+      { "valor": "≥ 30", "rotulo": "Peças no piloto comunitário" },
+      { "valor": "1 834 000 €", "rotulo": "Equipamento da célula piloto (74 % das despesas diretas)" }
+    ],
+    "perguntas": [
+      "O que distingue o CFI de um Fab Lab ou de um centro de fabrico híbrido industrial?",
+      "Como é garantida a segurança das peças geradas com apoio de IA?",
+      "Porque se concentram 82 % da despesa no Ano 1?",
+      "Como se sustenta o centro após o financiamento?"
+    ]
+  }
+}

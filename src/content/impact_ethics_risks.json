@@ -1,0 +1,60 @@
+{
+  "_fonte": "Relatório Final — Secções 1.8, 4.1, 4.2, 4.3, Tabela 1 e Tabela 8.",
+  "impacto": {
+    "intro": "A transição para um modelo de fabrico local, através de centros comunitários, terá impacto em toda a cadeia de produção e distribuição de produtos.",
+    "pilares": [
+      { "icone": "map-pin", "titulo": "Proximidade & Logística", "texto": "Aproximar a produção dos consumidores, reduzindo os tempos de entrega, os custos logísticos e a dependência de cadeias de abastecimento centralizadas." },
+      { "icone": "users-round", "titulo": "Democratização Tecnológica", "texto": "Utilizadores sem conhecimentos técnicos especializados podem obter componentes personalizados a partir das suas próprias necessidades, com o apoio da IA e validação de engenharia." },
+      { "icone": "recycle", "titulo": "Economia Circular & Reparação", "texto": "A maior acessibilidade a componentes personalizados e de substituição facilita a reparação e o prolongamento da vida útil dos produtos — do paradigma de substituição para a reparação e a economia circular." },
+      { "icone": "leaf", "titulo": "Sustentabilidade Ambiental", "texto": "A utilização de matérias-primas locais poderá reduzir as necessidades de transporte e a pegada ambiental; o impacto será avaliado por Avaliação de Ciclo de Vida (ACV, T5.3)." }
+    ]
+  },
+  "inovacao": {
+    "texto": "O principal fator de inovação do CFI reside na integração de tecnologias que atualmente existem de forma relativamente independente. Embora já existam soluções de fabrico híbrido, plataformas de fabrico comunitário e ferramentas de IA aplicadas à conceção, o CFI propõe reunir estas capacidades numa única plataforma acessível à comunidade.",
+    "integra": ["Adaptação de modelos CAD assistida por IA", "Validação de engenharia", "Seleção de processos de fabrico", "Inspeção dimensional"],
+    "publicos": [
+      { "icone": "user", "titulo": "Particulares" },
+      { "icone": "building-2", "titulo": "Pequenas e médias empresas" },
+      { "icone": "landmark", "titulo": "Instituições" }
+    ],
+    "rede": "A célula piloto e a plataforma digital partilhada permitem replicar o conceito em diferentes localidades, favorecendo uma rede descentralizada de produção. A replicação tem um custo bastante inferior, porque reutiliza a plataforma digital, a biblioteca de projetos-base e os procedimentos de validação."
+  },
+  "divulgacao": {
+    "intro": "A divulgação procura alcançar a comunidade científica, potenciais utilizadores e parceiros industriais.",
+    "metas": [
+      { "valor": "1", "rotulo": "Website e materiais de divulgação", "ref": "E6.1 · 31/05/2027", "icone": "globe" },
+      { "valor": "≥ 2", "rotulo": "Artigos científicos em revista ou conferência (3 publicações em acesso aberto orçamentadas)", "ref": "E6.2 · T6.2", "icone": "file-text" },
+      { "valor": "3", "rotulo": "Conferências internacionais", "ref": "T6.2 · 15 000 €", "icone": "presentation" },
+      { "valor": "3", "rotulo": "Feiras do setor (ex.: Formnext)", "ref": "T6.1 · 12 000 €", "icone": "store" },
+      { "valor": "2", "rotulo": "Dias abertos / demonstrações públicas na comunidade", "ref": "T6.1 · 6 000 €", "icone": "door-open" },
+      { "valor": "PT + PCT", "rotulo": "Proteção de PI — pedido de patente nacional + PCT", "ref": "T1.2 · 12 000 €", "icone": "badge-check" },
+      { "valor": "1", "rotulo": "Plano de exploração e replicação do CFI noutras comunidades", "ref": "E6.3 · 28/02/2029", "icone": "share-2" }
+    ],
+    "exploracao": "Os resultados serão usados para avaliar o potencial económico da solução, estabelecer parcerias com entidades locais e industriais e definir um plano de exploração e replicação."
+  },
+  "etica": {
+    "intro": "A implementação de um centro de fabrico inteligente envolve diversas questões éticas que deverão ser consideradas ao longo do desenvolvimento e utilização da solução.",
+    "itens": [
+      { "icone": "shield-alert", "titulo": "Segurança dos componentes", "texto": "A geração ou adaptação de modelos CAD por IA não garante a segurança ou funcionalidade das peças, sendo necessária validação técnica, especialmente em componentes sujeitos a condições de utilização críticas.", "salvaguarda": "Validação CAE e aprovação por engenheiro antes do fabrico; lista de componentes críticos excluídos do serviço." },
+      { "icone": "user-check", "titulo": "Responsabilidade pela decisão", "texto": "A responsabilidade pela conceção, validação, aprovação, fabrico e utilização dos componentes deverá ser claramente definida, não podendo ser atribuída à Inteligência Artificial.", "salvaguarda": "Aprovação por engenheiro obrigatória; consultoria jurídica sobre responsabilidade (T1.2)." },
+      { "icone": "lock", "titulo": "Proteção de dados (RGPD)", "texto": "Fotografias, desenhos técnicos, modelos CAD e dados dos equipamentos poderão conter informação sensível ou proprietária, devendo ser assegurados mecanismos de proteção, armazenamento seguro e controlo de acesso.", "salvaguarda": "Plano de ética, proteção de dados e PI (E1.3); consultoria jurídica RGPD." },
+      { "icone": "copyright", "titulo": "Propriedade intelectual", "texto": "A reprodução ou adaptação de componentes existentes deverá respeitar os direitos de propriedade intelectual e industrial, incluindo patentes e desenhos registados.", "salvaguarda": "Termos de utilização; bloqueio de reprodução de peças protegidas." },
+      { "icone": "accessibility", "titulo": "Acessibilidade e inclusão", "texto": "A plataforma deverá ser concebida de forma intuitiva e acessível a utilizadores com diferentes níveis de literacia digital e conhecimentos técnicos.", "salvaguarda": "Interface de utilizador (T3.5) desenhada a partir dos casos de uso recolhidos com a comunidade (T2.1)." },
+      { "icone": "leaf", "titulo": "Sustentabilidade", "texto": "Os potenciais benefícios ambientais da produção local deverão ser avaliados considerando o consumo energético, os materiais, os desperdícios, os rejeitados e o ciclo de vida dos componentes.", "salvaguarda": "Avaliação técnica, económica e ambiental (ACV) — T5.3 / E5.3." }
+    ]
+  },
+  "riscos": {
+    "legenda": "P — probabilidade; I — impacto.",
+    "niveisP": ["Baixa", "Média", "Alta"],
+    "niveisI": ["Baixo", "Médio", "Alto"],
+    "itens": [
+      { "id": "R1", "risco": "Atraso na entrega ou no comissionamento do centro híbrido", "atividade": "A4", "p": "Média", "i": "Alto", "contingencia": "Encomenda logo após o caderno de encargos (M5); arranque de T4.2 com a célula WAAM e o CNC; recurso temporário a equipamentos do DEM-UA." },
+      { "id": "R2", "risco": "Desempenho insuficiente da IA na adaptação de modelos CAD", "atividade": "A3", "p": "Média", "i": "Alto", "contingencia": "Restringir o âmbito à adaptação paramétrica de projetos-base (sem geração livre de geometria); validação por engenheiro obrigatória." },
+      { "id": "R3", "risco": "Peça produzida sem garantia de segurança", "atividade": "A3, A5", "p": "Baixa", "i": "Alto", "contingencia": "Validação CAE e aprovação por engenheiro antes do fabrico; lista de componentes críticos excluídos do serviço." },
+      { "id": "R4", "risco": "Fraca adesão da comunidade ao piloto", "atividade": "A5", "p": "Média", "i": "Médio", "contingencia": "Recolha de casos de uso logo em T2.1; parcerias com juntas de freguesia, escolas e Fab Labs." },
+      { "id": "R5", "risco": "Aumento de custos de equipamentos ou materiais", "atividade": "A1", "p": "Média", "i": "Médio", "contingencia": "Três cotações por aquisição; reafetação entre rubricas; priorização dos equipamentos do caminho crítico." },
+      { "id": "R6", "risco": "Problemas de proteção de dados ou de propriedade intelectual", "atividade": "A1", "p": "Baixa", "i": "Médio", "contingencia": "Consultoria jurídica (T1.2); termos de utilização; bloqueio de reprodução de peças protegidas." },
+      { "id": "R7", "risco": "Saída de elementos da equipa", "atividade": "A1", "p": "Baixa", "i": "Médio", "contingencia": "Documentação contínua no repositório; sobreposição de competências entre elementos." }
+    ]
+  }
+}

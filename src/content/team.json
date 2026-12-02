@@ -1,0 +1,45 @@
+{
+  "_fonte": "Relatório Final — capa, Secções 1.9, 5.1, 5.2; Guião SEM 2026/2027 (CBL+); Poster Ag3 (Metodologia).",
+  "intro": "Seis estudantes do Mestrado em Engenharia Mecânica da Universidade de Aveiro, com formação em projeto mecânico, CAD/CAE/CAM, processos de fabrico, materiais e gestão de projetos.",
+  "membros": [
+    { "nome": "David Coelho", "numero": "102612", "foto": "media/equipa/david_coelho.webp", "atividade": "[A CONFIRMAR: atividade liderada (A1–A6)]", "competencias": "[A CONFIRMAR: competências — Secção 1.9]", "envolvimento": "[A CONFIRMAR: % de envolvimento — Secção 1.9]" },
+    { "nome": "Diogo Pombo", "numero": "113742", "foto": "media/equipa/diogo_pombo.webp", "atividade": "[A CONFIRMAR: atividade liderada (A1–A6)]", "competencias": "[A CONFIRMAR: competências — Secção 1.9]", "envolvimento": "[A CONFIRMAR: % de envolvimento — Secção 1.9]" },
+    { "nome": "Diogo Castro", "numero": "113122", "foto": "media/equipa/diogo_castro.webp", "atividade": "[A CONFIRMAR: atividade liderada (A1–A6)]", "competencias": "[A CONFIRMAR: competências — Secção 1.9]", "envolvimento": "[A CONFIRMAR: % de envolvimento — Secção 1.9]" },
+    { "nome": "Gonçalo Aguiar", "numero": "104058", "foto": "media/equipa/goncalo_aguiar.webp", "atividade": "[A CONFIRMAR: atividade liderada (A1–A6)]", "competencias": "[A CONFIRMAR: competências — Secção 1.9]", "envolvimento": "[A CONFIRMAR: % de envolvimento — Secção 1.9]" },
+    { "nome": "Pedro Lopes", "numero": "113527", "foto": "media/equipa/pedro_lopes.webp", "atividade": "[A CONFIRMAR: atividade liderada (A1–A6)]", "competencias": "[A CONFIRMAR: competências — Secção 1.9]", "envolvimento": "[A CONFIRMAR: % de envolvimento — Secção 1.9]" },
+    { "nome": "Rafael Morais", "numero": "112731", "foto": "media/equipa/rafael_morais.webp", "atividade": "[A CONFIRMAR: atividade liderada (A1–A6)]", "competencias": "[A CONFIRMAR: competências — Secção 1.9]", "envolvimento": "[A CONFIRMAR: % de envolvimento — Secção 1.9]" }
+  ],
+  "qualidade": {
+    "titulo": "Qualidade da equipa",
+    "texto": "A equipa trabalhou em conjunto nas fases de envolvimento e investigação (definição do desafio, estado da arte e poster), o que garante alinhamento e métodos de trabalho comuns. Cada elemento lidera uma atividade, havendo correspondência direta entre competências e plano de trabalhos.",
+    "reforcos": [
+      { "icone": "user-plus", "titulo": "164 pessoas-mês de contratações", "texto": "Cobrem IA aplicada à geometria, desenvolvimento de software e operação de equipamentos industriais." },
+      { "icone": "building", "titulo": "DEM-UA", "texto": "Laboratórios e docentes podem apoiar a validação experimental." },
+      { "icone": "messages-square", "titulo": "Conselho Consultivo", "texto": "Garante a voz da comunidade e da indústria ao longo do projeto." }
+    ],
+    "parceiros": "[A CONFIRMAR: parceiros externos / consórcio, se existirem — Secção 1.9]"
+  },
+  "gestao": {
+    "titulo": "Estrutura de gestão em 3 níveis",
+    "niveis": [
+      { "titulo": "Coordenador", "sub": "Investigador responsável", "texto": "Relação com a entidade financiadora, reporte e gestão financeira. Decide quando não há consenso no Comité." },
+      { "titulo": "Comité de Gestão", "sub": "Coordenador + responsáveis A1–A6", "texto": "Cada responsável planeia as tarefas da sua atividade, acompanha os entregáveis e reporta ao Comité. Decisões técnicas por consenso." },
+      { "titulo": "Conselho Consultivo", "sub": "Comunidade + indústria", "texto": "Valida requisitos e resultados em cada milestone." }
+    ],
+    "cadencia": [
+      { "freq": "Quinzenal", "texto": "Reuniões técnicas" },
+      { "freq": "Mensal", "texto": "Reuniões do Comité de Gestão" },
+      { "freq": "Semestral", "texto": "Reuniões de acompanhamento, coincidentes com os milestones" }
+    ],
+    "reporte": "Relatórios semestrais e repositório partilhado. M2 e M3 são pontos de decisão go/no-go."
+  },
+  "metodologia": {
+    "titulo": "Metodologia CBL+ & Design Thinking",
+    "intro": "O projeto resulta da metodologia CBL+ (variação de Challenge-Based Learning criada para a UC de SEM), com o Design Thinking como base: vários conceitos são gerados numa fase de divergência e depois filtrados e refinados numa fase de convergência, em ciclos iterativos.",
+    "fases": [
+      { "n": 1, "titulo": "Envolvimento", "semanas": "Semanas 1–4", "texto": "Análise do mote e contacto com a sociedade. Através da divergência geram-se ideias que convergem na Big Idea, no desafio e nas questões essenciais." },
+      { "n": 2, "titulo": "Investigação", "semanas": "Semanas 5–9", "texto": "Pesquisa do estado da arte e benchmarking para validar a viabilidade técnico-científica das ideias. Poster de revisão apresentado na SEM Fair; formação de consórcios." },
+      { "n": 3, "titulo": "Ação", "semanas": "Semanas 10–14", "texto": "Refinamento das ideias e planeamento da prototipagem e materialização do projeto — converge na proposta IID-EM." }
+    ]
+  }
+}

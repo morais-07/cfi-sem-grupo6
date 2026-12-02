@@ -1,0 +1,68 @@
+{
+  "_fonte": "Bibliografia do Poster Ag3, transcrita tal como aparece no poster. A Secção 7 do relatório contém ainda as entradas de exemplo do modelo LaTeX e não é usada até estar finalizada.",
+  "referencias": [
+    {
+      "n": 1,
+      "texto": "J. M. Flynn et al., Int. J. Mach. Tools Manuf., 101, 79–101, 2016.",
+      "url": ""
+    },
+    {
+      "n": 2,
+      "texto": "DMG MORI, \"LASERTEC 65 3D\", dmgmori.com.",
+      "url": "https://www.dmgmori.com"
+    },
+    {
+      "n": 3,
+      "texto": "S. W. Williams et al., Mater. Sci. Technol., 32(7), 641–647, 2016.",
+      "url": ""
+    },
+    {
+      "n": 4,
+      "texto": "Autodesk, \"General Motors: generative design\", autodesk.com.",
+      "url": "https://www.autodesk.com"
+    },
+    {
+      "n": 5,
+      "texto": "C. Chen et al., \"CADCrafter\", Proc. IEEE/CVF CVPR, 2025.",
+      "url": ""
+    },
+    {
+      "n": 6,
+      "texto": "C. Wang et al., Addit. Manuf., 36, 101538, 2020.",
+      "url": ""
+    },
+    {
+      "n": 7,
+      "texto": "MIT News, \"How MIT's fab labs scaled around the world\", 2023.",
+      "url": ""
+    },
+    {
+      "n": 8,
+      "texto": "RailTarget, \"Deutsche Bahn hits the 100,000 spare part mark\", 2023.",
+      "url": ""
+    }
+  ],
+  "relatorioPendente": "[A CONFIRMAR: bibliografia final da Secção 7 do relatório (atualmente com entradas de exemplo do modelo)]",
+  "downloads": [
+    {
+      "titulo": "Poster — Centro de Fabrico Inteligente",
+      "sub": "Ag3 · Poster de revisão do estado da arte · SEM Fair",
+      "ficheiro": "downloads/poster_CFI.pdf",
+      "formato": "PDF",
+      "estado": "disponivel"
+    },
+    {
+      "titulo": "Relatório Final — Proposta IID-EM",
+      "sub": "Ac5 · Proposta de projeto de inovação, investigação e desenvolvimento",
+      "ficheiro": "downloads/relatorio_CFI.pdf",
+      "formato": "PDF",
+      "estado": "pendente",
+      "nota": "[A CONFIRMAR: versão final do relatório]"
+    }
+  ],
+  "declaracaoIA": {
+    "titulo": "Declaração de Uso de IA",
+    "texto": "Em linha com a Secção 8 do relatório e com o regime \"IA Integrada\" da componente Ac4, os autores declaram a utilização de ferramentas de IA generativa como apoio, assumindo total responsabilidade pela exatidão científica, originalidade, integridade e revisão crítica de todo o conteúdo. As ferramentas de IA não são consideradas coautoras. Este website foi construído com apoio de IA generativa (Claude Code), a partir do Relatório Final, do Poster e do Guião da UC.",
+    "pendente": "[A CONFIRMAR: tabelas finais de ferramentas e prompts — Secções 8.1 e 8.2 do relatório]"
+  }
+}
