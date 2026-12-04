@@ -97,7 +97,7 @@ function vision() {
   return `
   <section class="section section--tight" aria-label="Como será o CFI">
     <div class="container">
-      ${aiFigure({ src: 'media/ia/comunidade_plataforma.webp', alt: 'Cena ilustrativa: utilizadores e engenheiros numa célula de fabrico, com um ecrã da plataforma digital e peças metálicas reparadas sobre a bancada', w: 1600, h: 900, cls: 'aifig--wide reveal', caption: 'Como imaginamos o CFI: plataforma digital, célula híbrida e engenharia lado a lado.' })}
+      ${aiFigure({ src: 'media/ia/comunidade_plataforma.webp', alt: 'Cena ilustrativa: uma engenheira explica a um agricultor, a uma estudante e a um empresário local a peça mostrada no ecrã da célula de fabrico híbrido', w: 1600, h: 893, cls: 'aifig--wide reveal', caption: 'Como imaginamos o CFI: plataforma digital, célula híbrida e engenharia lado a lado.' })}
     </div>
   </section>`;
 }
@@ -173,7 +173,7 @@ function impact() {
         <p class="section-lead">${esc(P.rede)}</p>
       </header>
       <div class="imp-split">
-      ${aiFigure({ src: 'media/ia/pecas_reparadas.webp', alt: 'Cena ilustrativa: peças metálicas reparadas e aprovadas numa bancada de inspeção, com uma técnica a usar a plataforma digital', w: 1400, h: 788, cls: 'reveal', caption: 'Peças reparadas e aprovadas, em vez de deitadas fora.' })}
+      ${aiFigure({ src: 'media/ia/pecas_reparadas.webp', alt: 'Cena ilustrativa: peças metálicas reparadas, cada uma com uma etiqueta, alinhadas numa bancada em frente à célula de fabrico híbrido', w: 1600, h: 893, cls: 'reveal', caption: 'Peças reparadas e aprovadas, em vez de deitadas fora.' })}
       <ul class="impact4 impact4--2">
         ${P.impacto
           .map(

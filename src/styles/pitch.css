@@ -218,7 +218,7 @@
   .aifig figcaption > span:not(.aifig__tag) { display: none; }
 }
 @media (max-width: 560px) { .impact4--2 { grid-template-columns: 1fr; } }
-.imp-split .aifig img { object-position: 75% 80%; }
+.imp-split .aifig img { object-position: 50% 70%; }
 
 /* Download ainda não disponível */
 .dl__soon { flex: none; display: inline-flex; align-items: center; gap: 6px; align-self: center; padding: 6px 12px; border-radius: 999px; background: var(--sun); color: var(--night); font-size: 0.8rem; font-weight: 700; }

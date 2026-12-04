@@ -218,7 +218,7 @@ export function render() {
     <div class="container">
       ${sectionHead({ eyebrow: 'A célula piloto', title: 'Aditivo, subtrativo e inspeção — no mesmo espaço.', id: 'celula', lead: wf.celula.intro })}
       ${c.summary}
-      ${aiFigure({ src: 'media/ia/celula_piloto.webp', alt: 'Cena ilustrativa da célula piloto: robô de fabrico, técnicos com tablet e paquímetro e peças reparadas na bancada', w: 1400, h: 1050, cls: 'aifig--wide aifig--cell reveal', caption: 'Visão da célula piloto em funcionamento (ilustrativa).' })}
+      ${aiFigure({ src: 'media/ia/celula_piloto.webp', alt: 'Cena ilustrativa da célula piloto: uma única máquina com ecrã tátil, cabeças de fabrico, braço robótico e armazém de ferramentas; uma técnica no ecrã e um técnico a medir a peça', w: 1600, h: 893, cls: 'aifig--wide aifig--cell reveal', caption: 'Visão da célula piloto em funcionamento (ilustrativa).' })}
       <div class="cell-show">
         ${cellPlan()}
         <figure class="cell-photo reveal"><img src="${url('media/tecnologia/lasertec_65.webp')}" alt="Centro híbrido DMG MORI LASERTEC 65" width="667" height="393" loading="lazy" /><figcaption><strong>O núcleo:</strong> um centro híbrido da classe DMG MORI LASERTEC 65 DED hybrid, que repara e fabrica peças metálicas numa só máquina. <span class="muted">Imagem: DMG MORI [P2]</span></figcaption></figure>

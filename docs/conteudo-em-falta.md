@@ -34,10 +34,10 @@ Fontes usadas no site: `referencias/relatorio_CFI.pdf` (versão de 04/12/2026), 
 
 | Caminho | Usado em | Estado |
 |---|---|---|
-| `public/media/equipa/*.webp` (6) | Início, Equipa | ✅ Extraídas do poster. **Rafael Morais**: original com só 87×98 px — substituir por uma foto melhor (400×400). |
+| `public/media/equipa/*.webp` (6) | Início, Equipa | ✅ Extraídas do poster. Rafael Morais: foto nova, 400×400. |
 | `public/media/tecnologia/resumo_visual.webp` | Como funciona | ✅ Figura 1 do relatório. |
 | Esquema da célula piloto | Como funciona | ✅ Ilustração própria em SVG (código). Pode ser trocado por um render CAD real. |
-| `public/media/ia/*.webp` (3) | Início (2), Como funciona, Impacto & Ética | ✅ Geradas por IA no Canva e exportadas (designs "só imagem" ficaram na conta Canva). Todas têm a etiqueta **"Imagem gerada por IA"**. Atenção: têm texto inventado nos ecrãs (ex.: "PILOT CELL 01: ACTIVE", "QA PASS #842") — confirmar se a equipa as aceita. |
+| `public/media/ia/*.webp` (3) | Início (2), Como funciona, Impacto & Ética | ✅ Geradas no Nano Banana com a mesma máquina e a mesma peça (etiqueta "Imagem gerada por IA"). |
 | `public/media/poster/celula_hibrida.webp` | Início (hero) | ✅ Gerada no Nano Banana com o prompt único de `docs/prompts-nano-banana.md` (etiqueta "Imagem gerada por IA"). |
 | `public/media/poster/passo_1…7.webp` | Início (7 passos) | ✅ Geradas no Nano Banana (mesma máquina e mesma peça), 800×597 px. |
 | `public/media/tecnologia/lasertec_65.webp` | Como funciona | Deixou de estar no hero da página inicial; continua na página "Como funciona". |

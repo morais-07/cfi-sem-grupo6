@@ -79,7 +79,7 @@ export function render() {
   <section class="section" aria-labelledby="impacto">
     <div class="container">
       ${sectionHead({ eyebrow: 'O impacto', title: 'Do paradigma de substituição para o da reparação.', id: 'impacto', lead: d.impacto.intro })}
-      ${aiFigure({ src: 'media/ia/pecas_reparadas.webp', alt: 'Cena ilustrativa: peças metálicas reparadas e aprovadas numa bancada de inspeção', w: 1400, h: 788, cls: 'aifig--wide aifig--short reveal', caption: 'Reparar e reutilizar: o centro do impacto do CFI.' })}
+      ${aiFigure({ src: 'media/ia/pecas_reparadas.webp', alt: 'Cena ilustrativa: peças metálicas reparadas, cada uma com uma etiqueta, alinhadas numa bancada em frente à célula de fabrico híbrido', w: 1600, h: 893, cls: 'aifig--wide aifig--short reveal', caption: 'Reparar e reutilizar: o centro do impacto do CFI.' })}
       <ul class="impact4" style="margin-top:var(--s5)">
         ${d.impacto.pilares.map((p, i) => `<li class="imp imp--${i + 1} reveal"><span class="imp__i">${icon(p.icone, { size: 26 })}</span><h3>${esc(p.titulo)}</h3><p>${txt(p.texto)}</p></li>`).join('')}
       </ul>
