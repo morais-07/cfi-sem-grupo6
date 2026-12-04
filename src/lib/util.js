@@ -46,7 +46,7 @@ export const pct = (v, total, d = 1) => `${(Math.round((v / total) * 100 * 10 **
 export function sectionHead({ num: n, eyebrow, title, lead = '', id = '' }) {
   return `
   <header class="section-head reveal">
-    <div class="section-head__meta"><span class="section-num">${esc(n)}</span><span class="eyebrow">${esc(eyebrow)}</span></div>
+    ${eyebrow ? `<p class="kicker">${esc(eyebrow)}</p>` : ''}
     <h2 class="section-title"${id ? ` id="${id}"` : ''}>${esc(title)}</h2>
     ${lead ? `<p class="section-lead">${txt(lead)}</p>` : ''}
   </header>`;
@@ -59,7 +59,7 @@ export function pageHero({ num: n, title, lead, crumbs = [], chips = [] }) {
     <div class="container">
       <nav class="breadcrumb" aria-label="Localização">
         <ol>
-          <li><a href="${url()}">Visão Geral</a></li>
+          <li><a href="${url()}">Início</a></li>
           ${crumbs.map((c) => `<li aria-current="page">${esc(c)}</li>`).join('')}
         </ol>
       </nav>
@@ -147,4 +147,13 @@ export function initTabs(root, onChange) {
 // Garantir que nada fica invisível ao imprimir (conteúdo ainda por "revelar").
 if (typeof window !== 'undefined') {
   window.addEventListener('beforeprint', () => document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in')));
+}
+
+/** Imagem gerada por IA, sempre identificada como tal (regime "IA Integrada" da Ac4). */
+export function aiFigure({ src, alt, w, h, cls = '', caption = '' }) {
+  return `
+  <figure class="aifig ${cls}">
+    <img src="${url(src)}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async" />
+    <figcaption><span class="aifig__tag">Imagem gerada por IA</span>${caption ? `<span>${esc(caption)}</span>` : ''}</figcaption>
+  </figure>`;
 }

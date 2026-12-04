@@ -4,19 +4,19 @@ import refs from '../content/references.json';
 import { esc, txt, icon, url } from './util.js';
 
 export const NAV = [
-  { key: 'home', num: '01', label: 'Visão Geral', href: '' },
-  { key: 'tecnologia', num: '02', label: 'Fluxo & Célula', href: 'tecnologia/' },
+  { key: 'home', num: '01', label: 'Início', href: '' },
+  { key: 'tecnologia', num: '02', label: 'Como funciona', href: 'tecnologia/' },
   { key: 'plano', num: '03', label: 'Plano & Orçamento', href: 'plano-orcamento/' },
   { key: 'impacto', num: '04', label: 'Impacto & Ética', href: 'impacto-etica/' },
-  { key: 'equipa', num: '05', label: 'Equipa & Referências', href: 'equipa/' },
+  { key: 'equipa', num: '05', label: 'Equipa', href: 'equipa/' },
 ];
 
 export const brandMark = (cls = 'brand__mark') => `
   <svg class="${cls}" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
-    <rect width="34" height="34" rx="7" fill="#0F4C5C"/>
-    <circle cx="17" cy="17" r="9" fill="none" stroke="#A3E635" stroke-width="2.4"/>
-    <circle cx="17" cy="17" r="3.2" fill="#fff"/>
-    <path d="M17 4.5v4.2M17 25.3v4.2M4.5 17h4.2M25.3 17h4.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <rect width="34" height="34" rx="9" fill="#2747E8"/>
+    <path d="M15.5 9.5 22.9 13.75v8.5L15.5 26.5 8.1 22.25v-8.5Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="15.5" cy="18" r="3.1" fill="#FFC94D"/>
+    <path d="M26 3.6q.9 3.6 4.4 4.4-3.5.9-4.4 4.4-.9-3.5-4.4-4.4 3.5-.8 4.4-4.4Z" fill="#FF6B4A"/>
   </svg>`;
 
 function header(page) {
@@ -30,7 +30,7 @@ function header(page) {
       <nav class="nav" id="nav-principal" aria-label="Navegação principal">
         <ul class="nav__list">
           ${NAV.map(
-            (n) => `<li><a class="nav__link" href="${url(n.href)}"${n.key === page ? ' aria-current="page"' : ''}><span class="nav__num">${n.num}</span>${esc(n.label)}</a></li>`,
+            (n) => `<li><a class="nav__link" href="${url(n.href)}"${n.key === page ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`,
           ).join('')}
         </ul>
       </nav>
@@ -67,7 +67,6 @@ function drawer() {
       <div>
         <h3 class="eyebrow" style="margin-bottom:var(--s3)">Downloads</h3>
         <div class="dl-row">${dl(poster)}${dl(relatorio)}</div>
-        ${relatorio.estado !== 'disponivel' ? `<p style="margin-top:var(--s2);font-size:.85rem">${txt(relatorio.nota)}</p>` : ''}
       </div>
       <div>
         <h3 class="eyebrow" style="margin-bottom:var(--s3)">Perguntas a que este site responde</h3>
@@ -92,7 +91,7 @@ function footer() {
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="footer-brand">${brandMark('brand__mark')}<div><strong>CFI</strong><div style="font-size:.85rem;color:#cbd5e1">${esc(p.tituloPT)} · ${esc(p.tituloEN)}</div></div></div>
+          <div class="footer-brand">${brandMark('brand__mark')}<div><strong>CFI</strong><div style="font-size:.85rem;color:#c9cde0">${esc(p.tituloPT)} · ${esc(p.tituloEN)}</div></div></div>
           <p class="footer-small">${esc(p.programa)} desenvolvida no âmbito da UC ${esc(p.uc)}, Mestrado em Engenharia Mecânica, ${esc(p.instituicao)}.</p>
         </div>
         <div>
@@ -110,7 +109,7 @@ function footer() {
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Conteúdos baseados no Relatório Final (Proposta IID-EM) e no Poster Ag3 do Grupo 6.</span>
+        <span>Conteúdos baseados na proposta IID-EM e no Poster Ag3 do Grupo 6.</span>
         <span>SEM 2026/2027 · DEM — Universidade de Aveiro</span>
       </div>
     </div>

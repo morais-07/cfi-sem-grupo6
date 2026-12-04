@@ -1,232 +1,276 @@
-// 01 · Visão Geral (página executiva)
+// 01 · Início — página em formato pitch (apresentação do projeto, pouca densidade de texto)
 import ov from '../content/overview.json';
 import wf from '../content/workflow.json';
-import { esc, txt, icon, url, sectionHead, initTabs } from '../lib/util.js';
+import team from '../content/team.json';
+import { esc, icon, url, initTabs, aiFigure } from '../lib/util.js';
 
-const SHORT = ['Necessidade', 'IA adapta', 'CAD + CAE', 'CAM', 'Fabrico híbrido', 'Inspeção 3D', 'Peça final'];
+const P = ov.pitch;
+const SHORT = ['Necessidade', 'IA adapta', 'Engenheiro valida', 'CAM', 'Fabrico híbrido', 'Inspeção 3D', 'Peça final'];
+const posterRef = (n) => `<a class="ref" href="${url('equipa/')}#ref-p${n}" aria-label="Referência P${n} do Poster">[P${n}]</a>`;
 
-/** Esquema SVG interativo do ciclo CFI (7 etapas em torno do núcleo). */
-function loopSVG() {
-  const W = 740, H = 600, cx = 370, cy = 296, R = 212, r = 30;
-  const steps = wf.etapas;
-  const n = steps.length;
-  const pos = steps.map((_, i) => {
-    const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
-    return { a, x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) };
-  });
-  // arcos entre nós consecutivos (sem sobrepor os círculos)
-  const gap = (r + 9) / R;
-  const arcs = pos
-    .map((p, i) => {
-      const a0 = p.a + gap;
-      const a1 = pos[(i + 1) % n].a + (i + 1 === n ? 2 * Math.PI : 0) - gap;
-      const x0 = cx + R * Math.cos(a0), y0 = cy + R * Math.sin(a0);
-      const x1 = cx + R * Math.cos(a1), y1 = cy + R * Math.sin(a1);
-      return `<path class="loop__arc" d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" marker-end="url(#seta)"/>`;
-    })
-    .join('');
-  const nodes = steps
-    .map((s, i) => {
-      const { x, y, a } = pos[i];
-      const lx = cx + (R + r + 22) * Math.cos(a);
-      const ly = cy + (R + r + 22) * Math.sin(a);
-      const c = Math.cos(a);
-      const anchor = Math.abs(c) < 0.25 ? 'middle' : c > 0 ? 'start' : 'end';
-      const dy = Math.sin(a) < -0.6 ? -4 : Math.sin(a) > 0.6 ? 14 : 5;
-      const human = s.controloHumano;
-      return `
-      <a class="loop__node${human ? ' is-human' : ''}" href="${url('tecnologia/')}#etapa-${s.n}" data-step="${i}"
-         aria-label="Etapa ${s.n}: ${esc(s.titulo)}${human ? ' — controlo humano obrigatório' : ''}">
-        <circle class="loop__halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r + 8}"/>
-        <circle class="loop__dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>
-        <text class="loop__n" x="${x.toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="middle">${s.n}</text>
-        <text class="loop__label" x="${lx.toFixed(1)}" y="${(ly + dy).toFixed(1)}" text-anchor="${anchor}">${esc(SHORT[i])}</text>
-        ${human ? `<g transform="translate(${(x + r * 0.62).toFixed(1)} ${(y - r * 0.95).toFixed(1)})"><circle r="11" class="loop__shield-bg"/><path class="loop__shield" d="M0 -6 L5 -4 V0.5 C5 3.5 2.6 5.4 0 6.4 C-2.6 5.4 -5 3.5 -5 0.5 V-4 Z"/></g>` : ''}
-      </a>`;
-    })
-    .join('');
+/** Rótulo do Venn em duas linhas (1.ª palavra / resto), para caber dentro do círculo. */
+const vLabel = (t, x, y) => {
+  const [w1, ...rest] = String(t).split(' ');
+  const lines = rest.length ? [w1, rest.join(' ')] : [w1];
+  return `<text x="${x}" y="${y}" text-anchor="middle" class="venn__l">${lines.map((l, i) => `<tspan x="${x}" dy="${i ? '1.15em' : 0}">${esc(l)}</tspan>`).join('')}</text>`;
+};
 
+/** Ilustração própria: três capacidades isoladas que só o CFI junta. */
+function venn() {
+  const [a, b, c] = P.problema.circulos;
   return `
-  <svg class="loop" viewBox="0 0 ${W} ${H}" role="group" aria-labelledby="loop-title loop-desc">
-    <title id="loop-title">Fluxo do Centro de Fabrico Inteligente</title>
-    <desc id="loop-desc">Ciclo de 7 etapas: necessidade do utilizador, adaptação do projeto por IA, validação de engenharia CAD e CAE com aprovação humana obrigatória, planeamento CAM, fabrico híbrido, inspeção 3D e peça final verificada.</desc>
-    <defs>
-      <marker id="seta" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M1 1 L8 5 L1 9" fill="none" stroke="#2A7488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </marker>
-      <radialGradient id="hubg" cx="50%" cy="40%" r="65%">
-        <stop offset="0" stop-color="#155E70"/><stop offset="1" stop-color="#0C3B4E"/>
-      </radialGradient>
-    </defs>
-    <circle class="loop__orbit" cx="${cx}" cy="${cy}" r="${R - 58}"/>
-    <circle class="loop__orbit loop__orbit--outer" cx="${cx}" cy="${cy}" r="${R + 58}"/>
-    ${arcs}
-    <g class="loop__hub">
-      <circle cx="${cx}" cy="${cy}" r="104" fill="url(#hubg)"/>
-      <circle cx="${cx}" cy="${cy}" r="104" fill="none" stroke="#A3E635" stroke-opacity=".35" stroke-width="1"/>
-      <text x="${cx}" y="${cy - 30}" text-anchor="middle" class="loop__hub-acr">CFI</text>
-      <text x="${cx}" y="${cy + 2}" text-anchor="middle" class="loop__hub-t">Centro de Fabrico</text>
-      <text x="${cx}" y="${cy + 22}" text-anchor="middle" class="loop__hub-t">Inteligente</text>
-      <rect x="${cx - 26}" y="${cy + 36}" width="52" height="3" rx="1.5" fill="#84CC16"/>
-      <text x="${cx}" y="${cy + 60}" text-anchor="middle" class="loop__hub-s">IA + célula híbrida</text>
-    </g>
-    ${nodes}
+  <svg class="venn" viewBox="0 0 420 380" role="img" aria-labelledby="venn-t">
+    <title id="venn-t">${esc(a)}, ${esc(b)} e ${esc(c)} existem em separado; o CFI fica na interseção das três.</title>
+    <circle class="venn__c venn__c--1" cx="150" cy="140" r="112"/>
+    <circle class="venn__c venn__c--2" cx="270" cy="140" r="112"/>
+    <circle class="venn__c venn__c--3" cx="210" cy="244" r="112"/>
+    ${vLabel(a, 112, 104)}
+    ${vLabel(b, 308, 104)}
+    ${vLabel(c, 210, 296)}
+    <circle cx="210" cy="176" r="34" class="venn__hub"/>
+    <text x="210" y="184" text-anchor="middle" class="venn__hub-t">CFI</text>
   </svg>`;
 }
 
-export function render() {
-  const h = ov.hero;
-  const res = ov.resumo;
+function hero() {
+  const h = P.hero;
   return `
-  <section class="hero blueprint">
-    <div class="container hero__grid">
-      <div class="hero__copy">
-        <p class="hero__eyebrow">${esc(h.eyebrow)}</p>
-        <h1 class="hero__title">${esc(h.titulo)} <span class="hero__acr">(${esc(h.acronimo)})</span></h1>
-        <p class="hero__en">${esc(ov.projeto.tituloEN)}</p>
-        <p class="hero__lead">${esc(h.proposta)}</p>
-        <div class="hero__ctas">
-          <a class="btn btn--primary" href="${url(h.ctaPrimario.href)}">${esc(h.ctaPrimario.label)}${icon('arrow-right', { size: 18 })}</a>
-          <a class="btn btn--secondary" href="${url(h.ctaSecundario.href)}">${esc(h.ctaSecundario.label)}</a>
-          <a class="btn btn--ghost" href="${url(h.ctaPoster.href)}" download>${icon('download', { size: 18 })}${esc(h.ctaPoster.label)}</a>
+  <section class="phero">
+    <div class="container phero__grid">
+      <div class="phero__copy">
+        <p class="kicker">${esc(h.kicker)}</p>
+        <h1 class="phero__title">${esc(h.titulo)} <span class="phero__hl">${esc(h.destaque)}</span></h1>
+        <p class="phero__lead">${esc(h.lead)}</p>
+        <div class="phero__ctas">
+          <a class="btn btn--primary btn--lg" href="${url('tecnologia/')}">Ver como funciona ${icon('arrow-right', { size: 18 })}</a>
+          <a class="btn btn--secondary btn--lg" href="${url('downloads/poster_CFI.pdf')}" download>${icon('download', { size: 18 })}Poster (PDF)</a>
         </div>
-        <p class="hero__note">${icon('shield-check', { size: 18 })}<span><strong>Controlo humano obrigatório:</strong> a IA adapta projetos-base concebidos por engenheiros; nenhuma peça é fabricada sem validação CAE e aprovação de engenharia.</span></p>
       </div>
-      <div class="hero__visual">
-        ${loopSVG()}
-        <p class="loop__caption" aria-live="polite"><span class="mono">7 etapas</span> · selecione uma etapa para ver o detalhe</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="kpis" aria-label="Indicadores-chave">
-    <div class="container">
-      <dl class="kpi-strip">
-        ${ov.kpis
-          .map(
-            (k) => `
-          <div class="kpi reveal">
-            <dt class="kpi__label">${esc(k.rotulo)}</dt>
-            <dd class="kpi__value">${esc(k.valor)}</dd>
-            <dd class="kpi__detail">${esc(k.detalhe)}</dd>
-          </div>`,
-          )
-          .join('')}
-      </dl>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="pls-title">
-    <div class="container">
-      ${sectionHead({ num: '01.1', eyebrow: 'Enquadramento', title: 'Problema → Lacuna → Solução', id: 'pls-title', lead: 'As capacidades tecnológicas já existem. O que falta é integrá-las num local acessível, com engenharia responsável em cada decisão.' })}
-      <ol class="pls">
-        ${ov.problemaLacunaSolucao
-          .map(
-            (c, i) => `
-          <li class="pls__card pls__card--${c.id} reveal">
-            <div class="pls__top"><span class="icon-badge ${i === 0 ? 'icon-badge--amber' : i === 1 ? '' : 'icon-badge--green'}">${icon(c.icone, { size: 20 })}</span><span class="pls__step mono">0${i + 1}</span></div>
-            <h3>${esc(c.titulo)}</h3>
-            <p>${txt(c.texto)}</p>
-          </li>`,
-          )
-          .join('')}
-      </ol>
-    </div>
-  </section>
-
-  <section class="section section--alt" aria-labelledby="resumo-title">
-    <div class="container">
-      ${sectionHead({ num: '01.2', eyebrow: 'Secções 1.4–1.6 · 2.1–2.2', title: 'Resumo da proposta', id: 'resumo-title' })}
-      <div class="abstract reveal">
-        <div class="abstract__bar">
-          <div class="seg" role="tablist" aria-label="Idioma do resumo">
-            <button class="tab" role="tab" id="tab-pt" aria-controls="panel-pt" aria-selected="true" tabindex="0">PT</button>
-            <button class="tab" role="tab" id="tab-en" aria-controls="panel-en" aria-selected="false" tabindex="-1">EN</button>
-          </div>
-          <span class="chip chip--neutral">${icon('clock', { size: 14 })}${ov.projeto.duracaoMeses} meses · ${esc(ov.projeto.periodo)}</span>
-        </div>
-        ${['pt', 'en']
-          .map(
-            (l) => `
-          <div class="abstract__panel" role="tabpanel" id="panel-${l}" aria-labelledby="tab-${l}" tabindex="0" ${l === 'en' ? 'hidden lang="en"' : ''}>
-            <div class="abstract__grid">
-              <div>
-                <p class="eyebrow">${esc(res[l].rotulo)}</p>
-                <h3 class="abstract__title">${esc(res[l].titulo)}</h3>
-                <p class="abstract__text">${esc(res[l].texto)}</p>
-              </div>
-              <aside class="abstract__meta">
-                <div>
-                  <p class="eyebrow">${esc(res[l].rotuloPalavras)}</p>
-                  <ul class="chips" style="list-style:none;margin-top:8px">${res[l].palavras.map((w) => `<li class="chip">${esc(w)}</li>`).join('')}</ul>
-                </div>
-                <div>
-                  <p class="eyebrow">${esc(res[l].rotuloAreas)}</p>
-                  <ol class="areas" lang="pt-PT">${res.areas.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>
-                </div>
-              </aside>
-            </div>
-          </div>`,
-          )
-          .join('')}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="exc-title">
-    <div class="container">
-      ${sectionHead({ num: '01.3', eyebrow: 'Secção 3', title: 'Excelência técnico-científica', id: 'exc-title', lead: ov.excelencia.nota })}
-      <div class="grid grid--4">
-        ${ov.excelencia.blocos
-          .map(
-            (b) => `
-          <article class="card exc reveal">
-            <div class="exc__head"><span class="section-num">${esc(b.num)}</span><span class="eyebrow">${esc(b.limite)}</span></div>
-            <h3>${esc(b.titulo)}</h3>
-            <p class="exc__text">${txt(b.texto)}</p>
-          </article>`,
-          )
-          .join('')}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--alt quicknav" aria-labelledby="qn-title">
-    <div class="container">
-      ${sectionHead({ num: '01.4', eyebrow: 'Aprofundar', title: 'Explorar por critério de avaliação', id: 'qn-title' })}
-      <div class="grid grid--4">
-        ${ov.navegacao
-          .map(
-            (n) => `
-          <a class="qn-card reveal" href="${url(n.href)}">
-            <span class="qn-card__num mono">${esc(n.num)}</span>
-            <span class="icon-badge">${icon(n.icone, { size: 20 })}</span>
-            <span class="qn-card__title">${esc(n.titulo)}</span>
-            <span class="qn-card__text">${esc(n.texto)}</span>
-            <span class="qn-card__go">Abrir ${icon('arrow-right', { size: 16 })}</span>
-          </a>`,
-          )
-          .join('')}
+      <div class="phero__visual" aria-label="Do pedido à peça, em quatro passos">
+        <div class="phero__blob" aria-hidden="true"></div>
+        <figure class="phero__img">
+          <img src="${url(h.imagem.src)}" alt="${esc(h.imagem.alt)}" width="1400" height="708" fetchpriority="high" />
+          <figcaption title="${esc(h.imagem.credito)}"><span class="aifig__tag">Imagem gerada por IA</span><span class="sr-only">${esc(h.imagem.credito)}</span></figcaption>
+        </figure>
+        <ol class="phero__steps">
+          ${h.cartoes
+            .map(
+              (c, i) => `<li class="pstep pstep--${i + 1}${c.humano ? ' is-human' : ''}"><span class="pstep__i">${icon(c.icone, { size: 18 })}</span><span>${esc(c.texto)}</span></li>`,
+            )
+            .join('')}
+        </ol>
       </div>
     </div>
   </section>`;
 }
 
+function numbers() {
+  return `
+  <section class="nband" aria-label="O projeto em números">
+    <div class="container">
+      <ul class="nband__list">
+        ${P.numeros.map((n) => `<li class="reveal"><strong>${esc(n.valor)}</strong><span>${esc(n.rotulo)}</span></li>`).join('')}
+      </ul>
+    </div>
+  </section>`;
+}
+
+function problem() {
+  const p = P.problema;
+  return `
+  <section class="section" aria-labelledby="prob-t">
+    <div class="container split">
+      <div class="reveal">
+        <p class="kicker">${esc(p.kicker)}</p>
+        <h2 class="section-title" id="prob-t">${esc(p.titulo)}</h2>
+        <p class="section-lead">${esc(p.lead)}</p>
+        <ul class="proofs">
+          ${p.provas.map((x) => `<li><strong>${esc(x.valor)}</strong><span>${esc(x.texto)} ${posterRef(x.ref)}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="reveal">${venn()}</div>
+    </div>
+  </section>`;
+}
+
+function vision() {
+  return `
+  <section class="section section--tight" aria-label="Como será o CFI">
+    <div class="container">
+      ${aiFigure({ src: 'media/ia/comunidade_plataforma.webp', alt: 'Cena ilustrativa: utilizadores e engenheiros numa célula de fabrico, com um ecrã da plataforma digital e peças metálicas reparadas sobre a bancada', w: 1600, h: 900, cls: 'aifig--wide reveal', caption: 'Como imaginamos o CFI: plataforma digital, célula híbrida e engenharia lado a lado.' })}
+    </div>
+  </section>`;
+}
+
+function how() {
+  return `
+  <section class="section section--alt" aria-labelledby="how-t">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="kicker">A solução</p>
+        <h2 class="section-title" id="how-t">Da fotografia à peça, em 7 passos.</h2>
+        <p class="section-lead">Uma plataforma digital e uma célula de fabrico híbrido trabalham como um só sistema.</p>
+      </header>
+      <ol class="steps7">
+        ${wf.etapas
+          .map(
+            (s, i) => `
+          <li class="reveal">
+            <a class="s7${s.controloHumano ? ' is-human' : ''}" href="${url('tecnologia/')}#etapa-${s.n}">
+              <span class="s7__n">${s.n}</span>
+              <span class="s7__img"><img src="${url(`media/poster/passo_${s.n}.webp`)}" alt="" width="320" height="230" loading="lazy" decoding="async" /><span class="s7__i">${icon(s.icone, { size: 18 })}</span></span>
+              <strong>${esc(SHORT[i])}</strong>
+              <span class="s7__d">${esc(s.curto)}</span>
+            </a>
+          </li>`,
+          )
+          .join('')}
+      </ol>
+      <p class="steps7__note"><span class="aifig__tag">Imagens geradas por IA</span> Ilustrações do poster inicial do grupo: a mesma peça, do pedido à entrega.</p>
+      <div class="promise reveal">
+        <span class="promise__i">${icon('shield-check', { size: 28 })}</span>
+        <div><h3>${esc(P.garantia.titulo)}</h3><p>${esc(P.garantia.texto)}</p></div>
+        <a class="btn btn--secondary" href="${url('tecnologia/')}">Explorar o fluxo ${icon('arrow-right', { size: 18 })}</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+function roadmap() {
+  return `
+  <section class="section section--night" aria-labelledby="road-t">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="kicker">O plano</p>
+        <h2 class="section-title" id="road-t">24 meses. 4 metas verificáveis.</h2>
+        <p class="section-lead">Dois pontos de decisão go/no-go (meses 12 e 18) protegem o investimento.</p>
+      </header>
+      <ol class="road">
+        ${P.metas
+          .map(
+            (m, i) => `
+          <li class="road__m reveal${i === 1 || i === 2 ? ' is-gate' : ''}">
+            <span class="road__dot" aria-hidden="true"></span>
+            <span class="road__when">Mês ${m.mes}${i === 1 || i === 2 ? ' · go/no-go' : ''}</span>
+            <strong class="road__v">${esc(m.valor)}</strong>
+            <span class="road__t">${esc(m.texto)}</span>
+          </li>`,
+          )
+          .join('')}
+      </ol>
+      <p class="road__cta reveal"><a class="btn btn--accent" href="${url('plano-orcamento/')}">Ver plano e orçamento ${icon('arrow-right', { size: 18 })}</a></p>
+    </div>
+  </section>`;
+}
+
+function impact() {
+  return `
+  <section class="section" aria-labelledby="imp-t">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="kicker">O impacto</p>
+        <h2 class="section-title" id="imp-t">Reparar, produzir e partilhar — localmente.</h2>
+        <p class="section-lead">${esc(P.rede)}</p>
+      </header>
+      <div class="imp-split">
+      ${aiFigure({ src: 'media/ia/pecas_reparadas.webp', alt: 'Cena ilustrativa: peças metálicas reparadas e aprovadas numa bancada de inspeção, com uma técnica a usar a plataforma digital', w: 1400, h: 788, cls: 'reveal', caption: 'Peças reparadas e aprovadas, em vez de deitadas fora.' })}
+      <ul class="impact4 impact4--2">
+        ${P.impacto
+          .map(
+            (x, i) => `<li class="imp imp--${i + 1} reveal"><span class="imp__i">${icon(x.icone, { size: 26 })}</span><h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p></li>`,
+          )
+          .join('')}
+      </ul>
+      </div>
+      <p class="center-cta reveal"><a class="link-arrow" href="${url('impacto-etica/')}">Impacto, ética e riscos ${icon('arrow-right', { size: 16 })}</a></p>
+    </div>
+  </section>`;
+}
+
+function people() {
+  return `
+  <section class="section section--alt" aria-labelledby="team-t">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="kicker">A equipa</p>
+        <h2 class="section-title" id="team-t">Seis engenheiros mecânicos. Três grupos.</h2>
+        <p class="section-lead">O Grupo 6 coordena; dois grupos parceiros reforçam a maquinação inteligente e a monitorização com IA.</p>
+      </header>
+      <ul class="faces">
+        ${team.membros
+          .map(
+            (m) => `
+          <li class="face reveal">
+            <img src="${url(m.foto)}" alt="" width="160" height="160" loading="lazy" />
+            <strong>${esc(m.nome)}</strong>
+            <span>${esc(m.funcao)}</span>
+          </li>`,
+          )
+          .join('')}
+      </ul>
+      <p class="center-cta reveal">
+        <span class="chip chip--green">${icon('handshake', { size: 14 })}Consórcio: Grupo 6 · Grupo X · Grupo 10</span>
+        <a class="link-arrow" href="${url('equipa/')}">Conhecer a equipa ${icon('arrow-right', { size: 16 })}</a>
+      </p>
+    </div>
+  </section>`;
+}
+
+function abstract() {
+  const res = ov.resumo;
+  return `
+  <section class="section section--tight" aria-label="Resumo da proposta">
+    <div class="container">
+      <details class="more reveal">
+        <summary>Resumo da proposta (PT / EN)<span class="more__hint">para avaliadores</span></summary>
+        <div class="more__body abstract">
+          <div class="abstract__bar">
+            <div class="seg" role="tablist" aria-label="Idioma do resumo">
+              <button class="tab" role="tab" id="tab-pt" aria-controls="panel-pt" aria-selected="true" tabindex="0">PT</button>
+              <button class="tab" role="tab" id="tab-en" aria-controls="panel-en" aria-selected="false" tabindex="-1">EN</button>
+            </div>
+          </div>
+          ${['pt', 'en']
+            .map(
+              (l) => `
+            <div class="abstract__panel" role="tabpanel" id="panel-${l}" aria-labelledby="tab-${l}" tabindex="0" ${l === 'en' ? 'hidden lang="en"' : ''}>
+              <h3 class="abstract__title">${esc(res[l].titulo)}</h3>
+              <p class="abstract__text">${esc(res[l].texto)}</p>
+              <ul class="chips" style="list-style:none;margin-top:12px">${res[l].palavras.map((w) => `<li class="chip">${esc(w)}</li>`).join('')}</ul>
+            </div>`,
+            )
+            .join('')}
+        </div>
+      </details>
+    </div>
+  </section>`;
+}
+
+function finalCta() {
+  const cards = [
+    { href: 'tecnologia/', icone: 'workflow', t: 'Como funciona', d: 'O fluxo, a célula e o estado da arte' },
+    { href: 'plano-orcamento/', icone: 'chart-gantt', t: 'Plano & Orçamento', d: 'Cronograma, metas e 3,1 M€' },
+    { href: 'impacto-etica/', icone: 'scale', t: 'Impacto & Ética', d: 'Benefícios, salvaguardas e riscos' },
+    { href: 'equipa/', icone: 'users', t: 'Equipa', d: 'Pessoas, consórcio e referências' },
+  ];
+  return `
+  <section class="section section--cobalt" aria-labelledby="cta-t">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="kicker">Saber mais</p>
+        <h2 class="section-title" id="cta-t">Explore a proposta.</h2>
+      </header>
+      <div class="cta4">
+        ${cards.map((c) => `<a class="cta-card reveal" href="${url(c.href)}">${icon(c.icone, { size: 26 })}<strong>${c.t}</strong><span>${c.d}</span>${icon('arrow-up-right', { size: 20, cls: 'cta-card__go' })}</a>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+export function render() {
+  return hero() + numbers() + problem() + vision() + how() + roadmap() + impact() + people() + abstract() + finalCta();
+}
+
 export function mount(root) {
   initTabs(root.querySelector('.abstract .seg'));
-
-  // Legenda dinâmica do esquema
-  const cap = root.querySelector('.loop__caption');
-  const base = cap.innerHTML;
-  const show = (i) => {
-    const s = wf.etapas[i];
-    cap.innerHTML = `<span class="mono">Etapa ${s.n}</span> <strong>${esc(s.titulo)}</strong> — ${esc(s.curto)}${s.controloHumano ? ' · <span class="chip chip--crimson">Controlo humano obrigatório</span>' : ''}`;
-  };
-  root.querySelectorAll('.loop__node').forEach((a) => {
-    const i = +a.dataset.step;
-    a.addEventListener('mouseenter', () => show(i));
-    a.addEventListener('focus', () => show(i));
-    a.addEventListener('mouseleave', () => (cap.innerHTML = base));
-    a.addEventListener('blur', () => (cap.innerHTML = base));
-  });
 }

@@ -1,59 +1,69 @@
 /* ==========================================================================
    CFI — Centro de Fabrico Inteligente · Design tokens + componentes
-   Identidade: Light Scientific-Industrial (instituto de investigação europeu)
+   Identidade: "Oficina Comunitária" — creme, cobalto, coral e amarelo
    ========================================================================== */
 
 :root {
+  /* ===== Identidade CFI · "Oficina Comunitária" =====
+     Creme quente + azul-cobalto (marca) + coral (energia/IA/controlo humano) + amarelo (marcos).
+     Os nomes antigos (green/petrol/amber/crimson) mantêm-se como aliases semânticos. */
+  --cream: #faf7f2;
+  --cobalt: #2747e8;
+  --coral: #ff6b4a;
+  --sun: #ffc94d;
+  --night: #14161a;
+
   /* Superfícies */
-  --bg: #f8fafc;
+  --bg: #faf7f2;
   --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
+  --surface-2: #f3eee6;
+  --line: #e8e1d6;
+  --line-strong: #d6ccbd;
 
   /* Tinta */
-  --ink-900: #0f172a;
-  --ink-700: #334155;
-  --ink-500: #64748b; /* metadados — 4,76:1 em branco */
+  --ink-900: #14161a;
+  --ink-700: #3a3d45;
+  --ink-500: #67645e; /* metadados — ≥ 4,9:1 em creme */
 
-  /* Verde UA/DEM — 600 decorativo, 700 para texto (AA) */
-  --green-50: #f7fee7;
-  --green-100: #ecfccb;
-  --green-300: #bef264;
-  --green-500: #7cb342;
-  --green-600: #65a30d;
-  --green-700: #4d7c0f;
-  --green-800: #3f6212;
+  /* Primária — cobalto (600 marca/decorativo, 700 texto AA) */
+  --green-50: #eef1fe;
+  --green-100: #dce3fd;
+  --green-300: #9db0f7;
+  --green-500: #4a66ee;
+  --green-600: #2747e8;
+  --green-700: #1f3ac4;
+  --green-800: #182e9c;
 
-  /* Petróleo industrial */
-  --petrol-50: #eef6f8;
-  --petrol-100: #d5e8ed;
-  --petrol-300: #8dbac6;
-  --petrol-500: #2a7488;
-  --petrol-700: #0f4c5c;
-  --petrol-900: #0c3b4e;
+  /* Secundária — tinta-noite azulada (fundos escuros, links) */
+  --petrol-50: #eef0f7;
+  --petrol-100: #dadfee;
+  --petrol-300: #8d96b8;
+  --petrol-500: #3b4b8c;
+  --petrol-700: #1e2a5e;
+  --petrol-900: #141b3d;
 
   /* Semântica */
-  --amber-500: #d97706;
-  --amber-700: #b45309;
-  --amber-50: #fffbeb;
-  --crimson-600: #dc2626;
-  --crimson-700: #b91c1c;
-  --crimson-50: #fef2f2;
-  --emerald-600: #059669;
-  --emerald-700: #047857;
-  --emerald-50: #ecfdf5;
+  --amber-500: #f5b400;
+  --amber-700: #8a5a00;
+  --amber-50: #fff7db;
+  --crimson-600: #ff6b4a;
+  --crimson-700: #c2401f;
+  --crimson-50: #fff0ec;
+  --emerald-600: #12a26b;
+  --emerald-700: #0b7a50;
+  --emerald-50: #e9f9f1;
 
   /* Tipografia */
-  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Inter Variable', 'Inter', system-ui, sans-serif;
 
   /* Espaçamento (escala de 4) */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
 
-  --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 16px;
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 24px;
   --shadow-1: 0 1px 2px rgb(15 23 42 / 0.05), 0 1px 1px rgb(15 23 42 / 0.03);
   --shadow-2: 0 4px 16px -4px rgb(15 23 42 / 0.10), 0 2px 4px rgb(15 23 42 / 0.04);
   --shadow-3: 0 24px 48px -12px rgb(15 23 42 / 0.22);
@@ -84,7 +94,7 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, h4 { color: var(--ink-900); line-height: 1.2; margin: 0; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--ink-900); line-height: 1.12; margin: 0; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
 p { margin: 0; }
 a { color: var(--petrol-700); text-underline-offset: 3px; }
 a:hover { color: var(--petrol-900); }
@@ -92,7 +102,7 @@ img { max-width: 100%; display: block; }
 ul, ol { margin: 0; padding: 0; }
 button { font: inherit; color: inherit; }
 table { border-collapse: collapse; }
-.mono, code { font-family: var(--font-mono); font-feature-settings: 'zero' 0; }
+.mono, code { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .tnum { font-variant-numeric: tabular-nums; }
 .icon { flex-shrink: 0; vertical-align: middle; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -128,7 +138,7 @@ main:focus { outline: none; }
 .brand { display: flex; align-items: center; gap: var(--s3); text-decoration: none; color: var(--ink-900); min-height: 44px; }
 .brand__mark { width: 34px; height: 34px; flex-shrink: 0; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.1; }
-.brand__acr { font-family: var(--font-mono); font-weight: 500; font-size: 0.95rem; letter-spacing: 0.04em; }
+.brand__acr { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--ink-900); }
 .brand__name { font-size: 0.75rem; color: var(--ink-500); }
 
 .nav { margin-left: auto; }
@@ -421,3 +431,70 @@ main:focus { outline: none; }
   a { color: #000; text-decoration: none; }
   .gantt-scroll, .table-wrap { overflow: visible !important; }
 }
+
+/* ==========================================================================
+   Camada de marca "Oficina Comunitária" (sobrepõe os estilos base acima)
+   ========================================================================== */
+body { background: var(--bg); color: var(--ink-700); }
+::selection { background: var(--sun); color: var(--night); }
+a { color: var(--green-700); }
+a:hover { color: var(--green-800); }
+.site-header { background: rgb(250 247 242 / 0.9); border-bottom-color: transparent; box-shadow: 0 1px 0 var(--line); }
+.nav__link { border-radius: 999px; font-weight: 500; }
+.nav__link:hover { background: #fff; }
+.nav__link[aria-current='page'] { color: var(--night); background: #fff; box-shadow: inset 0 0 0 1.5px var(--night); }
+.nav__link[aria-current='page']::after { display: none; }
+@media (max-width: 1120px) { .nav__link { border-radius: 0; } .nav__link[aria-current='page'] { box-shadow: inset 3px 0 0 var(--cobalt); } }
+
+.btn { border-radius: 999px; font-weight: 600; }
+.btn--primary { background: var(--cobalt); color: #fff; }
+.btn--primary:hover { background: var(--green-800); color: #fff; }
+.btn--accent { background: var(--coral); color: var(--night); }
+.btn--accent:hover { background: #ff8366; color: var(--night); }
+.btn--secondary { background: #fff; color: var(--night); border: 1.5px solid var(--night); }
+.btn--secondary:hover { background: var(--night); color: #fff; border-color: var(--night); }
+.btn--lg { min-height: 54px; padding: 0 28px; font-size: 1.02rem; }
+
+.section--alt { background: #fff; border-block: 0; }
+.section--night { background: var(--night); color: #d9dbe3; }
+.section--night h2, .section--night h3 { color: #fff; }
+.section--cobalt { background: var(--cobalt); color: #e4e9ff; }
+.section--cobalt h2, .section--cobalt h3 { color: #fff; }
+.section-title { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.05; }
+.section-head { margin-bottom: var(--s7); }
+.kicker {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 var(--s3);
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--crimson-700);
+}
+.kicker::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+.section--night .kicker, .section--cobalt .kicker { color: var(--sun); }
+.section--night .kicker::before, .section--cobalt .kicker::before { background: var(--sun); }
+.section--night .section-lead { color: #c3c6d2; }
+.section--cobalt .section-lead { color: #dfe5ff; }
+
+.card { border-radius: var(--radius-lg); border-color: var(--line); box-shadow: 0 1px 0 rgb(20 22 26 / 0.04); }
+.icon-badge { border-radius: 12px; }
+.chip { font-family: var(--font-sans); }
+.site-footer { background: var(--night); color: #c9cde0; }
+.site-footer a { color: #fff; }
+
+/* Bloco "Ver detalhe" (informação secundária recolhida) */
+.more { margin-top: var(--s6); border: 1.5px solid var(--line); border-radius: var(--radius-lg); background: #fff; }
+.more > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+  padding: var(--s4) var(--s5); font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--night); min-height: 56px;
+}
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: '+'; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); font-size: 1.3rem; font-weight: 500; flex: none; transition: transform var(--t-med) var(--ease-out); }
+.more[open] > summary::after { transform: rotate(45deg); background: var(--sun); }
+.more > summary:hover::after { background: var(--sun); }
+.more__body { padding: 0 var(--s5) var(--s5); }
+.more__hint { font-family: var(--font-sans); font-size: 0.85rem; font-weight: 500; color: var(--ink-500); margin-left: auto; margin-right: var(--s2); }
+@media print { .more { border: 0; } .more > summary::after { display: none; } }
+.page-hero { background: var(--bg); border-bottom: 0; padding-block: var(--s8) var(--s6); position: relative; overflow: hidden; }
+.page-hero::after { content: ''; position: absolute; right: -80px; top: -80px; width: 280px; height: 280px; border-radius: 50%; background: var(--sun); opacity: .55; z-index: 0; }
+.page-hero .container { position: relative; z-index: 1; }
+.page-hero__num { display: none; }
+.page-hero__title { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+.page-hero__lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 60ch; }
+.jump-links a { border-radius: 999px; background: #fff; border: 1.5px solid var(--line); }

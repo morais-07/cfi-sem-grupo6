@@ -163,7 +163,7 @@ function deliverables() {
   <p class="result-count" aria-live="polite" data-del-count>${plan.entregaveis.length} de ${plan.entregaveis.length} entregáveis</p>
   <div class="table-wrap">
     <table class="table table--stack">
-      <caption>Tabela 4 — Lista de entregáveis.</caption>
+      <caption>Lista de entregáveis.</caption>
       <thead><tr><th scope="col">N.º</th><th scope="col">Tarefa</th><th scope="col">Título</th><th scope="col">Data</th><th scope="col">Tipo</th></tr></thead>
       <tbody>
         ${plan.entregaveis
@@ -184,7 +184,7 @@ function deliverables() {
 }
 
 /* ---------------- Orçamento ---------------- */
-const CSSCOL = { equip: '#0F4C5C', indiretos: '#CBD5E1', rh: '#65A30D', outras: '#5B8FA0', mat: '#B45309', eventos: '#94A3B8' };
+const CSSCOL = { equip: '#2747E8', indiretos: '#D6CCBD', rh: '#FF6B4A', outras: '#8D96B8', mat: '#F5B400', eventos: '#14161A' };
 
 function chartRubricas() {
   const rows = [...budget.rubricas].sort((a, b) => b.total - a.total);
@@ -248,7 +248,7 @@ function tableResumo() {
   const ind = budget.rubricas.find((x) => x.indireto);
   return `
   <div class="table-wrap"><table class="table table--stack">
-    <caption>Tabela 5 — Quadro resumo do orçamento por rubrica e ano (euros). O projeto tem 24 meses, pelo que não há despesa no ano 3.</caption>
+    <caption>Quadro resumo do orçamento por rubrica e ano (euros). O projeto tem 24 meses, pelo que não há despesa no ano 3.</caption>
     <thead><tr><th scope="col">Rubrica de despesa</th><th scope="col" class="num">Ano 1</th><th scope="col" class="num">Ano 2</th><th scope="col" class="num">Ano 3</th><th scope="col" class="num">Total</th></tr></thead>
     <tbody>
       ${diretas.map((x) => r(x)).join('')}
@@ -263,7 +263,7 @@ function tableRH() {
   const rh = budget.recursosHumanos;
   return `
   <div class="table-wrap"><table class="table table--stack">
-    <caption>Tabela 6 — Recursos humanos (custo mensal com encargos da entidade empregadora).</caption>
+    <caption>Recursos humanos (custo mensal com encargos da entidade empregadora).</caption>
     <thead><tr><th scope="col">Perfil</th><th scope="col">Tarefas</th><th scope="col">Meses</th><th scope="col" class="num">PM</th><th scope="col" class="num">€/mês</th><th scope="col" class="num">Total</th></tr></thead>
     <tbody>
       ${rh.perfis
@@ -280,7 +280,7 @@ function tableEquip() {
   const eq = wf.celula.equipamentos;
   return `
   <div class="table-wrap"><table class="table table--stack">
-    <caption>Tabela 7 — Equipamento (valores de mercado estimados, a confirmar por cotação).</caption>
+    <caption>Equipamento (valores de mercado estimados, a confirmar por cotação).</caption>
     <thead><tr><th scope="col">Equipamento</th><th scope="col">Tarefas</th><th scope="col" class="num">Valor</th><th scope="col" class="num">% equip.</th></tr></thead>
     <tbody>
       ${eq.map((e) => `<tr><td data-label="Equipamento">${esc(e.nome)}<span class="desc">${esc(e.classe)}</span></td><td class="mono" data-label="Tarefas">${e.tarefas.join(', ')}</td><td class="num" data-label="Valor">${eur(e.valor)}</td><td class="num" data-label="% equip.">${pct(e.valor, wf.celula.total)}</td></tr>`).join('')}
@@ -327,18 +327,19 @@ function budgetDash() {
     <div class="bkpi"><span class="bkpi__l">Custos indiretos (25 %)</span><span class="bkpi__v mono">${eur(budget.indiretos.valor)}</span></div>
     <div class="bkpi"><span class="bkpi__l">Ano 1 · Ano 2 · Ano 3</span><span class="bkpi__v mono">82 % · 18 % · 0 %</span></div>
   </div>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#E2E8F0"/><rect width="2" height="6" fill="#94A3B8"/></pattern></defs></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F3EEE6"/><rect width="2" height="6" fill="#B9AE9C"/></pattern></defs></svg>
   <div class="charts reveal">
     ${chartRubricas()}
     ${chartAnos()}
   </div>
   <div class="callout reveal" style="margin-top:var(--s5)">${icon('info', { size: 20 })}<p>${esc(budget.callout)}</p></div>
-  <div class="budget-tabs reveal">
+  <details class="more reveal"><summary>Ver as tabelas do orçamento (RH, equipamento, fundamentação)<span class="more__hint">detalhe</span></summary><div class="more__body">
+  <div class="budget-tabs">
     <div class="tablist" role="tablist" aria-label="Tabelas de orçamento">
       ${tabs.map((t, i) => `<button class="tab" role="tab" id="btab-${t.id}" aria-controls="bpanel-${t.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(t.label)}</button>`).join('')}
     </div>
     ${tabs.map((t, i) => `<div class="tabpanel" role="tabpanel" id="bpanel-${t.id}" aria-labelledby="btab-${t.id}" tabindex="0" ${i ? 'hidden' : ''}>${t.html}</div>`).join('')}
-  </div>`;
+  </div></div></details>`;
 }
 
 /* ---------------- Página ---------------- */
@@ -348,38 +349,33 @@ export function render() {
     num: '03',
     title: 'Plano & Orçamento',
     crumbs: ['Plano & Orçamento'],
-    lead: `Seis atividades (A1–A6) e 17 tarefas em 24 meses (${plan.anos[0].periodo.split(' – ')[0]} – ${plan.anos[1].periodo.split(' – ')[1]}), com 4 milestones — dois deles pontos de decisão go/no-go — e um orçamento de ${eur(budget.total)}.`,
+    lead: `24 meses (${plan.anos[0].periodo.split(' – ')[0]} – ${plan.anos[1].periodo.split(' – ')[1]}), 4 metas e ${eur(budget.total)} — com dois pontos de decisão go/no-go antes de avançar.`,
     chips: [
+      { id: 'milestones', label: 'As metas' },
       { id: 'cronograma', label: 'Cronograma' },
-      { id: 'milestones', label: 'Milestones' },
-      { id: 'entregaveis', label: 'Entregáveis' },
       { id: 'orcamento', label: 'Orçamento' },
     ],
   })}
-  <section class="section" aria-labelledby="cronograma">
+  <section class="section" aria-labelledby="milestones">
     <div class="container">
-      ${sectionHead({ num: '03.1', eyebrow: 'Tabela 2 · Figura 2', title: 'Cronograma de 24 meses', id: 'cronograma', lead: plan.gestao })}
+      ${sectionHead({ eyebrow: 'As metas', title: 'Quatro fases, quatro metas.', id: 'milestones', lead: 'Cada fase termina num milestone verificável. Nos meses 12 e 18 decide-se se o projeto avança (go/no-go).' })}
       <ol class="phases reveal">
-        ${plan.fases.map((f) => `<li><span class="mono phases__n">(${f.n})</span><strong>${esc(f.titulo)}</strong><span class="muted mono">Meses ${esc(f.meses)} · ${esc(f.ref)}</span></li>`).join('')}
+        ${plan.fases.map((f) => `<li><span class="mono phases__n">(${f.n})</span><strong>${esc(f.titulo)}</strong><span class="muted mono">Meses ${esc(f.meses)}</span></li>`).join('')}
       </ol>
-      ${gantt()}
-    </div>
-  </section>
-  <section class="section section--alt" aria-labelledby="milestones">
-    <div class="container">
-      ${sectionHead({ num: '03.2', eyebrow: 'Tabela 3 · Secção 5.1.1', title: '4 Milestones & pontos de decisão', id: 'milestones', lead: 'Cada milestone coincide com uma reunião semestral de acompanhamento. M2 e M3 são pontos de decisão go/no-go.' })}
       ${milestones()}
     </div>
   </section>
-  <section class="section" aria-labelledby="entregaveis">
+  <section class="section section--alt" aria-labelledby="cronograma">
     <div class="container">
-      ${sectionHead({ num: '03.3', eyebrow: 'Tabela 4', title: `${plan.entregaveis.length} Entregáveis`, id: 'entregaveis' })}
-      ${deliverables()}
+      ${sectionHead({ eyebrow: 'O cronograma', title: '6 atividades a correr em paralelo.', id: 'cronograma', lead: 'Plataforma digital e célula física são desenvolvidas ao mesmo tempo e só se juntam depois do mês 12. Toque numa barra para ver a tarefa.' })}
+      ${gantt()}
+      <details class="more reveal"><summary>Ver os ${plan.entregaveis.length} entregáveis<span class="more__hint">detalhe</span></summary><div class="more__body">${deliverables()}</div></details>
+      <details class="more reveal"><summary>Como o projeto é gerido<span class="more__hint">ver</span></summary><div class="more__body"><p>${esc(plan.gestao)}</p></div></details>
     </div>
   </section>
-  <section class="section section--alt" aria-labelledby="orcamento">
+  <section class="section" aria-labelledby="orcamento">
     <div class="container">
-      ${sectionHead({ num: '03.4', eyebrow: 'Secção 6 · Tabelas 5–8', title: `Orçamento — ${eur(budget.total)}`, id: 'orcamento' })}
+      ${sectionHead({ eyebrow: 'O orçamento', title: `${eur(budget.total)}, investidos sobretudo na célula.`, id: 'orcamento', lead: 'Cerca de 74 % das despesas diretas são equipamento: a célula piloto continua a funcionar depois do projeto e é a base física do CFI.' })}
       ${budgetDash()}
     </div>
   </section>`;

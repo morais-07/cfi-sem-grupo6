@@ -1,6 +1,6 @@
 // 04 · Impacto & Ética
 import d from '../content/impact_ethics_risks.json';
-import { esc, txt, icon, sectionHead, pageHero } from '../lib/util.js';
+import { esc, txt, icon, sectionHead, pageHero, aiFigure } from '../lib/util.js';
 
 const R = d.riscos;
 const lvl = (v, arr) => arr.indexOf(v); // 0 baixa/o · 1 média/o · 2 alta/o
@@ -41,7 +41,7 @@ function riskTable() {
   </div>
   <div class="table-wrap">
     <table class="table table--stack">
-      <caption>Tabela 1 — Principais riscos do projeto e planos de contingência (${esc(R.legenda)})</caption>
+      <caption>Principais riscos do projeto e planos de contingência (${esc(R.legenda)})</caption>
       <thead><tr><th scope="col">#</th><th scope="col">Risco</th><th scope="col">Ativ.</th><th scope="col">P</th><th scope="col">I</th><th scope="col">Plano de contingência</th></tr></thead>
       <tbody>
         ${R.itens
@@ -67,36 +67,28 @@ export function render() {
     num: '04',
     title: 'Impacto & Ética',
     crumbs: ['Impacto & Ética'],
-    lead: d.impacto.intro,
+    lead: 'Produção perto de quem precisa, reparação em vez de substituição — com regras claras de segurança, dados e responsabilidade.',
     chips: [
-      { id: 'impacto', label: 'Impacto a longo prazo' },
-      { id: 'inovacao', label: 'Inovação & replicabilidade' },
+      { id: 'impacto', label: 'Impacto' },
+      { id: 'inovacao', label: 'Inovação' },
       { id: 'divulgacao', label: 'Divulgação' },
-      { id: 'etica', label: 'Questões éticas' },
-      { id: 'riscos', label: 'Matriz de riscos' },
+      { id: 'etica', label: 'Ética' },
+      { id: 'riscos', label: 'Riscos' },
     ],
   })}
   <section class="section" aria-labelledby="impacto">
     <div class="container">
-      ${sectionHead({ num: '04.1', eyebrow: 'Secção 4.1', title: 'Impacto a longo prazo & economia circular', id: 'impacto' })}
-      <div class="grid grid--4">
-        ${d.impacto.pilares
-          .map(
-            (p, i) => `
-          <article class="card pillar reveal">
-            <div class="pillar__top"><span class="icon-badge ${i % 2 ? 'icon-badge--green' : ''}">${icon(p.icone, { size: 20 })}</span><span class="mono muted">0${i + 1}</span></div>
-            <h3>${esc(p.titulo)}</h3>
-            <p>${txt(p.texto)}</p>
-          </article>`,
-          )
-          .join('')}
-      </div>
+      ${sectionHead({ eyebrow: 'O impacto', title: 'Do paradigma de substituição para o da reparação.', id: 'impacto', lead: d.impacto.intro })}
+      ${aiFigure({ src: 'media/ia/pecas_reparadas.webp', alt: 'Cena ilustrativa: peças metálicas reparadas e aprovadas numa bancada de inspeção', w: 1400, h: 788, cls: 'aifig--wide aifig--short reveal', caption: 'Reparar e reutilizar: o centro do impacto do CFI.' })}
+      <ul class="impact4" style="margin-top:var(--s5)">
+        ${d.impacto.pilares.map((p, i) => `<li class="imp imp--${i + 1} reveal"><span class="imp__i">${icon(p.icone, { size: 26 })}</span><h3>${esc(p.titulo)}</h3><p>${txt(p.texto)}</p></li>`).join('')}
+      </ul>
     </div>
   </section>
 
-  <section class="section section--alt" aria-labelledby="inovacao">
+  <section class="section section--night" aria-labelledby="inovacao">
     <div class="container">
-      ${sectionHead({ num: '04.2', eyebrow: 'Secção 4.2', title: 'Potencial de inovação & replicabilidade', id: 'inovacao', lead: d.inovacao.texto })}
+      ${sectionHead({ eyebrow: 'A inovação', title: 'Um modelo pensado para ser replicado.', id: 'inovacao', lead: d.inovacao.texto })}
       <div class="innov reveal">
         <div class="innov__col">
           <p class="eyebrow">Integra numa só plataforma</p>
@@ -114,7 +106,7 @@ export function render() {
 
   <section class="section" aria-labelledby="divulgacao">
     <div class="container">
-      ${sectionHead({ num: '04.3', eyebrow: 'Secção 4.3 · Tabela 8', title: 'Comunicação, divulgação & exploração', id: 'divulgacao', lead: d.divulgacao.intro })}
+      ${sectionHead({ eyebrow: 'A divulgação', title: 'Mostrar, publicar, replicar.', id: 'divulgacao', lead: d.divulgacao.intro })}
       <ul class="dissem">
         ${d.divulgacao.metas
           .map(
@@ -134,7 +126,7 @@ export function render() {
 
   <section class="section section--alt" aria-labelledby="etica">
     <div class="container">
-      ${sectionHead({ num: '04.4', eyebrow: 'Secção 1.8', title: 'Questões éticas e salvaguardas', id: 'etica', lead: d.etica.intro })}
+      ${sectionHead({ eyebrow: 'A ética', title: 'Seis questões éticas, seis salvaguardas.', id: 'etica', lead: d.etica.intro })}
       <div class="ethics">
         ${d.etica.itens
           .map(
@@ -158,7 +150,7 @@ export function render() {
 
   <section class="section" aria-labelledby="riscos">
     <div class="container">
-      ${sectionHead({ num: '04.5', eyebrow: 'Tabela 1', title: 'Matriz de riscos & planos de contingência', id: 'riscos', lead: 'Clique numa célula da matriz para filtrar os riscos correspondentes.' })}
+      ${sectionHead({ eyebrow: 'Os riscos', title: 'Sete riscos identificados — e um plano para cada um.', id: 'riscos', lead: 'Toque numa célula da matriz para filtrar os riscos.' })}
       <div class="risk-layout">
         <div>${matrix()}</div>
         <div>${riskTable()}</div>

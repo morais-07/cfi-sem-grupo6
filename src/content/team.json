@@ -1,35 +1,151 @@
 {
-  "_fonte": "Relatório Final — capa, Secções 1.9, 5.1, 5.2; Guião SEM 2026/2027 (CBL+); Poster Ag3 (Metodologia).",
+  "_fonte": "Relatório Final (versão de 04/12/2026) — capa, Secções 1.9, 5.1, 5.2; Guião SEM 2026/2027 (CBL+); Poster Ag3 (Metodologia).",
   "intro": "Seis estudantes do Mestrado em Engenharia Mecânica da Universidade de Aveiro, com formação em projeto mecânico, CAD/CAE/CAM, processos de fabrico, materiais e gestão de projetos.",
   "membros": [
-    { "nome": "David Coelho", "numero": "102612", "foto": "media/equipa/david_coelho.webp", "atividade": "[A CONFIRMAR: atividade liderada (A1–A6)]", "competencias": "[A CONFIRMAR: competências — Secção 1.9]", "envolvimento": "[A CONFIRMAR: % de envolvimento — Secção 1.9]" },
-    { "nome": "Diogo Pombo", "numero": "113742", "foto": "media/equipa/diogo_pombo.webp", "atividade": "[A CONFIRMAR: atividade liderada (A1–A6)]", "competencias": "[A CONFIRMAR: competências — Secção 1.9]", "envolvimento": "[A CONFIRMAR: % de envolvimento — Secção 1.9]" },
-    { "nome": "Diogo Castro", "numero": "113122", "foto": "media/equipa/diogo_castro.webp", "atividade": "[A CONFIRMAR: atividade liderada (A1–A6)]", "competencias": "[A CONFIRMAR: competências — Secção 1.9]", "envolvimento": "[A CONFIRMAR: % de envolvimento — Secção 1.9]" },
-    { "nome": "Gonçalo Aguiar", "numero": "104058", "foto": "media/equipa/goncalo_aguiar.webp", "atividade": "[A CONFIRMAR: atividade liderada (A1–A6)]", "competencias": "[A CONFIRMAR: competências — Secção 1.9]", "envolvimento": "[A CONFIRMAR: % de envolvimento — Secção 1.9]" },
-    { "nome": "Pedro Lopes", "numero": "113527", "foto": "media/equipa/pedro_lopes.webp", "atividade": "[A CONFIRMAR: atividade liderada (A1–A6)]", "competencias": "[A CONFIRMAR: competências — Secção 1.9]", "envolvimento": "[A CONFIRMAR: % de envolvimento — Secção 1.9]" },
-    { "nome": "Rafael Morais", "numero": "112731", "foto": "media/equipa/rafael_morais.webp", "atividade": "[A CONFIRMAR: atividade liderada (A1–A6)]", "competencias": "[A CONFIRMAR: competências — Secção 1.9]", "envolvimento": "[A CONFIRMAR: % de envolvimento — Secção 1.9]" }
+    {
+      "nome": "David Coelho",
+      "numero": "102612",
+      "foto": "media/equipa/david_coelho.webp",
+      "funcao": "Coordenação e integração global do CFI",
+      "descricao": "Coordenação e integração global do CFI, assegurando a articulação entre as diferentes componentes técnicas, os grupos do consórcio e as atividades de desenvolvimento do projeto.",
+      "competencias": "Conceção e desenvolvimento de sistemas mecânicos, gestão de projetos e integração de tecnologias de fabrico.",
+      "topicos": [
+        "Coordenação e organização das atividades do Grupo 6",
+        "Definição da arquitetura global e dos requisitos do CFI",
+        "Articulação e integração das diferentes componentes do projeto",
+        "Coordenação da colaboração entre os três proponentes"
+      ],
+      "envolvimento": 10
+    },
+    {
+      "nome": "Diogo Pombo",
+      "numero": "113742",
+      "foto": "media/equipa/diogo_pombo.webp",
+      "funcao": "Conceção CAD e validação CAE",
+      "descricao": "Conceção CAD e validação CAE dos componentes, através do desenvolvimento de modelos tridimensionais e da realização de análises e simulações para avaliar a adequação das soluções propostas.",
+      "competencias": "Desenho técnico, modelação tridimensional, conceção mecânica e análise estrutural.",
+      "topicos": [
+        "Desenvolvimento de modelos CAD paramétricos",
+        "Conceção e adaptação geométrica de componentes",
+        "Simulação e análise estrutural através de ferramentas CAE",
+        "Validação digital das soluções de engenharia"
+      ],
+      "envolvimento": 10
+    },
+    {
+      "nome": "Diogo Castro",
+      "numero": "113122",
+      "foto": "media/equipa/diogo_castro.webp",
+      "funcao": "Metrologia, inspeção e controlo de qualidade",
+      "descricao": "Desenvolvimento da componente de metrologia, inspeção e controlo de qualidade, definindo procedimentos de verificação dimensional e avaliação da conformidade das peças produzidas.",
+      "competencias": "Metrologia dimensional, técnicas de medição, instrumentação e controlo da qualidade.",
+      "topicos": [
+        "Definição de procedimentos de inspeção dimensional",
+        "Integração de sistemas de medição e digitalização 3D",
+        "Comparação entre a geometria produzida e o modelo CAD",
+        "Avaliação da conformidade dimensional e controlo da qualidade"
+      ],
+      "envolvimento": 10
+    },
+    {
+      "nome": "Gonçalo Aguiar",
+      "numero": "104058",
+      "foto": "media/equipa/goncalo_aguiar.webp",
+      "funcao": "Plataforma digital e integração da IA",
+      "descricao": "Desenvolvimento da plataforma digital e integração da componente inteligente do CFI, articulando a Inteligência Artificial com os modelos CAD e os sistemas de engenharia e fabrico.",
+      "competencias": "Sistemas digitais, automação, programação e integração de tecnologias aplicadas à engenharia.",
+      "topicos": [
+        "Desenvolvimento conceptual da plataforma digital",
+        "Integração de funcionalidades de Inteligência Artificial",
+        "Articulação entre os dados dos utilizadores e os modelos CAD",
+        "Integração do fluxo digital de informação do CFI"
+      ],
+      "envolvimento": 10
+    },
+    {
+      "nome": "Pedro Lopes",
+      "numero": "113527",
+      "foto": "media/equipa/pedro_lopes.webp",
+      "funcao": "Processos de fabrico híbrido",
+      "descricao": "Estudo dos processos de fabrico híbrido e integração tecnológica das soluções de produção previstas para o CFI, incluindo tecnologias aditivas e subtrativas.",
+      "competencias": "Processos de fabrico, tecnologias de produção, materiais e integração de sistemas de manufatura.",
+      "topicos": [
+        "Estudo e seleção das tecnologias de fabrico",
+        "Análise da integração entre maquinação CNC, DED e WAAM",
+        "Avaliação das capacidades e limitações dos processos",
+        "Definição da sequência e articulação das operações de fabrico"
+      ],
+      "envolvimento": 10
+    },
+    {
+      "nome": "Rafael Morais",
+      "numero": "112731",
+      "foto": "media/equipa/rafael_morais.webp",
+      "funcao": "Programação CAM e trajetórias CNC",
+      "descricao": "Desenvolvimento da programação CAM e geração de trajetórias CNC, incluindo a definição de estratégias de maquinação e dos parâmetros necessários à execução dos programas de fabrico.",
+      "competencias": "Processos de maquinagem, tecnologia CNC, sistemas CAD/CAM e planeamento de operações de fabrico.",
+      "topicos": [
+        "Desenvolvimento de estratégias de programação CAM",
+        "Definição dos parâmetros e operações de maquinação",
+        "Geração e otimização de trajetórias CNC",
+        "Preparação e validação dos programas de fabrico"
+      ],
+      "envolvimento": 10
+    }
   ],
   "qualidade": {
     "titulo": "Qualidade da equipa",
     "texto": "A equipa trabalhou em conjunto nas fases de envolvimento e investigação (definição do desafio, estado da arte e poster), o que garante alinhamento e métodos de trabalho comuns. Cada elemento lidera uma atividade, havendo correspondência direta entre competências e plano de trabalhos.",
     "reforcos": [
-      { "icone": "user-plus", "titulo": "164 pessoas-mês de contratações", "texto": "Cobrem IA aplicada à geometria, desenvolvimento de software e operação de equipamentos industriais." },
-      { "icone": "building", "titulo": "DEM-UA", "texto": "Laboratórios e docentes podem apoiar a validação experimental." },
-      { "icone": "messages-square", "titulo": "Conselho Consultivo", "texto": "Garante a voz da comunidade e da indústria ao longo do projeto." }
-    ],
-    "parceiros": "[A CONFIRMAR: parceiros externos / consórcio, se existirem — Secção 1.9]"
+      {
+        "icone": "user-plus",
+        "titulo": "164 pessoas-mês de contratações",
+        "texto": "Cobrem IA aplicada à geometria, desenvolvimento de software e operação de equipamentos industriais."
+      },
+      {
+        "icone": "building",
+        "titulo": "DEM-UA",
+        "texto": "Laboratórios e docentes podem apoiar a validação experimental."
+      },
+      {
+        "icone": "messages-square",
+        "titulo": "Conselho Consultivo",
+        "texto": "Garante a voz da comunidade e da indústria ao longo do projeto."
+      }
+    ]
   },
   "gestao": {
     "titulo": "Estrutura de gestão em 3 níveis",
     "niveis": [
-      { "titulo": "Coordenador", "sub": "Investigador responsável", "texto": "Relação com a entidade financiadora, reporte e gestão financeira. Decide quando não há consenso no Comité." },
-      { "titulo": "Comité de Gestão", "sub": "Coordenador + responsáveis A1–A6", "texto": "Cada responsável planeia as tarefas da sua atividade, acompanha os entregáveis e reporta ao Comité. Decisões técnicas por consenso." },
-      { "titulo": "Conselho Consultivo", "sub": "Comunidade + indústria", "texto": "Valida requisitos e resultados em cada milestone." }
+      {
+        "titulo": "Coordenador",
+        "sub": "Investigador responsável",
+        "texto": "Relação com a entidade financiadora, reporte e gestão financeira. Decide quando não há consenso no Comité."
+      },
+      {
+        "titulo": "Comité de Gestão",
+        "sub": "Coordenador + responsáveis A1–A6",
+        "texto": "Cada responsável planeia as tarefas da sua atividade, acompanha os entregáveis e reporta ao Comité. Decisões técnicas por consenso."
+      },
+      {
+        "titulo": "Conselho Consultivo",
+        "sub": "Comunidade + indústria",
+        "texto": "Valida requisitos e resultados em cada milestone."
+      }
     ],
     "cadencia": [
-      { "freq": "Quinzenal", "texto": "Reuniões técnicas" },
-      { "freq": "Mensal", "texto": "Reuniões do Comité de Gestão" },
-      { "freq": "Semestral", "texto": "Reuniões de acompanhamento, coincidentes com os milestones" }
+      {
+        "freq": "Quinzenal",
+        "texto": "Reuniões técnicas"
+      },
+      {
+        "freq": "Mensal",
+        "texto": "Reuniões do Comité de Gestão"
+      },
+      {
+        "freq": "Semestral",
+        "texto": "Reuniões de acompanhamento, coincidentes com os milestones"
+      }
     ],
     "reporte": "Relatórios semestrais e repositório partilhado. M2 e M3 são pontos de decisão go/no-go."
   },
@@ -37,9 +153,68 @@
     "titulo": "Metodologia CBL+ & Design Thinking",
     "intro": "O projeto resulta da metodologia CBL+ (variação de Challenge-Based Learning criada para a UC de SEM), com o Design Thinking como base: vários conceitos são gerados numa fase de divergência e depois filtrados e refinados numa fase de convergência, em ciclos iterativos.",
     "fases": [
-      { "n": 1, "titulo": "Envolvimento", "semanas": "Semanas 1–4", "texto": "Análise do mote e contacto com a sociedade. Através da divergência geram-se ideias que convergem na Big Idea, no desafio e nas questões essenciais." },
-      { "n": 2, "titulo": "Investigação", "semanas": "Semanas 5–9", "texto": "Pesquisa do estado da arte e benchmarking para validar a viabilidade técnico-científica das ideias. Poster de revisão apresentado na SEM Fair; formação de consórcios." },
-      { "n": 3, "titulo": "Ação", "semanas": "Semanas 10–14", "texto": "Refinamento das ideias e planeamento da prototipagem e materialização do projeto — converge na proposta IID-EM." }
+      {
+        "n": 1,
+        "titulo": "Envolvimento",
+        "semanas": "Semanas 1–4",
+        "texto": "Análise do mote e contacto com a sociedade. Através da divergência geram-se ideias que convergem na Big Idea, no desafio e nas questões essenciais."
+      },
+      {
+        "n": 2,
+        "titulo": "Investigação",
+        "semanas": "Semanas 5–9",
+        "texto": "Pesquisa do estado da arte e benchmarking para validar a viabilidade técnico-científica das ideias. Poster de revisão apresentado na SEM Fair; formação de consórcios."
+      },
+      {
+        "n": 3,
+        "titulo": "Ação",
+        "semanas": "Semanas 10–14",
+        "texto": "Refinamento das ideias e planeamento da prototipagem e materialização do projeto — converge na proposta IID-EM."
+      }
+    ]
+  },
+  "consorcio": {
+    "titulo": "Consórcio — três entidades proponentes",
+    "intro": "O Grupo 6 é o promotor e coordenador da proposta (6 × 10 % = 60 % do envolvimento global). Dois grupos de trabalho da UC colaboram de forma localizada em atividades específicas da célula de fabrico.",
+    "entidades": [
+      {
+        "n": 1,
+        "nome": "Grupo 6",
+        "papel": "Entidade proponente #1 · Promotor e coordenador",
+        "envolvimento": 60,
+        "descricao": "Os seis elementos acima, responsáveis pelo desenvolvimento do CFI: plataforma digital assistida por IA e célula de fabrico híbrido.",
+        "competencias": "",
+        "topicos": []
+      },
+      {
+        "n": 2,
+        "nome": "Grupo X",
+        "papel": "Entidade proponente #2 · Grupo colaborador",
+        "envolvimento": 20,
+        "descricao": "Desenvolvimento de soluções para a redução dos tempos de fabrico, implementação de sistemas de troca automática de ferramentas e desenvolvimento de mecanismos de monitorização e previsão do desgaste das ferramentas de corte.",
+        "competencias": "Otimização de processos de fabrico, automação de sistemas de maquinação, gestão de ferramentas de corte e monitorização de processos.",
+        "topicos": [
+          "Otimização dos tempos de fabrico",
+          "Desenvolvimento de sistemas de troca automática de ferramentas",
+          "Monitorização e previsão do desgaste das ferramentas de corte",
+          "Integração destas soluções na célula de fabrico inteligente"
+        ]
+      },
+      {
+        "n": 3,
+        "nome": "Grupo 10",
+        "papel": "Entidade proponente #3 · Grupo colaborador (6 elementos)",
+        "envolvimento": 20,
+        "descricao": "Sistema de monitorização e autocorreção da maquinação CNC, com aquisição de dados de vibração, esforço e características superficiais da peça. Algoritmos de IA em Edge Computing identificam o desgaste das ferramentas e a degradação cinemática da máquina, ajustando parâmetros e movimentos de maquinação em malha fechada.",
+        "competencias": "Engenharia mecânica, maquinagem CNC, metrologia, instrumentação, visão artificial, Inteligência Artificial, Edge Computing e controlo automático.",
+        "topicos": [
+          "Integração de sensores para aquisição de dados de vibração, esforço e metrologia superficial",
+          "Desenvolvimento de modelos de IA em Edge Computing",
+          "Identificação e diferenciação do desgaste das ferramentas e da degradação cinemática da máquina",
+          "Implementação de ciclos de autocorreção durante o corte e entre passagens de maquinação",
+          "Definição dos limites de autonomia do sistema e dos momentos de intervenção do operador"
+        ]
+      }
     ]
   }
 }

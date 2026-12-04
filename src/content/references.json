@@ -1,6 +1,43 @@
 {
-  "_fonte": "Bibliografia do Poster Ag3, transcrita tal como aparece no poster. A Secção 7 do relatório contém ainda as entradas de exemplo do modelo LaTeX e não é usada até estar finalizada.",
-  "referencias": [
+  "_fonte": "Relatório Final, Secção 7, entradas [1]–[7] (as entradas [8]–[10] são ainda exemplos do modelo LaTeX e não são usadas). Poster Ag3: bibliografia transcrita tal como aparece no poster.",
+  "relatorio": [
+    {
+      "n": 1,
+      "texto": "Rundi Wu, Chang Xiao, and Changxi Zheng. DeepCAD: A deep generative network for computer-aided design models. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 6772–6782, 2021.",
+      "url": "https://doi.org/10.1109/ICCV48922.2021.00670"
+    },
+    {
+      "n": 2,
+      "texto": "Mohammad Sadil Khan, Sankalp Sinha, Talha Uddin Sheikh, Didier Stricker, Sk Aziz Ali, and Muhammad Zeshan Afzal. Text2CAD: Generating sequential CAD designs from beginner-to-expert level text prompts. In Advances in Neural Information Processing Systems, volume 37, 2024.",
+      "url": "https://doi.org/10.52202/079017-0242"
+    },
+    {
+      "n": 3,
+      "texto": "Stephen T. Newman, Zicheng Zhu, Vimal Dhokia, and Alborz Shokrani. Process planning for additive and subtractive manufacturing technologies. CIRP Annals, 64(1):467–470, 2015.",
+      "url": "https://doi.org/10.1016/j.cirp.2015.04.109"
+    },
+    {
+      "n": 4,
+      "texto": "Joseph M. Flynn, Alborz Shokrani, Stephen T. Newman, and Vimal Dhokia. Hybrid additive and subtractive machine tools – research and industrial developments. International Journal of Machine Tools and Manufacture, 101:79–101, 2016.",
+      "url": "https://doi.org/10.1016/j.ijmachtools.2015.11.007"
+    },
+    {
+      "n": 5,
+      "texto": "DMG MORI. LASERTEC 65 DED hybrid 2nd Generation. Consultado em 3 de dezembro de 2026.",
+      "url": "https://en.dmgmori.com/products/machines/additive-manufacturing/powder-nozzle/lasertec-65-ded-hybrid"
+    },
+    {
+      "n": 6,
+      "texto": "S. W. Williams, F. Martina, A. C. Addison, J. Ding, G. Pardal, and P. Colegrove. Wire + arc additive manufacturing. Materials Science and Technology, 32(7):641–647, 2016.",
+      "url": "https://doi.org/10.1179/1743284715Y.0000000073"
+    },
+    {
+      "n": 7,
+      "texto": "Sarah K. Everton, Matthias Hirsch, Petros Stravroulakis, Richard K. Leach, and Adam T. Clare. Review of in-situ process monitoring and in-situ metrology for metal additive manufacturing. Materials & Design, 95:431–445, 2016.",
+      "url": "https://doi.org/10.1016/j.matdes.2016.01.099"
+    }
+  ],
+  "poster": [
     {
       "n": 1,
       "texto": "J. M. Flynn et al., Int. J. Mach. Tools Manuf., 101, 79–101, 2016.",
@@ -42,7 +79,6 @@
       "url": ""
     }
   ],
-  "relatorioPendente": "[A CONFIRMAR: bibliografia final da Secção 7 do relatório (atualmente com entradas de exemplo do modelo)]",
   "downloads": [
     {
       "titulo": "Poster — Centro de Fabrico Inteligente",
@@ -56,13 +92,11 @@
       "sub": "Ac5 · Proposta de projeto de inovação, investigação e desenvolvimento",
       "ficheiro": "downloads/relatorio_CFI.pdf",
       "formato": "PDF",
-      "estado": "pendente",
-      "nota": "[A CONFIRMAR: versão final do relatório]"
+      "estado": "pendente"
     }
   ],
   "declaracaoIA": {
     "titulo": "Declaração de Uso de IA",
-    "texto": "Em linha com a Secção 8 do relatório e com o regime \"IA Integrada\" da componente Ac4, os autores declaram a utilização de ferramentas de IA generativa como apoio, assumindo total responsabilidade pela exatidão científica, originalidade, integridade e revisão crítica de todo o conteúdo. As ferramentas de IA não são consideradas coautoras. Este website foi construído com apoio de IA generativa (Claude Code), a partir do Relatório Final, do Poster e do Guião da UC.",
-    "pendente": "[A CONFIRMAR: tabelas finais de ferramentas e prompts — Secções 8.1 e 8.2 do relatório]"
+    "texto": "Em linha com o regime \"IA Integrada\" da componente Ac4, os autores declaram a utilização de ferramentas de IA generativa como apoio, assumindo total responsabilidade pela exatidão científica, originalidade, integridade e revisão crítica de todo o conteúdo. As ferramentas de IA não são consideradas coautoras. Este website foi construído com apoio de IA generativa (Claude Code), a partir da proposta do projeto, do Poster e do Guião da UC."
   }
 }

@@ -3,7 +3,7 @@
 Website público da proposta IID-EM **CFI — Centro de Fabrico Inteligente** (Grupo 6, SEM 2026/2027, DEM — Universidade de Aveiro), feito para a componente **Ac4 — Webpage de projeto**.
 
 - **Stack:** Vite + JavaScript (sem framework) e CSS próprio. É um site 100 % estático, sem backend.
-- **5 páginas:** `/` Visão Geral · `/tecnologia/` Fluxo & Célula · `/plano-orcamento/` Plano & Orçamento · `/impacto-etica/` Impacto & Ética · `/equipa/` Equipa & Referências.
+- **5 páginas:** `/` Início · `/tecnologia/` Como funciona · `/plano-orcamento/` Plano & Orçamento · `/impacto-etica/` Impacto & Ética · `/equipa/` Equipa.
 - **Todo o conteúdo está em `src/content/*.json`.** Pode editá-lo sem mexer no código.
 
 ---
@@ -38,26 +38,26 @@ npm run preview
 
 | Ficheiro | O que contém |
 |---|---|
-| `src/content/overview.json` | Hero, KPIs, Problema/Lacuna/Solução, Resumo PT/EN, Secção 3 (Visão, SMART…), Ficha Rápida |
-| `src/content/workflow.json` | As 7 etapas do fluxo, os equipamentos da célula (Tabela 7), estado da arte e matriz comparativa |
+| `src/content/overview.json` | Textos do pitch da página inicial (`pitch`), KPIs, Problema/Lacuna/Solução, Resumo PT/EN, Secção 3 (Visão, SMART…), Ficha Rápida |
+| `src/content/workflow.json` | As 7 etapas do fluxo, os equipamentos da célula (Tabela 7), avanços científicos (Secção 3.2), estado da arte do poster e matriz comparativa |
 | `src/content/plan.json` | Atividades e tarefas (Gantt), milestones, entregáveis, caminho crítico |
 | `src/content/budget.json` | Tabelas 5, 6 e 8, gráficos e sustentabilidade pós-projeto |
 | `src/content/impact_ethics_risks.json` | Impacto, inovação, divulgação, ética e riscos (Tabela 1) |
-| `src/content/team.json` | Equipa, gestão, metodologia CBL+ |
-| `src/content/references.json` | Bibliografia, downloads e declaração de uso de IA |
+| `src/content/team.json` | Equipa (Secção 1.9), consórcio, gestão, metodologia CBL+ |
+| `src/content/references.json` | Bibliografia (relatório [1]–[7] e poster [P1]–[P8]), downloads e declaração de uso de IA |
 
 **Regras:**
 
 1. Mude apenas os **valores** (o texto à direita dos `:`), nunca as **chaves**.
-2. Qualquer texto `[A CONFIRMAR: …]` aparece no site como uma etiqueta amarela. Substitua-o pelo texto final e a etiqueta desaparece.
+2. Qualquer texto `[A CONFIRMAR: …]` aparece no site como uma etiqueta amarela. Use-o só durante o trabalho: a versão entregue não tem nenhum.
 3. O JSON é exigente: use aspas duplas, vírgulas entre elementos e nenhuma vírgula depois do último. Se o site ficar em branco, abra a consola do browser (F12) para ver o erro.
 4. Os valores em euros são números simples (`1834000`), sem espaços nem €. O site formata-os sozinho.
 5. Antes de editar, veja a lista de pendentes em [`docs/conteudo-em-falta.md`](docs/conteudo-em-falta.md).
 
-Exemplo, para preencher a atividade de um elemento em `team.json`:
+Exemplo, para mudar a função de um elemento em `team.json`:
 
 ```json
-"atividade": "A3 — Plataforma digital assistida por IA",
+"funcao": "Programação CAM e trajetórias CNC",
 ```
 
 ---
@@ -68,9 +68,14 @@ Basta guardar o ficheiro com **o nome exato** que a moldura mostra no site:
 
 | Imagem | Caminho | Dimensões |
 |---|---|---|
-| Fotografias da equipa | `public/media/equipa/<nome_apelido>.webp` (ex.: `rafael_morais.webp`) | 400×400 px |
-| LASERTEC 65 3D | `public/media/tecnologia/lasertec_65_3d.webp` | 1200×900 px |
-| Render da célula piloto | `public/media/tecnologia/celula_piloto_render.webp` | 1600×900 px |
+| Fotografias da equipa | `public/media/equipa/<nome_apelido>.webp` (extraídas do poster; a de Rafael Morais tem pouca resolução) | 400×400 px |
+| Hero (célula híbrida) | `public/media/poster/celula_hibrida.webp` (poster inicial do grupo, gerada por IA) | 1400×776 px |
+| 7 passos (página inicial) | `public/media/poster/passo_1.webp` … `passo_7.webp` (poster inicial) | 640×480 px (4:3) |
+| LASERTEC 65 (célula) | `public/media/tecnologia/lasertec_65.webp` (do poster, © DMG MORI) | 1200×700 px |
+| Resumo visual (Figura 1) | `public/media/tecnologia/resumo_visual.webp` (do relatório) | 1000 px |
+| Imagens geradas por IA | `public/media/ia/comunidade_plataforma.webp`, `pecas_reparadas.webp`, `celula_piloto.webp` (sempre com a etiqueta "Imagem gerada por IA", via `aiFigure()` em `src/lib/util.js`) | 1400–1600 px |
+
+Para gerar imagens novas e mais profissionais, use os prompts de [`docs/prompts-nano-banana.md`](docs/prompts-nano-banana.md).
 
 Use WebP (por exemplo com [Squoosh](https://squoosh.app)) e mantenha cada ficheiro abaixo de 200 KB. Para mudar um caminho, edite o campo `foto` / `src` no JSON correspondente.
 
@@ -129,12 +134,12 @@ Use WebP (por exemplo com [Squoosh](https://squoosh.app)) e mantenha cada fichei
 │   ├── lib/                # shell (header/footer/Ficha Rápida), utilitários, ícones Lucide
 │   └── styles/             # tokens de design + estilos das páginas
 ├── public/
-│   ├── media/{hero,tecnologia,equipa}/
+│   ├── media/{poster,tecnologia,equipa,ia}/
 │   └── downloads/          # poster_CFI.pdf, relatorio_CFI.pdf
 ├── docs/conteudo-em-falta.md
 └── .github/workflows/deploy.yml
 ```
 
-**Design:** IBM Plex Sans + IBM Plex Mono (alojadas localmente) · verde UA/DEM `#65A30D` (texto em `#4D7C0F`, contraste AA) · petróleo `#0F4C5C` · âmbar para os pontos go/no-go · carmim para o controlo humano obrigatório. Ícones [Lucide](https://lucide.dev). O site respeita `prefers-reduced-motion` e tem estilos próprios para impressão.
+**Design — identidade "Oficina Comunitária":** creme `#FAF7F2` · azul-cobalto `#2747E8` (marca; texto em `#1F3AC4`) · coral `#FF6B4A` (controlo humano, destaques; texto em `#C2401F`) · amarelo `#FFC94D` (metas e go/no-go) · noite `#14161A`. Títulos em Bricolage Grotesque, texto em Inter (alojadas localmente). Logótipo: porca hexagonal + faísca de deposição laser (`src/lib/shell.js` e `public/favicon.svg`). A página inicial é um pitch (`src/pages/home.js`, textos em `overview.json → pitch`); o detalhe das outras páginas fica em blocos "Ver detalhe" (`<details class="more">`). Ícones [Lucide](https://lucide.dev). O site respeita `prefers-reduced-motion` e tem estilos próprios para impressão.
 
 Para adicionar um ícone, junte o nome em `src/lib/icons.js` (lista explícita, para o bundle ficar pequeno).

@@ -1,8 +1,10 @@
 // 02 · Fluxo & Célula
 import wf from '../content/workflow.json';
-import { esc, txt, icon, url, eur, pct, sectionHead, pageHero, mediaFrame, initTabs } from '../lib/util.js';
+import { esc, txt, icon, url, eur, pct, sectionHead, pageHero, mediaFrame, initTabs, aiFigure } from '../lib/util.js';
 
-const refLink = (n) => `<a class="ref" href="${url('equipa/')}#ref-${n}" aria-label="Referência ${n}">[${n}]</a>`;
+const refLink = (n) => `<a class="ref" href="${url('equipa/')}#ref-p${n}" aria-label="Referência P${n} do Poster">[P${n}]</a>`;
+// Citações do relatório no texto ("[3]", "[7, 8]") → ligações para a bibliografia.
+const cite = (html) => html.replace(/\[(\d+(?:,\s*\d+)*)\]/g, (_, g) => g.split(/,\s*/).map((n) => `<a class="ref" href="${url('equipa/')}#ref-${n}" aria-label="Referência ${n} do relatório">[${n}]</a>`).join(''));
 const list = (arr) => `<ul class="bul">${arr.map((x) => `<li>${txt(x)}</li>`).join('')}</ul>`;
 const taskChip = (t) => `<a class="chip" href="${url('plano-orcamento/')}#cronograma" title="Ver no cronograma">${esc(t)}</a>`;
 
@@ -61,13 +63,13 @@ function cell() {
   const c = wf.celula;
   const catName = Object.fromEntries(c.categorias.map((k) => [k.id, k.nome]));
   const counts = Object.fromEntries(c.categorias.map((k) => [k.id, c.equipamentos.filter((e) => e.categoria === k.id).length]));
-  return `
+  return { summary: `
   <div class="cell-summary reveal">
-    <div><span class="cell-summary__v mono">${eur(c.total)}</span><span class="cell-summary__l">Equipamento (Tabela 7)</span></div>
+    <div><span class="cell-summary__v mono">${eur(c.total)}</span><span class="cell-summary__l">Equipamento</span></div>
     <div><span class="cell-summary__v mono">${c.equipamentos.length}</span><span class="cell-summary__l">Itens de infraestrutura</span></div>
     <div><span class="cell-summary__v mono">≈ 74 %</span><span class="cell-summary__l">Das despesas diretas</span></div>
     <div><span class="cell-summary__v mono">T4.1</span><span class="cell-summary__l">Aquisição e comissionamento · meses 5–12</span></div>
-  </div>
+  </div>`, detail: `
   <div class="filters" role="group" aria-label="Filtrar equipamentos por categoria">
     <div class="filter-group">
       <span class="filter-group__label">Categoria</span>
@@ -99,11 +101,34 @@ function cell() {
       </article>`,
       )
       .join('')}
-  </div>
-  <div class="render-slot reveal">
-    ${mediaFrame({ src: c.renders.src, alt: c.renders.alt, dim: c.renders.dim, ratio: '16 / 6' })}
-    <p class="render-slot__note">${txt(c.renders.nota)}</p>
-  </div>`;
+  </div>` };
+}
+
+/** Ilustração própria da célula piloto (esquema; a disposição real não está definida no relatório). */
+function cellPlan() {
+  const z = [
+    { x: 30, y: 30, w: 250, h: 170, c: 'cobalt', t: 'Centro híbrido', s: 'DED-laser + fresagem 5 eixos' },
+    { x: 300, y: 30, w: 190, h: 170, c: 'coral', t: 'Célula WAAM', s: 'Robô + fonte CMT' },
+    { x: 510, y: 30, w: 160, h: 80, c: 'sun', t: 'CNC 3 eixos', s: 'Maquinagem' },
+    { x: 510, y: 120, w: 160, h: 80, c: 'sun', t: 'Polímeros', s: '4 FDM · SLS · SLA' },
+    { x: 30, y: 220, w: 250, h: 110, c: 'mint', t: 'Metrologia', s: 'Scanner 3D · monitorização in situ' },
+    { x: 300, y: 220, w: 370, h: 110, c: 'ink', t: 'Plataforma digital', s: 'Servidor GPU · 8 estações CAD/CAE/CAM' },
+  ];
+  return `
+  <figure class="plan reveal">
+    <svg viewBox="0 0 700 360" role="img" aria-labelledby="plan-t">
+      <title id="plan-t">Esquema ilustrativo da célula piloto: centro híbrido DED, célula WAAM, CNC, fabrico aditivo de polímeros, metrologia e plataforma digital.</title>
+      <rect x="10" y="10" width="680" height="340" rx="22" class="plan__floor"/>
+      ${z
+        .map(
+          (r) => `<g class="plan__z plan__z--${r.c}"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="16"/>
+          <text x="${r.x + 16}" y="${r.y + 32}" class="plan__t">${r.t}</text><text x="${r.x + 16}" y="${r.y + 54}" class="plan__s">${r.s}</text></g>`,
+        )
+        .join('')}
+      <path d="M155 200 V220 M395 200 V220 M590 200 V220" class="plan__link"/>
+    </svg>
+    <figcaption>Esquema ilustrativo dos equipamentos previstos — a disposição final da célula ainda não está definida.</figcaption>
+  </figure>`;
 }
 
 function sota() {
@@ -116,20 +141,6 @@ function sota() {
         ? `<span class="mx mx--no">${icon('minus', { size: 18 })}<span class="sr-only">${m.legenda.false}</span></span>`
         : `<span class="mx mx--na" aria-label="${m.legenda.null}">n/a</span>`;
   return `
-  <div class="sota-grid">
-    ${s.cartoes
-      .map(
-        (c) => `
-      <article class="card sota reveal">
-        <p class="eyebrow">${esc(c.eixo)}</p>
-        <h3>${esc(c.titulo)} ${c.refs.map(refLink).join('')}</h3>
-        <p class="sota__metric mono">${esc(c.metrica)}</p>
-        <p>${txt(c.texto)}</p>
-      </article>`,
-      )
-      .join('')}
-  </div>
-  <h3 class="sub-title" style="margin-top:var(--s7)">${icon('layers', { size: 20 })}Matriz comparativa — a lacuna de integração</h3>
   <div class="table-wrap reveal">
     <table class="table matrix">
       <caption>${esc(m.nota)} Legenda: ✓ ${esc(m.legenda.true)} · — ${esc(m.legenda.false)} · n/a ${esc(m.legenda.null)}.</caption>
@@ -143,37 +154,87 @@ function sota() {
       </tbody>
     </table>
   </div>
-  <p style="margin-top:var(--s4)">${txt(s.pendente)}</p>`;
+  <details class="more reveal"><summary>O que já existe: 6 exemplos do estado da arte<span class="more__hint">Poster [P1]–[P8]</span></summary><div class="more__body">
+  <div class="sota-grid">
+    ${s.cartoes
+      .map(
+        (c) => `
+      <article class="card sota reveal">
+        <p class="eyebrow">${esc(c.eixo)}</p>
+        <h3>${esc(c.titulo)} ${c.refs.map(refLink).join('')}</h3>
+        <p class="sota__metric mono">${esc(c.metrica)}</p>
+        <p>${txt(c.texto)}</p>
+      </article>`,
+      )
+      .join('')}
+  </div>
+  </div></details>`;
+}
+
+function advances() {
+  const a = wf.avancos;
+  return `
+  <div class="adv-grid">
+    ${a.eixos
+      .map(
+        (e) => `
+      <article class="card adv reveal">
+        <div class="adv__head"><span class="icon-badge icon-badge--petrol">${icon(e.icone, { size: 20 })}</span>
+          <span class="adv__steps">${e.etapas.map((n) => `<a class="chip" href="#etapa-${n}" data-step-link="${n}">Etapa ${n}</a>`).join('')}</span></div>
+        <h3>${esc(e.titulo)}</h3>
+        <p>${cite(txt(e.paragrafos[0]))}</p>
+      </article>`,
+      )
+      .join('')}
+  </div>
+  <div class="adv-contrib reveal">${icon('sparkles', { size: 22 })}<p><strong>Contributo do CFI.</strong> ${esc(a.contributo)}</p></div>`;
 }
 
 export function render() {
+  const c = cell();
   return `
   ${pageHero({
     num: '02',
-    title: 'Fluxo & Célula',
-    crumbs: ['Fluxo & Célula'],
-    lead: wf.intro,
+    title: 'Como funciona',
+    crumbs: ['Como funciona'],
+    lead: 'Uma plataforma digital assistida por IA e uma célula de fabrico híbrido, ligadas num único fluxo — com um engenheiro em cada decisão crítica.',
     chips: [
-      { id: 'fluxo', label: 'Fluxo em 7 etapas' },
-      { id: 'celula', label: 'Célula de fabrico híbrido' },
-      { id: 'estado-arte', label: 'Estado da arte' },
+      { id: 'fluxo', label: 'O fluxo' },
+      { id: 'celula', label: 'A célula piloto' },
+      { id: 'avancos', label: 'A ciência' },
+      { id: 'estado-arte', label: 'Porque é novo' },
     ],
   })}
   <section class="section" aria-labelledby="fluxo">
     <div class="container">
-      ${sectionHead({ num: '02.1', eyebrow: 'Figura 1 · Resumo visual', title: 'Fluxo CFI em 7 etapas', id: 'fluxo', lead: 'Selecione uma etapa para ver entradas, ferramentas, saídas, a divisão de papéis entre IA e engenheiro e as tarefas do plano de trabalhos associadas.' })}
+      <div class="split split--head">
+        ${sectionHead({ eyebrow: 'O fluxo', title: '7 etapas, um só sistema.', id: 'fluxo', lead: 'Toque numa etapa para ver o que entra, o que sai e quem decide — a IA ou o engenheiro.' })}
+        <figure class="fig1 reveal"><img src="${url('media/tecnologia/resumo_visual.webp')}" alt="Resumo visual do CFI: ciclo de 7 etapas em torno do Centro de Fabrico Inteligente" width="1000" height="888" loading="lazy" /><figcaption>Resumo visual do fluxo CFI</figcaption></figure>
+      </div>
       ${pipeline()}
     </div>
   </section>
   <section class="section section--alt" aria-labelledby="celula">
     <div class="container">
-      ${sectionHead({ num: '02.2', eyebrow: 'Tabela 7 · Equipamento', title: wf.celula.titulo, id: 'celula', lead: wf.celula.intro })}
-      ${cell()}
+      ${sectionHead({ eyebrow: 'A célula piloto', title: 'Aditivo, subtrativo e inspeção — no mesmo espaço.', id: 'celula', lead: wf.celula.intro })}
+      ${c.summary}
+      ${aiFigure({ src: 'media/ia/celula_piloto.webp', alt: 'Cena ilustrativa da célula piloto: robô de fabrico, técnicos com tablet e paquímetro e peças reparadas na bancada', w: 1400, h: 1050, cls: 'aifig--wide aifig--cell reveal', caption: 'Visão da célula piloto em funcionamento (ilustrativa).' })}
+      <div class="cell-show">
+        ${cellPlan()}
+        <figure class="cell-photo reveal"><img src="${url('media/tecnologia/lasertec_65.webp')}" alt="Centro híbrido DMG MORI LASERTEC 65" width="667" height="393" loading="lazy" /><figcaption><strong>O núcleo:</strong> um centro híbrido da classe DMG MORI LASERTEC 65 DED hybrid, que repara e fabrica peças metálicas numa só máquina. <span class="muted">Imagem: DMG MORI [P2]</span></figcaption></figure>
+      </div>
+      <details class="more reveal"><summary>Ver os ${wf.celula.equipamentos.length} equipamentos e custos<span class="more__hint">detalhe</span></summary><div class="more__body">${c.detail}</div></details>
     </div>
   </section>
-  <section class="section" aria-labelledby="estado-arte">
+  <section class="section" aria-labelledby="avancos">
     <div class="container">
-      ${sectionHead({ num: '02.3', eyebrow: 'Poster Ag3 · Referências [1]–[8]', title: wf.estadoArte.titulo, id: 'estado-arte', lead: wf.estadoArte.intro })}
+      ${sectionHead({ eyebrow: 'A ciência por trás', title: 'Quatro avanços que o CFI põe a trabalhar juntos.', id: 'avancos', lead: wf.avancos.intro })}
+      ${advances()}
+    </div>
+  </section>
+  <section class="section section--night" aria-labelledby="estado-arte">
+    <div class="container">
+      ${sectionHead({ eyebrow: 'Porque é novo', title: 'As peças do puzzle existem. Ninguém as juntou.', id: 'estado-arte', lead: wf.estadoArte.intro })}
       ${sota()}
     </div>
   </section>`;
@@ -188,6 +249,15 @@ export function mount(root) {
     panel.setAttribute('aria-labelledby', tab.id);
     root.querySelectorAll('.pipe__item').forEach((li, j) => li.classList.toggle('is-done', j < i));
   });
+  root.querySelectorAll('[data-step-link]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const i = +a.dataset.stepLink;
+      tabsApi.select(i - 1);
+      root.querySelector('#fluxo').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      history.replaceState(null, '', `#etapa-${i}`);
+    }),
+  );
   panel.addEventListener('click', (e) => {
     const b = e.target.closest('[data-step-go]');
     if (!b) return;

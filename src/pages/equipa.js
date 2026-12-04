@@ -15,17 +15,46 @@ function members() {
           <h3>${esc(m.nome)}</h3>
           <p class="mono muted">N.º Mec. ${esc(m.numero)}</p>
         </div>
-        <dl class="member__dl">
-          <div><dt>Atividade liderada</dt><dd>${txt(m.atividade)}</dd></div>
-          <div><dt>Competências</dt><dd>${txt(m.competencias)}</dd></div>
-          <div><dt>Envolvimento</dt><dd>${txt(m.envolvimento)}</dd></div>
-        </dl>
-        <p class="member__file mono">public/${esc(m.foto)}</p>
+        <p class="member__role">${esc(m.funcao)}</p>
+        <p class="member__skills">${esc(m.competencias)}</p>
+        <details class="member__more">
+          <summary>Funções e envolvimento · <span class="mono">${m.envolvimento} %</span></summary>
+          <p>${esc(m.descricao)}</p>
+          <ul class="bul bul--tight">${m.topicos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        </details>
       </li>`,
       )
       .join('')}
   </ul>`;
 }
+
+function consortium() {
+  const c = team.consorcio;
+  return `
+  <div class="consortium reveal">
+    <div class="consortium__bar" role="img" aria-label="Envolvimento global: ${c.entidades.map((e) => `${e.nome} ${e.envolvimento} %`).join(', ')}">
+      ${c.entidades.map((e) => `<span class="consortium__seg consortium__seg--${e.n}" style="flex:${e.envolvimento}"><span class="mono">${e.envolvimento} %</span> ${esc(e.nome)}</span>`).join('')}
+    </div>
+    <div class="grid grid--2">
+      ${c.entidades
+        .filter((e) => e.n > 1)
+        .map(
+          (e) => `
+        <article class="card partner">
+          <div class="partner__head"><span class="icon-badge icon-badge--petrol">${icon('handshake', { size: 20 })}</span><div><h3>${esc(e.nome)}</h3><p class="eyebrow">${esc(e.papel)}</p></div><span class="partner__pct mono">${e.envolvimento} %</span></div>
+          ${e.nomeNota ? `<p>${txt(e.nomeNota)}</p>` : ''}
+          <p>${esc(e.descricao)}</p>
+          <p class="muted"><strong>Competências:</strong> ${esc(e.competencias)}</p>
+          <ul class="bul bul--tight">${e.topicos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        </article>`,
+        )
+        .join('')}
+    </div>
+  </div>`;
+}
+
+const refItem = (r, prefix) =>
+  `<li id="ref-${prefix.toLowerCase()}${r.n}"><span class="refs__n mono">[${prefix}${r.n}]</span><span>${esc(r.texto)}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${esc(r.url)} (nova janela)">${icon('external-link', { size: 14 })}</a>` : ''}</span></li>`;
 
 function governance() {
   const g = team.gestao;
@@ -71,26 +100,23 @@ export function render() {
   return `
   ${pageHero({
     num: '05',
-    title: 'Equipa & Referências',
-    crumbs: ['Equipa & Referências'],
+    title: 'A equipa',
+    crumbs: ['Equipa'],
     lead: team.intro,
     chips: [
       { id: 'equipa', label: 'Grupo 6' },
-      { id: 'gestao', label: 'Gestão' },
-      { id: 'metodologia', label: 'Metodologia CBL+' },
-      { id: 'referencias', label: 'Referências' },
+      { id: 'consorcio', label: 'Consórcio' },
       { id: 'downloads', label: 'Downloads' },
     ],
   })}
   <section class="section" aria-labelledby="equipa">
     <div class="container">
-      ${sectionHead({ num: '05.1', eyebrow: 'Secção 1.9 · Equipa proponente', title: 'Grupo 6', id: 'equipa' })}
+      ${sectionHead({ eyebrow: 'Grupo 6 · promotor', title: 'Seis perfis, um fluxo completo.', id: 'equipa', lead: 'Cada elemento cobre uma parte do fluxo — da coordenação à IA, do CAD/CAE ao CAM, ao fabrico e à metrologia.' })}
       ${members()}
       <div class="quality reveal">
         <div>
-          <h3 class="sub-title">${icon('badge-check', { size: 20 })}${esc(q.titulo)} <span class="eyebrow" style="margin-left:4px">Secção 5.2</span></h3>
+          <h3 class="sub-title">${icon('badge-check', { size: 20 })}${esc(q.titulo)}</h3>
           <p>${esc(q.texto)}</p>
-          <p style="margin-top:var(--s3)">${txt(q.parceiros)}</p>
         </div>
         <ul class="quality__list">
           ${q.reforcos.map((r) => `<li><span class="icon-badge icon-badge--green">${icon(r.icone, { size: 18 })}</span><div><strong>${esc(r.titulo)}</strong><p>${esc(r.texto)}</p></div></li>`).join('')}
@@ -99,49 +125,43 @@ export function render() {
     </div>
   </section>
 
-  <section class="section section--alt" aria-labelledby="gestao">
+  <section class="section section--alt" aria-labelledby="consorcio">
     <div class="container">
-      ${sectionHead({ num: '05.2', eyebrow: 'Secção 5.1', title: team.gestao.titulo, id: 'gestao' })}
-      ${governance()}
+      ${sectionHead({ eyebrow: 'O consórcio', title: team.consorcio.titulo, id: 'consorcio', lead: team.consorcio.intro })}
+      ${consortium()}
     </div>
   </section>
 
-  <section class="section" aria-labelledby="metodologia">
+  <section class="section" aria-labelledby="como">
     <div class="container">
-      ${sectionHead({ num: '05.3', eyebrow: 'Guião SEM · Poster', title: team.metodologia.titulo, id: 'metodologia', lead: team.metodologia.intro })}
-      ${method()}
+      ${sectionHead({ eyebrow: 'Como trabalhamos', title: 'Gestão, método e fontes.', id: 'como' })}
+      <details class="more reveal" id="gestao"><summary>${esc(team.gestao.titulo)}<span class="more__hint">ver</span></summary><div class="more__body">${governance()}</div></details>
+      <details class="more reveal" id="metodologia"><summary>${esc(team.metodologia.titulo)}<span class="more__hint">Guião SEM</span></summary><div class="more__body"><p style="margin-bottom:var(--s4)">${esc(team.metodologia.intro)}</p>${method()}</div></details>
+      <details class="more reveal" id="referencias"><summary>Referências bibliográficas<span class="more__hint">Projeto [1]–[7] · Poster [P1]–[P8]</span></summary><div class="more__body">
+      <h3 class="sub-title">${icon('file-text', { size: 20 })}Referências bibliográficas</h3>
+      <ol class="refs reveal">${refs.relatorio.map((r) => refItem(r, '')).join('')}</ol>
+      <h3 class="sub-title" style="margin-top:var(--s6)">${icon('file-text', { size: 20 })}Poster Ag3 — estado da arte</h3>
+      <ol class="refs reveal">${refs.poster.map((r) => refItem(r, 'P')).join('')}</ol>
+      </div></details>
     </div>
   </section>
 
-  <section class="section section--alt" aria-labelledby="referencias">
+  <section class="section section--alt" aria-labelledby="downloads">
     <div class="container">
-      ${sectionHead({ num: '05.4', eyebrow: 'Bibliografia do Poster', title: 'Referências bibliográficas', id: 'referencias' })}
-      <ol class="refs reveal">
-        ${refs.referencias
-          .map(
-            (r) => `<li id="ref-${r.n}"><span class="refs__n mono">[${r.n}]</span><span>${esc(r.texto)}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${esc(r.url)} (nova janela)">${icon('external-link', { size: 14 })}</a>` : ''}</span></li>`,
-          )
-          .join('')}
-      </ol>
-      <p style="margin-top:var(--s4)">${txt(refs.relatorioPendente)}</p>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="downloads">
-    <div class="container">
-      ${sectionHead({ num: '05.5', eyebrow: 'Transparência', title: 'Downloads & declaração de uso de IA', id: 'downloads' })}
+      ${sectionHead({ eyebrow: 'Downloads', title: 'Leve a proposta consigo.', id: 'downloads' })}
       <div class="grid grid--2">
         ${refs.downloads
           .map((dl) =>
             dl.estado === 'disponivel'
               ? `<a class="dl reveal" href="${url(dl.ficheiro)}" download>
                   <span class="dl__icon">${icon('file-text', { size: 26 })}<span class="mono">${esc(dl.formato)}</span></span>
-                  <span class="dl__body"><strong>${esc(dl.titulo)}</strong><span>${esc(dl.sub)}</span><span class="mono muted">${esc(dl.ficheiro)}</span></span>
+                  <span class="dl__body"><strong>${esc(dl.titulo)}</strong><span>${esc(dl.sub)}</span></span>
                   <span class="dl__go">${icon('download', { size: 20 })}</span>
                 </a>`
               : `<div class="dl dl--pending reveal" aria-disabled="true">
                   <span class="dl__icon">${icon('file-text', { size: 26 })}<span class="mono">${esc(dl.formato)}</span></span>
-                  <span class="dl__body"><strong>${esc(dl.titulo)}</strong><span>${esc(dl.sub)}</span><span>${txt(dl.nota)}</span><span class="mono muted">public/${esc(dl.ficheiro)}</span></span>
+                  <span class="dl__body"><strong>${esc(dl.titulo)}</strong><span>${esc(dl.sub)}</span></span>
+                  <span class="dl__soon">${icon('clock', { size: 16 })}Em breve</span>
                 </div>`,
           )
           .join('')}
@@ -149,8 +169,21 @@ export function render() {
       <div class="card ai-decl reveal">
         <h3 class="sub-title">${icon('cpu', { size: 20 })}${esc(refs.declaracaoIA.titulo)}</h3>
         <p>${esc(refs.declaracaoIA.texto)}</p>
-        <p style="margin-top:var(--s3)">${txt(refs.declaracaoIA.pendente)}</p>
       </div>
     </div>
   </section>`;
+}
+
+export function mount(root) {
+  // Abre o bloco recolhido quando se chega por uma ligação (ex.: citação [3] → #ref-3).
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && root.querySelector(`[id="${id}"]`);
+    if (!el) return;
+    let d = el.closest('details');
+    while (d) { d.open = true; d = d.parentElement.closest('details'); }
+    el.scrollIntoView({ block: 'center' });
+  };
+  openTarget();
+  window.addEventListener('hashchange', openTarget);
 }
