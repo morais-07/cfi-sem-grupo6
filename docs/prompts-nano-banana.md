@@ -1,80 +1,116 @@
 # Prompts para o Nano Banana (imagens do site)
 
-Os prompts estão em inglês porque o modelo responde melhor assim. Cada um diz onde a imagem entra no site, o nome do ficheiro a gravar e a proporção.
+A ideia central, igual à da imagem do poster inicial: **a célula de fabrico híbrido é UMA só máquina**. Uma estrutura contínua, com o ecrã de controlo, as quatro cabeças (aditivo, CNC, soldadura, inspeção 3D), o braço robótico e o armazém de ferramentas, todos ligados à mesma mesa rotativa. Nunca estações separadas.
 
-**Depois de gerar:**
+Os prompts estão em inglês porque o modelo responde melhor assim.
 
-- Exporte em WebP (por exemplo com [Squoosh](https://squoosh.app)), com menos de 250 KB e a largura indicada.
-- Grave com o nome exato indicado e substitua o ficheiro antigo. O site não precisa de outra alteração.
-- Estas imagens continuam a ser geradas por IA, por isso a etiqueta amarela **"Imagem gerada por IA"** fica no site. Registe também a ferramenta na declaração de uso de IA (Secção 8 do relatório).
+## Como usar
 
-## Bloco de estilo (cole no fim de cada prompt)
+1. **Cole sempre os dois blocos** ([A] e [B]) no fim de cada prompt. É isso que garante que a máquina e a peça são as mesmas em todas as imagens.
+2. **Melhor ainda:** gere primeiro a imagem 1 (hero). Depois, em cada imagem seguinte, envie-a como imagem de referência e acrescente *"Use the exact same machine and the same bracket as in the reference image."*
+3. Exporte em WebP (por exemplo com [Squoosh](https://squoosh.app)), com menos de 250 KB.
+4. Grave com o nome exato indicado, por cima do ficheiro antigo. O site atualiza sozinho.
+5. A etiqueta **"Imagem gerada por IA"** continua no site. Registem o Nano Banana na declaração de uso de IA do relatório.
+
+## [A] A máquina (cole em todos os prompts onde ela aparece)
 
 ```
-Style: editorial documentary photography, natural soft daylight from large windows, shot on a 35mm lens, shallow depth of field, realistic materials (machined steel, aluminium, matte powder-coated machine panels). Colour palette: warm cream walls (#FAF7F2), cobalt-blue accents (#2747E8) on machine panels and tool handles, small coral-orange details (#FF6B4A), occasional warm yellow (#FFC94D). Clean, optimistic, human, not sci-fi. Absolutely no readable text, letters, numbers, logos or brand names anywhere — screens show only abstract shapes, 3D models and colour maps. No watermarks.
+THE MACHINE — one single integrated hybrid manufacturing cell, about 4 m long and 2.3 m tall, built as ONE continuous enclosed unit (not separate stations):
+- Left end: a slim dark-graphite control tower, flush with the machine body, with a large vertical touchscreen at standing height.
+- Centre: a long glass-fronted work chamber. Inside, mounted side by side on ONE overhead gantry rail, four process heads in a row: a copper-tipped laser metal-deposition nozzle, a CNC milling spindle, a welding torch and a 3D-scanning head with a soft blue light. All four point down at the SAME round rotary table in the middle of the chamber.
+- A white six-axis industrial robot arm, mounted on the chamber floor, loads and holds the part on that rotary table.
+- Right end: a glazed tool magazine with shelves of cutting tools and wire spools, integrated in the same body.
+- Body: matte light-grey panels with cobalt-blue (#2747E8) accent stripes and a thin coral (#FF6B4A) status light strip along the top. Rounded, modern, clean, like a premium product.
+```
+
+**Opcional (etiquetas como no poster):** o Nano Banana escreve bem texto curto. Para placas por cima de cada cabeça, troque a regra "no readable text" do bloco [B] por: *"Above each head, a small clean label plate reading exactly: FABRICO ADITIVO, CNC, SOLDADURA, INSPEÇÃO 3D. No other text anywhere."*
+
+## [B] Estilo e a peça (cole em todos os prompts)
+
+```
+THE PART — the same small machined steel/aluminium bracket in every image: a triangular gusset body with a round boss on top (with a through-hole) and a flat base plate with four mounting holes.
+STYLE — photorealistic product photography, premium industrial-design look, soft natural daylight from large windows mixed with warm workshop light, realistic metal reflections, shallow depth of field. Setting: a bright, friendly community fabrication workshop (cream #FAF7F2 walls, light wood workbenches, pegboard with tools, a few plants) — not a dark factory, not sci-fi. Accent colours only in small details: cobalt blue #2747E8, coral #FF6B4A, warm yellow #FFC94D. Absolutely no readable text, letters, numbers, logos or brand names; screens show only 3D models, abstract interface shapes and colour maps. No watermark.
 ```
 
 ---
 
-## 1. Hero: a célula de fabrico híbrido
+## Imagem principal
+
+### 1. Hero: a máquina completa
 `public/media/poster/celula_hibrida.webp` · **16:9** · 1600 px
 
 ```
-Wide shot of a compact hybrid manufacturing cell inside a bright community workshop at a university. A glass-enclosed machine combines a laser metal-deposition head, a CNC milling spindle and a robotic arm working on the same small steel bracket on a rotary table; a soft blue scanning light inspects the part. In the foreground, a young woman in a dark t-shirt touches a large touchscreen beside the cell, which shows a rotating 3D model of the bracket. Wooden workbench with a few metal parts in the foreground, plants and pegboard with tools in the background. Three-quarter view, eye level, plenty of calm negative space on the left side.
+Wide three-quarter view of THE MACHINE standing in the community workshop, the whole machine visible from the control tower to the tool magazine. A young woman in a dark t-shirt stands at the control tower, touching the touchscreen, which shows a 3D model of THE PART. Inside the glass chamber the robot arm holds THE PART on the rotary table while the laser-deposition nozzle glows with a small bright melt pool and a few sparks. Eye-level camera, the woman on the left third, the machine filling the frame to the right.
 ```
 
-## 2. Passo 1: o utilizador fotografa a peça partida
-`public/media/poster/passo_1.webp` · **4:3** · 640 px (cartão do passo 1 na página inicial)
+## Os 7 passos (cartões da página inicial)
 
-```
-Close-up of hands holding a smartphone, photographing a broken metal bracket placed on a cream-coloured workbench next to a small ruler and calipers. The phone screen shows the camera view of the part with an abstract outline overlay. Warm, friendly, everyday scene in a community repair workshop; shallow depth of field.
-```
+Ficheiros `public/media/poster/passo_1.webp` … `passo_7.webp` · **4:3** · 800 px. São cartões pequenos, por isso mantenha um só assunto, grande e centrado.
 
-## 3. Passo 3: o engenheiro valida (controlo humano)
-`public/media/poster/passo_3.webp` · **4:3** · 640 px (cartão do passo 3)
-
+### Passo 1: necessidade do utilizador
 ```
-A mechanical engineer in her thirties sits at a desk with two monitors in a bright workshop office. One screen shows a 3D CAD model of a metal bracket, the other a finite-element stress colour map (blue to red) of the same part. She points at the red area with a pen, thoughtful and focused. Coral-orange notebook and cobalt-blue mug on the desk. Over-the-shoulder composition, natural light.
+Close-up of a person's hands holding a smartphone and photographing a broken version of THE PART (one corner of the base snapped off) lying on a light wooden workbench, next to small calipers. The phone screen shows the camera view of the part with a thin outline overlay. In the soft-focus background, the glowing glass front of THE MACHINE.
 ```
 
-## 4. Passo 5: fabrico híbrido (aditivo + CNC)
-`public/media/poster/passo_5.webp` · **4:3** · 640 px (cartão do passo 5)
-
+### Passo 2: a IA gera/adapta o projeto
 ```
-Macro close-up inside a hybrid machine: a laser metal-deposition nozzle building up a worn edge on a steel part with a small bright melt pool and a few sparks, while a CNC milling tool waits next to it. Shallow depth of field, cool metallic tones with cobalt-blue machine details, warm glow of the melt pool. Industrial but clean, no text.
+Close-up of the touchscreen on THE MACHINE's control tower showing a clean 3D CAD wireframe of THE PART being completed: the missing corner is drawn in cobalt-blue lines, the rest in light grey. A finger touches the screen. The glass chamber is softly blurred behind.
 ```
 
-## 5. Passo 6: inspeção 3D
-`public/media/poster/passo_6.webp` · **4:3** · 640 px (cartão do passo 6)
-
+### Passo 3: CAD + CAE, o engenheiro valida (controlo humano)
 ```
-A structured-light 3D scanner projects a soft blue light pattern onto a freshly machined steel bracket on a measuring table. A technician's gloved hand adjusts the part. On a monitor in the background, an abstract colour deviation map (green and blue tones) of the part. Clean, precise, calm atmosphere.
+Over-the-shoulder shot of an engineer standing at THE MACHINE's touchscreen, looking at a finite-element stress colour map of THE PART (blue to red gradient). She holds a coral-orange tablet pen and points at the red zone, thoughtful. Focus on the screen and her hand, the machine's glass chamber softly blurred behind.
 ```
 
-## 6. Impacto: peças reparadas
-`public/media/ia/pecas_reparadas.webp` · **16:9** · 1400 px (substitui a atual)
-
+### Passo 4: CAM, planeamento
 ```
-Top-down flat-lay on a cream workbench: a neat grid of repaired and remanufactured metal parts (a bicycle crank, a small gear, a valve body, a hinge, a machine bracket, an agricultural tool part), each with a small coral-orange paper tag without writing. A few tools (calipers, a hex key) and a cobalt-blue cloth at the edge. Even soft lighting, product-catalogue look.
+View through the glass of THE MACHINE: THE PART clamped on the rotary table, with faint glowing holographic-style toolpath lines (thin cobalt-blue and yellow curves) hovering over it, showing the planned machining path. The CNC spindle is positioned just above, ready. Clean, precise, calm.
 ```
 
-## 7. Visão: comunidade e plataforma
-`public/media/ia/comunidade_plataforma.webp` · **16:9** · 1600 px (substitui a atual)
-
+### Passo 5: fabrico híbrido numa só máquina
 ```
-A diverse small group (a retired farmer, a student, a local small-business owner and an engineer) gathered around a tablet in a bright community fabrication lab, looking at a 3D model of a replacement part. Behind them, slightly out of focus, a compact manufacturing cell with a robotic arm. Warm, collaborative mood, everyone smiling naturally, documentary style.
+Close-up inside THE MACHINE: on the rotary table, the laser-deposition nozzle builds up the missing corner of THE PART with a bright melt pool and small sparks, while the CNC spindle waits right next to it on the same gantry rail and the robot arm holds the part steady. Both heads clearly visible in the same frame, showing it is one machine.
 ```
 
-## 8. Célula piloto (página "Como funciona")
-`public/media/ia/celula_piloto.webp` · **4:3** · 1400 px (substitui a atual)
+### Passo 6: inspeção e controlo de qualidade
+```
+Close-up inside THE MACHINE: the 3D-scanning head projects a soft blue structured-light pattern onto the finished PART on the rotary table. In the corner of the frame, part of the control tower screen shows an abstract green-and-blue deviation colour map of the part.
+```
+
+### Passo 7: peça final
+```
+Product shot of the finished PART, freshly machined, standing on a light wooden workbench in front of THE MACHINE's softly blurred glass front, with a small coral-orange inspection tag (no writing) tied to it. Clean, proud, catalogue-quality lighting.
+```
+
+## As 3 imagens geradas no Canva (substituem as atuais)
+
+No site, estas imagens aparecem cortadas em faixas largas no computador e em 4:3 no telemóvel. Gere em **16:9** e mantenha o assunto principal na **faixa central** da imagem.
+
+### Visão: comunidade + plataforma + máquina
+`public/media/ia/comunidade_plataforma.webp` · **16:9** · 1600 px (página inicial, "A nossa visão")
 
 ```
-Isometric-looking wide view of a pilot manufacturing cell layout in a university lab: a hybrid laser-deposition/CNC machine, a 3D-scanning station, a heat-treatment furnace, a workbench with computers and a small parts storage rack, organised in clear zones on a light grey epoxy floor with cobalt-blue floor markings. Daylight, clean, organised, no people or one person in the distance.
+A small, diverse group from the community (an older farmer, a university student, a local small-business owner) stands with an engineer in front of THE MACHINE, all looking at its touchscreen, where a 3D model of THE PART rotates. The engineer explains, the others smile and point. Inside the glass chamber behind them the robot arm and the four heads are visible. Warm, collaborative, documentary feel; people and screen in the central horizontal band.
+```
+
+### Impacto: peças reparadas
+`public/media/ia/pecas_reparadas.webp` · **16:9** · 1400 px (página inicial e "Impacto & Ética")
+
+```
+A long light wooden workbench in front of THE MACHINE (softly blurred in the background, its blue scanning light glowing) with a neat row of repaired and remanufactured metal parts: THE PART, a bicycle crank, a small gear, a valve body, a door hinge and an agricultural tool part, each with a small coral-orange tag without writing. A technician's hands place the last part in the row. Parts and hands in the central horizontal band, even soft light.
+```
+
+### Célula piloto (página "Como funciona")
+`public/media/ia/celula_piloto.webp` · **16:9** · 1600 px
+
+```
+Front view of THE MACHINE as the centrepiece of a university pilot lab, seen whole and centred, with a technician on the left using the touchscreen and another on the right checking THE PART with calipers at a small bench attached to the machine's side. Everything belongs to the same single machine — no separate stations, no separate furnace or scanning table. Cobalt-blue safety floor markings outline the machine's footprint on a light grey epoxy floor. Machine in the central horizontal band.
 ```
 
 ---
 
-**Dicas**
+## Dicas
 
-- Se aparecer texto nos ecrãs ou nas máquinas, peça: *"remove all text and letters from screens and machines"*.
-- Para manter a mesma peça em vários passos, envie o `passo_2.webp` como imagem de referência e acrescente *"use the exact same bracket design as the reference image"*.
+- **Se a máquina sair dividida em várias máquinas,** acrescente: *"IMPORTANT: one single machine, one continuous body, one shared rotary table — do not split it into separate machines or stations."*
+- **Se aparecer texto estranho nos ecrãs,** peça: *"remove all text and letters from screens and machine panels"*.
+- **Para a peça ficar igual em todas as imagens,** envie como referência a imagem do passo 2 (ou o `passo_2.webp` atual).
