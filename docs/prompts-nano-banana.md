@@ -12,6 +12,32 @@ Os prompts estão em inglês porque o modelo responde melhor assim.
 4. Grave com o nome exato indicado, por cima do ficheiro antigo. O site atualiza sozinho.
 5. A etiqueta **"Imagem gerada por IA"** continua no site. Registem o Nano Banana na declaração de uso de IA do relatório.
 
+## Prompt único: 8 imagens de uma vez (hero + 7 passos)
+
+Gera as 8 imagens de uma só vez, em **16:9**. No site, os cartões dos passos são cortados para 4:3, por isso o assunto tem de ficar centrado. Grave-as, por ordem, como `celula_hibrida.webp` e `passo_1.webp` … `passo_7.webp` em `public/media/poster/`.
+
+```
+Generate a consistent series of 8 photorealistic images, 16:9, each with the main subject centred. All 8 images show the SAME machine and the SAME part, in the same bright community fabrication workshop, like frames from one product campaign.
+
+THE MACHINE: one single integrated hybrid manufacturing cell, about 4 m long, built as ONE continuous enclosed unit, never separate stations. Left end: slim dark-graphite control tower with a large vertical touchscreen. Centre: long glass-fronted chamber where four process heads hang side by side on ONE overhead gantry rail (copper-tipped laser metal-deposition nozzle, CNC milling spindle, welding torch, 3D-scanning head with soft blue light), all pointing at the SAME round rotary table; a white six-axis robot arm on the chamber floor loads and holds the part. Right end: integrated glazed tool magazine with cutting tools and wire spools. Matte light-grey body, cobalt-blue (#2747E8) accent stripes, thin coral (#FF6B4A) status light strip along the top.
+
+THE PART: a small machined steel bracket — triangular gusset body, round boss with a through-hole on top, flat base plate with four mounting holes.
+
+STYLE: premium product photography, soft daylight from large windows, realistic metal reflections, shallow depth of field. Cream walls, light wood workbenches, pegboard with tools, a few plants. Small accents of cobalt blue, coral and warm yellow (#FFC94D). Friendly and optimistic, not a dark factory, not sci-fi. No readable text, letters, numbers, logos or watermarks; screens show only 3D models, abstract interface shapes and colour maps.
+
+THE 8 IMAGES, in this order:
+1. Hero: wide three-quarter view of the whole machine, control tower to tool magazine; a young woman in a dark t-shirt touches the touchscreen showing the part in 3D; inside the chamber the robot arm holds the part while the laser nozzle glows with a small melt pool.
+2. Step 1 – the need: hands photograph a broken version of the part (one base corner snapped off) with a smartphone on a wooden bench, calipers nearby; the machine's glowing glass front blurred behind.
+3. Step 2 – AI adapts the design: close-up of the machine's touchscreen showing a 3D wireframe of the part, the missing corner being completed in cobalt-blue lines; a finger touches the screen.
+4. Step 3 – the engineer validates: over-the-shoulder view of an engineer at the touchscreen studying a blue-to-red stress colour map of the part, pointing at the red zone with a coral pen.
+5. Step 4 – CAM planning: through the glass, the part clamped on the rotary table with faint glowing toolpath lines (cobalt and yellow) hovering over it, the CNC spindle just above.
+6. Step 5 – hybrid manufacturing: inside the chamber, the laser nozzle rebuilds the missing corner with a bright melt pool and sparks while the CNC spindle waits beside it on the same rail and the robot arm holds the part.
+7. Step 6 – inspection: the scanning head projects a soft blue structured-light pattern onto the finished part on the rotary table; a corner of the screen shows a green-and-blue deviation map.
+8. Step 7 – final part: catalogue-style shot of the finished part on a wooden bench with a small coral tag without writing, the machine softly blurred behind.
+```
+
+> As 3 imagens do Canva (comunidade, peças reparadas, célula piloto) ficam nos prompts individuais mais abaixo, porque o lote tem só 8 lugares.
+
 ## [A] A máquina (cole em todos os prompts onde ela aparece)
 
 ```
