@@ -69,8 +69,8 @@ Basta guardar o ficheiro com **o nome exato** que a moldura mostra no site:
 | Imagem | Caminho | Dimensões |
 |---|---|---|
 | Fotografias da equipa | `public/media/equipa/<nome_apelido>.webp` (extraídas do poster; a de Rafael Morais tem pouca resolução) | 400×400 px |
-| Hero (célula híbrida) | `public/media/poster/celula_hibrida.webp` (poster inicial do grupo, gerada por IA) | 1400×776 px |
-| 7 passos (página inicial) | `public/media/poster/passo_1.webp` … `passo_7.webp` (poster inicial) | 640×480 px (4:3) |
+| Hero (célula híbrida) | `public/media/poster/celula_hibrida.webp` (gerada por IA, Nano Banana) | 1600×893 px |
+| 7 passos (página inicial) | `public/media/poster/passo_1.webp` … `passo_7.webp` (geradas por IA, Nano Banana) | 800×597 px (4:3) |
 | LASERTEC 65 (célula) | `public/media/tecnologia/lasertec_65.webp` (do poster, © DMG MORI) | 1200×700 px |
 | Resumo visual (Figura 1) | `public/media/tecnologia/resumo_visual.webp` (do relatório) | 1000 px |
 | Imagens geradas por IA | `public/media/ia/comunidade_plataforma.webp`, `pecas_reparadas.webp`, `celula_piloto.webp` (sempre com a etiqueta "Imagem gerada por IA", via `aiFigure()` em `src/lib/util.js`) | 1400–1600 px |

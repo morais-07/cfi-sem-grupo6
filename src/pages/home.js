@@ -49,7 +49,7 @@ function hero() {
       <div class="phero__visual" aria-label="Do pedido à peça, em quatro passos">
         <div class="phero__blob" aria-hidden="true"></div>
         <figure class="phero__img">
-          <img src="${url(h.imagem.src)}" alt="${esc(h.imagem.alt)}" width="1400" height="708" fetchpriority="high" />
+          <img src="${url(h.imagem.src)}" alt="${esc(h.imagem.alt)}" width="1600" height="893" fetchpriority="high" />
           <figcaption title="${esc(h.imagem.credito)}"><span class="aifig__tag">Imagem gerada por IA</span><span class="sr-only">${esc(h.imagem.credito)}</span></figcaption>
         </figure>
         <ol class="phero__steps">
@@ -118,7 +118,7 @@ function how() {
           <li class="reveal">
             <a class="s7${s.controloHumano ? ' is-human' : ''}" href="${url('tecnologia/')}#etapa-${s.n}">
               <span class="s7__n">${s.n}</span>
-              <span class="s7__img"><img src="${url(`media/poster/passo_${s.n}.webp`)}" alt="" width="320" height="230" loading="lazy" decoding="async" /><span class="s7__i">${icon(s.icone, { size: 18 })}</span></span>
+              <span class="s7__img"><img src="${url(`media/poster/passo_${s.n}.webp`)}" alt="" width="800" height="597" loading="lazy" decoding="async" /><span class="s7__i">${icon(s.icone, { size: 18 })}</span></span>
               <strong>${esc(SHORT[i])}</strong>
               <span class="s7__d">${esc(s.curto)}</span>
             </a>
@@ -126,7 +126,7 @@ function how() {
           )
           .join('')}
       </ol>
-      <p class="steps7__note"><span class="aifig__tag">Imagens geradas por IA</span> Ilustrações do poster inicial do grupo: a mesma peça, do pedido à entrega.</p>
+      <p class="steps7__note"><span class="aifig__tag">Imagens geradas por IA</span> A mesma peça e a mesma máquina, do pedido à entrega.</p>
       <div class="promise reveal">
         <span class="promise__i">${icon('shield-check', { size: 28 })}</span>
         <div><h3>${esc(P.garantia.titulo)}</h3><p>${esc(P.garantia.texto)}</p></div>

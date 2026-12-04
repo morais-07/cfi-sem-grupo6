@@ -273,8 +273,8 @@
       ],
       "imagem": {
         "src": "media/poster/celula_hibrida.webp",
-        "alt": "Visualização conceptual da célula de fabrico híbrido: uma utilizadora num ecrã tátil ao lado de uma célula com braço robótico, cabeças de fabrico aditivo, CNC, soldadura e inspeção 3D",
-        "credito": "Conceito da célula híbrida (poster inicial do grupo)"
+        "alt": "Visualização conceptual da célula de fabrico híbrido: uma utilizadora no ecrã tátil de uma única máquina que junta deposição laser, CNC, soldadura, inspeção 3D, braço robótico e armazém de ferramentas",
+        "credito": "Conceito da célula híbrida (imagem gerada por IA)"
       }
     },
     "numeros": [
