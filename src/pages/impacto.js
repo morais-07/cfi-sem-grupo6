@@ -1,6 +1,6 @@
 // 04 · Impacto & Ética
 import d from '../content/impact_ethics_risks.json';
-import { esc, txt, icon, sectionHead, pageHero, aiFigure } from '../lib/util.js';
+import { esc, txt, icon, sectionHead, pageHero, aiFigure, planName } from '../lib/util.js';
 
 const R = d.riscos;
 const lvl = (v, arr) => arr.indexOf(v); // 0 baixa/o · 1 média/o · 2 alta/o
@@ -42,14 +42,14 @@ function riskTable() {
   <div class="table-wrap">
     <table class="table table--stack">
       <caption>Principais riscos do projeto e planos de contingência (${esc(R.legenda)})</caption>
-      <thead><tr><th scope="col">#</th><th scope="col">Risco</th><th scope="col">Ativ.</th><th scope="col">P</th><th scope="col">I</th><th scope="col">Plano de contingência</th></tr></thead>
+      <thead><tr><th scope="col">#</th><th scope="col">Risco</th><th scope="col">Atividade</th><th scope="col">P</th><th scope="col">I</th><th scope="col">Plano de contingência</th></tr></thead>
       <tbody>
         ${R.itens
           .map(
             (r) => `<tr data-p="${r.p}" data-i="${r.i}">
             <td class="id" data-label="#">${r.id}</td>
             <td data-label="Risco"><strong style="color:var(--ink-900);font-weight:500">${esc(r.risco)}</strong></td>
-            <td class="mono" data-label="Atividade">${esc(r.atividade)}</td>
+            <td data-label="Atividade">${esc(r.atividade.split(/,\s*/).map(planName).join(', '))}</td>
             <td data-label="Probabilidade"><span class="chip ${chipFor(r.p)}">${esc(r.p)}</span></td>
             <td data-label="Impacto"><span class="chip ${chipFor(r.i)}">${esc(r.i)}</span></td>
             <td data-label="Contingência">${txt(r.contingencia)}</td>

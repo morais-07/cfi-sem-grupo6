@@ -1,12 +1,12 @@
 // 02 · Fluxo & Célula
 import wf from '../content/workflow.json';
-import { esc, txt, icon, url, eur, pct, sectionHead, pageHero, mediaFrame, initTabs, aiFigure } from '../lib/util.js';
+import { esc, txt, icon, url, eur, pct, sectionHead, pageHero, mediaFrame, initTabs, aiFigure, planName } from '../lib/util.js';
 
 const refLink = (n) => `<a class="ref" href="${url('equipa/')}#ref-p${n}" aria-label="Referência P${n} do Poster">[P${n}]</a>`;
 // Citações do relatório no texto ("[3]", "[7, 8]") → ligações para a bibliografia.
 const cite = (html) => html.replace(/\[(\d+(?:,\s*\d+)*)\]/g, (_, g) => g.split(/,\s*/).map((n) => `<a class="ref" href="${url('equipa/')}#ref-${n}" aria-label="Referência ${n} do relatório">[${n}]</a>`).join(''));
 const list = (arr) => `<ul class="bul">${arr.map((x) => `<li>${txt(x)}</li>`).join('')}</ul>`;
-const taskChip = (t) => `<a class="chip" href="${url('plano-orcamento/')}#cronograma" title="Ver no cronograma">${esc(t)}</a>`;
+const taskChip = (t) => `<a class="chip" href="${url('plano-orcamento/')}#cronograma" title="Ver no cronograma">${esc(planName(t))}</a>`;
 
 function pipeline() {
   const steps = wf.etapas;
@@ -68,7 +68,7 @@ function cell() {
     <div><span class="cell-summary__v mono">${eur(c.total)}</span><span class="cell-summary__l">Equipamento</span></div>
     <div><span class="cell-summary__v mono">${c.equipamentos.length}</span><span class="cell-summary__l">Itens de infraestrutura</span></div>
     <div><span class="cell-summary__v mono">≈ 74 %</span><span class="cell-summary__l">Das despesas diretas</span></div>
-    <div><span class="cell-summary__v mono">T4.1</span><span class="cell-summary__l">Aquisição e comissionamento · meses 5–12</span></div>
+    <div><span class="cell-summary__v mono">Meses 5–12</span><span class="cell-summary__l">Aquisição e comissionamento</span></div>
   </div>`, detail: `
   <div class="filters" role="group" aria-label="Filtrar equipamentos por categoria">
     <div class="filter-group">
@@ -96,8 +96,7 @@ function cell() {
           <div class="eq__bar" role="img" aria-label="${pct(e.valor, c.total)} do equipamento"><span style="width:${((e.valor / c.total) * 100).toFixed(2)}%"></span></div>
           <p class="eq__share mono">${pct(e.valor, c.total)} do equipamento</p>
           <p class="eq__role">${txt(e.papel)}</p>
-          <div class="chips">${e.tarefas.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>
-        </div>
+                  </div>
       </article>`,
       )
       .join('')}

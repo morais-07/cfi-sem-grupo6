@@ -15,14 +15,14 @@
         "Requisitos funcionais"
       ],
       "tecnologias": [
-        "Plataforma digital e interface de utilizador (T3.5)",
-        "Casos de uso e catálogo de peças-alvo (T2.1)"
+        "Plataforma digital e interface de utilizador",
+        "Casos de uso e catálogo de peças-alvo"
       ],
       "saidas": [
         "Necessidade registada na plataforma"
       ],
       "papelIA": "—",
-      "papelEngenheiro": "Define os casos de uso, o catálogo de peças-alvo e os limites de personalização (T2.1, T2.3).",
+      "papelEngenheiro": "Define os casos de uso, o catálogo de peças-alvo e os limites de personalização.",
       "tarefas": [
         "T2.1",
         "T3.5"
@@ -41,8 +41,8 @@
         "Biblioteca de projetos-base paramétricos (≥ 15 no M2)"
       ],
       "tecnologias": [
-        "Módulo de IA para adaptação CAD (T3.2)",
-        "Biblioteca de projetos-base (T3.1)",
+        "Módulo de IA para adaptação CAD",
+        "Biblioteca de projetos-base",
         "Servidor de computação GPU (treino do módulo de IA)"
       ],
       "saidas": [
@@ -65,10 +65,10 @@
       "descricao": "Modelação 3D, simulação e validação estrutural com regras de projeto. A aprovação por engenheiro é obrigatória antes de qualquer fabrico; componentes críticos estão excluídos do serviço.",
       "entradas": [
         "Modelo CAD adaptado (etapa 2)",
-        "Critérios de segurança e validação (T2.3)"
+        "Critérios de segurança e validação"
       ],
       "tecnologias": [
-        "Validação CAE automática e regras de projeto (T3.3)",
+        "Validação CAE automática e regras de projeto",
         "Licenças CAD/CAE/CAM",
         "Ensaios especializados externos (fadiga, tomografia CT) para validar peças do piloto"
       ],
@@ -92,10 +92,10 @@
       "descricao": "Planeamento CAM com seleção automática do processo de fabrico, definição da estratégia, dos percursos e dos parâmetros.",
       "entradas": [
         "Modelo validado (etapa 3)",
-        "Equipamentos comissionados (T4.1)"
+        "Equipamentos comissionados"
       ],
       "tecnologias": [
-        "Planeamento CAM e seleção automática de processo (T3.4)"
+        "Planeamento CAM e seleção automática de processo"
       ],
       "saidas": [
         "Processo selecionado, percursos e parâmetros de fabrico"
@@ -172,12 +172,12 @@
         "Peça conforme (etapa 6)"
       ],
       "tecnologias": [
-        "Fluxo integrado plataforma–célula (T5.1)",
-        "Piloto com utilizadores reais (T5.2)"
+        "Fluxo integrado plataforma–célula",
+        "Piloto com utilizadores reais"
       ],
       "saidas": [
         "Peça entregue ao utilizador",
-        "Dados para a avaliação técnica, económica e ambiental (T5.3)"
+        "Dados para a avaliação técnica, económica e ambiental"
       ],
       "papelIA": "—",
       "papelEngenheiro": "Avalia o desempenho do fluxo e a viabilidade do CFI.",

@@ -12,19 +12,19 @@
     { "n": "iii", "titulo": "Integração de ponta a ponta", "meses": "13–18", "ref": "T5.1" },
     { "n": "iv", "titulo": "Demonstração em ambiente real e avaliação", "meses": "17–24", "ref": "T5.2 · T5.3" }
   ],
-  "gestao": "A1 (gestão) e A6 (comunicação) são transversais aos 24 meses. M2 e M3 são pontos de decisão go/no-go.",
+  "gestao": "A gestão e a comunicação são transversais aos 24 meses. M2 e M3 são pontos de decisão go/no-go.",
   "caminhoCritico": ["T2.2", "T4.1", "T5.1", "T5.2"],
-  "dependenciasTexto": "A2 fornece os requisitos e o caderno de encargos a A3 e A4; a aquisição e o comissionamento dos equipamentos (T4.1) condicionam a integração de processos (T4.2), a inspeção (T4.3) e o CAM automático (T3.4); A3 e A4 convergem na integração (T5.1), que só arranca após o M2; e o piloto comunitário (T5.2) só arranca após o M3.",
+  "dependenciasTexto": "Os requisitos e o caderno de encargos alimentam a plataforma digital e a célula física; a aquisição e o comissionamento dos equipamentos condicionam a integração de processos, a inspeção e o CAM automático; plataforma e célula convergem na integração, que só arranca após o M2; e o piloto comunitário só arranca após o M3.",
   "atividades": [
     {
-      "id": "A1", "titulo": "Gestão e coordenação do projeto", "de": 1, "ate": 24,
+      "id": "A1", "curto": "Gestão", "titulo": "Gestão e coordenação do projeto", "de": 1, "ate": 24,
       "tarefas": [
         { "id": "T1.1", "titulo": "Coordenação, reporte e gestão financeira", "curto": "Coordenação e reporte", "de": 1, "ate": 24, "dep": [] },
         { "id": "T1.2", "titulo": "Ética, proteção de dados e propriedade intelectual", "curto": "Ética, dados e PI", "de": 1, "ate": 24, "dep": [] }
       ]
     },
     {
-      "id": "A2", "titulo": "Requisitos e arquitetura do CFI", "de": 1, "ate": 6,
+      "id": "A2", "curto": "Requisitos", "titulo": "Requisitos e arquitetura do CFI", "de": 1, "ate": 6,
       "tarefas": [
         { "id": "T2.1", "titulo": "Necessidades dos utilizadores e casos de uso", "curto": "Casos de uso", "de": 1, "ate": 4, "dep": [] },
         { "id": "T2.2", "titulo": "Arquitetura do CFI e caderno de encargos da célula", "curto": "Arquitetura e caderno de encargos", "de": 2, "ate": 5, "dep": ["T2.1"] },
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "id": "A3", "titulo": "Plataforma digital assistida por IA", "de": 4, "ate": 18,
+      "id": "A3", "curto": "Plataforma digital", "titulo": "Plataforma digital assistida por IA", "de": 4, "ate": 18,
       "tarefas": [
         { "id": "T3.1", "titulo": "Biblioteca de projetos-base paramétricos", "curto": "Biblioteca de projetos-base", "de": 4, "ate": 10, "dep": ["T2.2", "T2.3"] },
         { "id": "T3.2", "titulo": "Módulo de IA para adaptação CAD (foto, dimensões, requisitos)", "curto": "Módulo de IA (CAD)", "de": 4, "ate": 16, "dep": ["T2.2"] },
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "id": "A4", "titulo": "Célula de fabrico híbrido e inspeção", "de": 5, "ate": 18,
+      "id": "A4", "curto": "Célula de fabrico", "titulo": "Célula de fabrico híbrido e inspeção", "de": 5, "ate": 18,
       "tarefas": [
         { "id": "T4.1", "titulo": "Aquisição, instalação e comissionamento dos equipamentos", "curto": "Aquisição e comissionamento", "de": 5, "ate": 12, "dep": ["T2.2"] },
         { "id": "T4.2", "titulo": "Integração aditivo/subtrativo/WAAM e parametrização", "curto": "Integração de processos", "de": 10, "ate": 18, "dep": ["T4.1"] },
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "id": "A5", "titulo": "Integração, demonstração e avaliação", "de": 13, "ate": 24,
+      "id": "A5", "curto": "Integração e piloto", "titulo": "Integração, demonstração e avaliação", "de": 13, "ate": 24,
       "tarefas": [
         { "id": "T5.1", "titulo": "Integração plataforma–célula (fluxo de ponta a ponta)", "curto": "Integração ponta a ponta", "de": 13, "ate": 18, "dep": ["M2"] },
         { "id": "T5.2", "titulo": "Piloto comunitário com casos demonstradores", "curto": "Piloto comunitário", "de": 19, "ate": 23, "dep": ["M3"] },
@@ -58,7 +58,7 @@
       ]
     },
     {
-      "id": "A6", "titulo": "Comunicação, divulgação e exploração", "de": 1, "ate": 24,
+      "id": "A6", "curto": "Divulgação", "titulo": "Comunicação, divulgação e exploração", "de": 1, "ate": 24,
       "tarefas": [
         { "id": "T6.1", "titulo": "Website, demonstrações públicas e materiais", "curto": "Website e demonstrações", "de": 1, "ate": 24, "dep": [] },
         { "id": "T6.2", "titulo": "Publicações científicas e conferências", "curto": "Publicações", "de": 10, "ate": 24, "dep": ["A3", "A4"] },

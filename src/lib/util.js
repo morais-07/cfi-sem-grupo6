@@ -1,5 +1,6 @@
 // Utilitários partilhados: escape de HTML, placeholders [A CONFIRMAR], ícones Lucide, formatação PT-PT.
 import ICONS from './icons.js';
+import planData from '../content/plan.json';
 
 export const BASE = import.meta.env.BASE_URL; // termina sempre em "/"
 
@@ -41,6 +42,12 @@ export const num = (n) => {
 export const eur = (n) => `${num(n)} €`;
 export const keur = (n) => `${num(Math.round(n / 100) / 10)} k€`;
 export const pct = (v, total, d = 1) => `${(Math.round((v / total) * 100 * 10 ** d) / 10 ** d).toString().replace('.', ',')} %`;
+
+/** Nome legível de uma tarefa/atividade/milestone do plano (o site não mostra os códigos T1.1, A1…). */
+const PLAN_NAMES = Object.fromEntries(
+  planData.atividades.flatMap((a) => [[a.id, a.curto], ...a.tarefas.map((t) => [t.id, t.curto])]),
+);
+export const planName = (id) => PLAN_NAMES[id] || id;
 
 /** Cabeçalho de secção com numeração documental. */
 export function sectionHead({ num: n, eyebrow, title, lead = '', id = '' }) {

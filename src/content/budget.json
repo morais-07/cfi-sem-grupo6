@@ -43,12 +43,12 @@
     },
     {
       "rubrica": "Equipamento", "total": 1834000,
-      "texto": "Equipamentos da célula piloto e da plataforma digital. O centro híbrido DED-laser + fresagem 5 eixos (classe DMG MORI LASERTEC 65 DED hybrid) é o núcleo do CFI e não tem alternativa mais barata com a mesma capacidade de reparar e fabricar peças metálicas numa só máquina. A célula WAAM cobre peças metálicas de maiores dimensões, e o CNC e a frota de polímero cobrem pedidos simples a baixo custo. O servidor GPU destina-se ao treino do módulo de IA (T3.2). Valores de mercado estimados, a confirmar por três cotações.",
+      "texto": "Equipamentos da célula piloto e da plataforma digital. O centro híbrido DED-laser + fresagem 5 eixos (classe DMG MORI LASERTEC 65 DED hybrid) é o núcleo do CFI e não tem alternativa mais barata com a mesma capacidade de reparar e fabricar peças metálicas numa só máquina. A célula WAAM cobre peças metálicas de maiores dimensões, e o CNC e a frota de polímero cobrem pedidos simples a baixo custo. O servidor GPU destina-se ao treino do módulo de IA. Valores de mercado estimados, a confirmar por três cotações.",
       "itens": []
     },
     {
       "rubrica": "Matérias-Primas e Componentes", "total": 80000,
-      "texto": "Quantidades dimensionadas para a parametrização (T4.2), a produção de peças de referência (M2) e as ≥ 30 peças do piloto (T5.2).",
+      "texto": "Quantidades dimensionadas para a parametrização, a produção de peças de referência (M2) e as ≥ 30 peças do piloto.",
       "itens": [
         { "item": "Pós metálicos para DED (316L, 625, etc.)", "valor": 24000 },
         { "item": "Arame para WAAM e gases de proteção", "valor": 18000 },
@@ -59,7 +59,7 @@
     },
     {
       "rubrica": "Participações em Eventos", "total": 33000,
-      "texto": "Ligadas à divulgação (T6.1) e às publicações (T6.2); prevê-se a apresentação de resultados em feiras do setor do fabrico aditivo (ex.: Formnext).",
+      "texto": "Ligadas à divulgação e às publicações; prevê-se a apresentação de resultados em feiras do setor do fabrico aditivo (ex.: Formnext).",
       "itens": [
         { "item": "3 conferências internacionais (2 pessoas, 2 500 €/pessoa)", "valor": 15000 },
         { "item": "3 feiras do setor (2 pessoas, 2 000 €/pessoa)", "valor": 12000 },
@@ -68,7 +68,7 @@
     },
     {
       "rubrica": "Outras Despesas", "total": 158500,
-      "texto": "A consultoria jurídica e a proteção de PI apoiam T1.2; os ensaios externos validam as peças do piloto (T5.2); a adaptação do espaço é necessária à instalação do centro híbrido (T4.1).",
+      "texto": "A consultoria jurídica e a proteção de PI apoiam a gestão de ética e PI; os ensaios externos validam as peças do piloto; a adaptação do espaço é necessária à instalação do centro híbrido.",
       "itens": [
         { "item": "Ensaios especializados externos (fadiga, tomografia CT)", "valor": 35000 },
         { "item": "Consultoria jurídica (RGPD, PI, responsabilidade)", "valor": 15000 },

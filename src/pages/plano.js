@@ -2,7 +2,7 @@
 import plan from '../content/plan.json';
 import budget from '../content/budget.json';
 import wf from '../content/workflow.json';
-import { esc, txt, icon, eur, pct, sectionHead, pageHero, initTabs } from '../lib/util.js';
+import { esc, txt, icon, eur, pct, sectionHead, pageHero, initTabs, planName } from '../lib/util.js';
 
 const M = plan.meses;
 const CRIT = new Set(plan.caminhoCritico);
@@ -28,17 +28,17 @@ function gantt() {
     .map(
       (a) => `
     <div class="g-row g-row--act" data-act="${a.id}">
-      <div class="g-label"><span class="mono g-id">${a.id}</span>${esc(a.titulo)}</div>
-      <div class="g-track"><div class="g-actbar" style="grid-column:${a.de} / ${a.ate + 1}" title="${a.id}: meses ${a.de}–${a.ate}"></div></div>
+      <div class="g-label">${esc(a.titulo)}</div>
+      <div class="g-track"><div class="g-actbar" style="grid-column:${a.de} / ${a.ate + 1}" title="${esc(a.titulo)}: meses ${a.de}–${a.ate}"></div></div>
     </div>
     ${a.tarefas
       .map(
         (t) => `
       <div class="g-row g-row--task${CRIT.has(t.id) ? ' is-crit' : ''}" data-task="${t.id}">
-        <div class="g-label"><span class="mono g-id">${t.id}</span>${esc(t.curto)}</div>
+        <div class="g-label">${esc(t.curto)}</div>
         <div class="g-track">
           <button type="button" class="g-bar" style="grid-column:${t.de} / ${t.ate + 1}" data-task="${t.id}"
-            aria-label="${t.id} ${esc(t.titulo)}: meses ${t.de} a ${t.ate}${CRIT.has(t.id) ? ', caminho crítico' : ''}">
+            aria-label="${esc(t.titulo)}: meses ${t.de} a ${t.ate}${CRIT.has(t.id) ? ', caminho crítico' : ''}">
             <span class="g-bar__txt mono">${t.ate - t.de + 1}m</span>
           </button>
         </div>
@@ -74,7 +74,7 @@ function gantt() {
   <div class="crit-path" hidden data-crit-path>
     ${icon('route', { size: 18 })}
     <span>Caminho crítico:</span>
-    ${['T2.2', 'T4.1', 'M2', 'T5.1', 'M3', 'T5.2'].map((x, i) => `${i ? '<span aria-hidden="true">→</span>' : ''}<span class="chip ${x.startsWith('M') ? 'chip--amber' : 'chip--crimson'}">${x}</span>`).join('')}
+    ${['T2.2', 'T4.1', 'M2', 'T5.1', 'M3', 'T5.2'].map((x, i) => `${i ? '<span aria-hidden="true">→</span>' : ''}<span class="chip ${x.startsWith('M') ? 'chip--amber' : 'chip--crimson'}">${esc(planName(x))}</span>`).join('')}
   </div>
   <div class="gantt-layout">
     <div class="gantt-scroll" tabindex="0" role="region" aria-label="Mapa de Gantt (deslize horizontalmente)">
@@ -96,15 +96,15 @@ function taskDetail(id) {
   const mss = plan.milestones.filter((m) => m.tarefas.includes(id));
   const dependents = allTasks.filter((x) => x.dep.includes(id)).map((x) => x.id);
   return `
-    <p class="eyebrow">${esc(act.id)} · ${esc(act.titulo)}</p>
-    <h3 class="task-detail__title"><span class="mono">${t.id}</span> ${esc(t.titulo)}</h3>
+    <p class="eyebrow">${esc(act.titulo)}</p>
+    <h3 class="task-detail__title">${esc(t.titulo)}</h3>
     ${CRIT.has(id) ? `<p><span class="chip chip--crimson">${icon('route', { size: 13 })}Caminho crítico</span></p>` : ''}
     <dl class="kv">
       <div><dt>Duração</dt><dd class="mono">${t.ate - t.de + 1} meses</dd></div>
       <div><dt>Período</dt><dd class="mono">M${t.de}–M${t.ate} · ${monthDate(t.de)} – ${monthDate(t.ate)}</dd></div>
-      <div><dt>Depende de</dt><dd>${t.dep.length ? `<span class="chips">${t.dep.map((d) => `<span class="chip ${d.startsWith('M') ? 'chip--amber' : ''}">${d}</span>`).join('')}</span>` : '—'}</dd></div>
-      <div><dt>Condiciona</dt><dd>${dependents.length ? `<span class="chips">${dependents.map((d) => `<span class="chip chip--neutral">${d}</span>`).join('')}</span>` : '—'}</dd></div>
-      <div><dt>Entregáveis</dt><dd>${dels.length ? `<ul class="bul">${dels.map((e) => `<li><span class="mono">${e.id}</span> ${esc(e.titulo)} <span class="muted">(${e.data.join(', ')})</span></li>`).join('')}</ul>` : '—'}</dd></div>
+      <div><dt>Depende de</dt><dd>${t.dep.length ? `<span class="chips">${t.dep.map((d) => `<span class="chip ${d.startsWith('M') ? 'chip--amber' : ''}">${esc(planName(d))}</span>`).join('')}</span>` : '—'}</dd></div>
+      <div><dt>Condiciona</dt><dd>${dependents.length ? `<span class="chips">${dependents.map((d) => `<span class="chip chip--neutral">${esc(planName(d))}</span>`).join('')}</span>` : '—'}</dd></div>
+      <div><dt>Entregáveis</dt><dd>${dels.length ? `<ul class="bul">${dels.map((e) => `<li>${esc(e.titulo)} <span class="muted">(${e.data.join(', ')})</span></li>`).join('')}</ul>` : '—'}</dd></div>
       <div><dt>Milestones</dt><dd>${mss.length ? mss.map((m) => `<span class="chip ${m.goNoGo ? 'chip--amber' : 'chip--green'}">${m.id} · ${m.data}</span>`).join(' ') : '—'}</dd></div>
     </dl>`;
 }
@@ -131,7 +131,7 @@ function milestones() {
         <h3>${esc(m.titulo)}</h3>
         <p class="ms-card__ind mono">${esc(m.indicador)}</p>
         <p>${esc(m.descricao)}</p>
-        <p class="ms-card__tasks">Fecha: ${m.tarefas.map((t) => `<span class="chip">${t}</span>`).join(' ')}</p>
+        <p class="ms-card__tasks">Fecha: ${m.tarefas.map((t) => `<span class="chip">${esc(planName(t))}</span>`).join(' ')}</p>
       </li>`,
       )
       .join('')}
@@ -149,7 +149,7 @@ function deliverables() {
       <span class="filter-group__label">Atividade</span>
       <div class="filter-chips" data-filter="act">
         <button class="fchip" type="button" aria-pressed="true" data-v="all">Todas</button>
-        ${acts.map((a) => `<button class="fchip" type="button" aria-pressed="false" data-v="${a}"><span class="mono">${a}</span></button>`).join('')}
+        ${acts.map((a) => `<button class="fchip" type="button" aria-pressed="false" data-v="${a}">${esc(planName(a))}</button>`).join('')}
       </div>
     </div>
     <div class="filter-group">
@@ -164,14 +164,12 @@ function deliverables() {
   <div class="table-wrap">
     <table class="table table--stack">
       <caption>Lista de entregáveis.</caption>
-      <thead><tr><th scope="col">N.º</th><th scope="col">Tarefa</th><th scope="col">Título</th><th scope="col">Data</th><th scope="col">Tipo</th></tr></thead>
+      <thead><tr><th scope="col">Entregável</th><th scope="col">Data</th><th scope="col">Tipo</th></tr></thead>
       <tbody>
         ${plan.entregaveis
           .map(
             (e) => `<tr data-act="${actOf(e)}" data-type="${esc(e.tipo)}">
-              <td class="id" data-label="N.º">${e.id}</td>
-              <td class="mono" data-label="Tarefa">${e.tarefa.join(', ')}</td>
-              <td data-label="Título">${esc(e.titulo)}</td>
+              <td data-label="Entregável">${esc(e.titulo)}</td>
               <td class="num" data-label="Data">${e.data.join('<br>')}</td>
               <td data-label="Tipo"><span class="chip chip--neutral">${esc(e.tipo)}</span></td>
             </tr>`,
@@ -264,14 +262,14 @@ function tableRH() {
   return `
   <div class="table-wrap"><table class="table table--stack">
     <caption>Recursos humanos (custo mensal com encargos da entidade empregadora).</caption>
-    <thead><tr><th scope="col">Perfil</th><th scope="col">Tarefas</th><th scope="col">Meses</th><th scope="col" class="num">PM</th><th scope="col" class="num">€/mês</th><th scope="col" class="num">Total</th></tr></thead>
+    <thead><tr><th scope="col">Perfil</th><th scope="col">Meses</th><th scope="col" class="num">PM</th><th scope="col" class="num">€/mês</th><th scope="col" class="num">Total</th></tr></thead>
     <tbody>
       ${rh.perfis
         .map(
-          (p) => `<tr><td data-label="Perfil">${esc(p.perfil)}</td><td class="mono" data-label="Tarefas">${esc(p.tarefas)}</td><td class="mono" data-label="Meses">${esc(p.meses)}</td><td class="num" data-label="PM">${p.pm}</td><td class="num" data-label="€/mês">${eur(p.mensal)}</td><td class="num" data-label="Total">${eur(p.total)}</td></tr>`,
+          (p) => `<tr><td data-label="Perfil">${esc(p.perfil)}</td><td class="mono" data-label="Meses">${esc(p.meses)}</td><td class="num" data-label="PM">${p.pm}</td><td class="num" data-label="€/mês">${eur(p.mensal)}</td><td class="num" data-label="Total">${eur(p.total)}</td></tr>`,
         )
         .join('')}
-      <tr class="is-total"><td data-label="Total">Total · ${rh.perfis.length} perfis</td><td></td><td></td><td class="num" data-label="PM">${rh.totalPM}</td><td></td><td class="num" data-label="Total">${eur(rh.total)}</td></tr>
+      <tr class="is-total"><td data-label="Total">Total · ${rh.perfis.length} perfis</td><td></td><td class="num" data-label="PM">${rh.totalPM}</td><td></td><td class="num" data-label="Total">${eur(rh.total)}</td></tr>
     </tbody>
   </table></div>`;
 }
@@ -281,10 +279,10 @@ function tableEquip() {
   return `
   <div class="table-wrap"><table class="table table--stack">
     <caption>Equipamento (valores de mercado estimados, a confirmar por cotação).</caption>
-    <thead><tr><th scope="col">Equipamento</th><th scope="col">Tarefas</th><th scope="col" class="num">Valor</th><th scope="col" class="num">% equip.</th></tr></thead>
+    <thead><tr><th scope="col">Equipamento</th><th scope="col" class="num">Valor</th><th scope="col" class="num">% equip.</th></tr></thead>
     <tbody>
-      ${eq.map((e) => `<tr><td data-label="Equipamento">${esc(e.nome)}<span class="desc">${esc(e.classe)}</span></td><td class="mono" data-label="Tarefas">${e.tarefas.join(', ')}</td><td class="num" data-label="Valor">${eur(e.valor)}</td><td class="num" data-label="% equip.">${pct(e.valor, wf.celula.total)}</td></tr>`).join('')}
-      <tr class="is-total"><td data-label="Total">Total · ${eq.length} itens</td><td></td><td class="num" data-label="Valor">${eur(wf.celula.total)}</td><td class="num">100 %</td></tr>
+      ${eq.map((e) => `<tr><td data-label="Equipamento">${esc(e.nome)}<span class="desc">${esc(e.classe)}</span></td><td class="num" data-label="Valor">${eur(e.valor)}</td><td class="num" data-label="% equip.">${pct(e.valor, wf.celula.total)}</td></tr>`).join('')}
+      <tr class="is-total"><td data-label="Total">Total · ${eq.length} itens</td><td class="num" data-label="Valor">${eur(wf.celula.total)}</td><td class="num">100 %</td></tr>
     </tbody>
   </table></div>`;
 }
