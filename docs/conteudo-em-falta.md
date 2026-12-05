@@ -10,9 +10,8 @@ Fontes usadas no site: `referencias/relatorio_CFI.pdf` (versão de 04/12/2026), 
 
 | Onde | O quê |
 |---|---|
-| `team.json` → `consorcio.entidades[1].nome` | O site mostra **"Grupo X"**, tal como o relatório. Quando souberem o número, escrevam-no aqui (ex.: `"nome": "Grupo 3"`). |
 | Download do relatório | O cartão mostra **"Em breve"**. Quando o relatório estiver pronto, copiem-no para `public/downloads/relatorio_CFI.pdf` e, em `references.json` → `downloads[1]`, mudem `"estado": "pendente"` para `"disponivel"`. |
-| Relatório (não é o site) | A capa ainda diz "PROJETO \| CMCI"; a Secção 7 tem as entradas de exemplo [8]–[10]; as tabelas das Secções 8.1/8.2 têm as linhas de exemplo. |
+| Relatório (não é o site) | O consórcio ainda diz "Grupo X" (é o Grupo 5). A capa ainda diz "PROJETO \| CMCI"; a Secção 7 tem as entradas de exemplo [8]–[10]; as tabelas das Secções 8.1/8.2 têm as linhas de exemplo. |
 
 ## 2. Discrepâncias encontradas nas fontes
 
@@ -26,7 +25,7 @@ Fontes usadas no site: `referencias/relatorio_CFI.pdf` (versão de 04/12/2026), 
 | Relatório Secções 3.1–3.4 | Ficaram no texto as instruções do modelo ("Máx. 3000 caracteres", "Incluir estado da arte (máx. 5000 caracteres)", a explicação dos objetivos SMART, "Aspetos interdisciplinares… (Máx. 1000 caracteres)"). Apagar antes da entrega. | Confirmar |
 | Relatório Secção 1.9 | O texto introdutório do modelo ("Caracterizar a equipa e o consórcio…") continua no documento. | Confirmar |
 | Relatório 1.9 vs 5.2 | A 5.2 diz que "cada elemento lidera uma atividade", mas a 1.9 descreve funções (CAD/CAE, CAM, metrologia…) sem as ligar a A1–A6. O site mostra as funções da 1.9. | Confirmar |
-| Relatório 1.9 (consórcio) | Envolvimento: Grupo 6 = 6 × 10 % = 60 %, Grupo X = 20 %, Grupo 10 = 20 % (total 100 %). As tarefas dos grupos parceiros não aparecem no plano de trabalhos (Tabela 2) nem no orçamento. | Confirmar |
+| Relatório 1.9 (consórcio) | Envolvimento: Grupo 6 = 6 × 10 % = 60 %, Grupo 5 = 20 %, Grupo 10 = 20 % (total 100 %). As tarefas dos grupos parceiros não aparecem no plano de trabalhos (Tabela 2) nem no orçamento. | Confirmar |
 | Relatório Secção 7 vs Poster | As referências do relatório ([1]–[7]) e do Poster ([1]–[8]) têm numerações diferentes. No site, as do Poster aparecem como **[P1]–[P8]**. | — |
 | Relatório capa | Diz "Ac5"; o website corresponde à componente Ac4. Não é um erro, fica só a nota. | — |
 

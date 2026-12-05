@@ -209,7 +209,7 @@ function people() {
           .join('')}
       </ul>
       <p class="center-cta reveal">
-        <span class="chip chip--green">${icon('handshake', { size: 14 })}Consórcio: Grupo 6 · Grupo X · Grupo 10</span>
+        <span class="chip chip--green">${icon('handshake', { size: 14 })}Consórcio: Grupo 6 · Grupo 5 · Grupo 10</span>
         <a class="link-arrow" href="${url('equipa/')}">Conhecer a equipa ${icon('arrow-right', { size: 16 })}</a>
       </p>
     </div>
